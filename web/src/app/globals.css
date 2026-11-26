@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050b16;
+  --foreground: #f8fafc;
+  /* Brand Theme Colors */
+  --brand-green: #74bf1a;       /* 40% primary logo green */
+  --brand-green-dark: #5c9914;  /* darker logo green */
+  --brand-green-light: #ecf8d9; /* light green tint */
+  --brand-navy: #0a1128;        /* 30% deep navy blue */
+  --brand-navy-card: #0f1c3f;   /* navy card background */
+  --brand-navy-border: #1e2f5b; /* navy subtle border */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050b16;
+  color: #f8fafc;
+  font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Unique Display Typography */
+.font-display {
+  font-family: var(--font-syne), "Segoe UI", sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050b16;
+}
+::-webkit-scrollbar-thumb {
+  background: #74bf1a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5c9914;
+}
+
+/* Custom Brand Utilities */
+.glow-brand-green {
+  box-shadow: 0 10px 35px -5px rgba(116, 191, 26, 0.45);
+}
+
+.glow-amber-fire {
+  box-shadow: 0 10px 40px -5px rgba(245, 158, 11, 0.35);
+}
