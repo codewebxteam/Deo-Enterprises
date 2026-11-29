@@ -1,5 +1,5 @@
 import React from "react";
-import { Cpu, Thermometer, Wind, ShieldCheck, Flame, RotateCw, Gauge, Zap } from "lucide-react";
+import { Cpu, Thermometer, Wind, ShieldCheck, Flame, RotateCw, Gauge, Zap, CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function TechSection() {
   const techFeatures = [
@@ -7,105 +7,173 @@ export default function TechSection() {
       icon: RotateCw,
       title: "Automatic Auger Screw Feeder",
       titleHindi: "ऑटोमैटिक ऑगर फीडिंग सिस्टम",
-      desc: "Micro-stepper motorized spiral auger transports 6–10 mm pellets seamlessly into the combustion cup at an exact calibrated feed rate (5–50 kg/hr). No manual coal shoveling needed."
+      tag: "5–50 kg/hr Feed Rate",
+      desc: "Micro-stepper motorized heavy spiral auger delivers 6–10 mm pellets seamlessly into the combustion cup at an exact calibrated feed rate without human labor.",
+      highlight: "Continuous No-Clog Delivery"
     },
     {
       icon: Thermometer,
       title: "Precision Temperature Sensor",
-      titleHindi: "डिजिटल टेम्परेचर थर्मोकपल सेंसर",
-      desc: "Continuous monitoring of frying oil, oven heat, or water boiling chamber. When target temperature is reached, the feeder automatically slows or modulates to prevent overheating."
+      titleHindi: "डिजिटल थर्मोकपल टेम्परेचर सेंसर",
+      tag: "0°C – 800°C Thermal Sensing",
+      desc: "Continuous digital monitoring of frying oil, oven heat, or steam chamber. Feeder automatically modulates to maintain exact temperature without burning product.",
+      highlight: "Zero Product Burning / Oil Overheating"
     },
     {
       icon: Wind,
-      title: "Forced Secondary Draft Combustion",
+      title: "Forced Secondary Draft Fan",
       titleHindi: "डबल एयर इंजेक्शन कम्बशन चैंबर",
-      desc: "High-pressure centrifugal fan injects pre-heated oxygen directly into the core flame zone. Gasifies organic biomass completely, ensuring smokeless, soot-free intense blue-tipped flame."
+      tag: "High-Pressure Turbo Blower",
+      desc: "High-pressure centrifugal turbo fan injects pre-heated oxygen directly into the core flame zone, gasifying biomass completely for smokeless blue-tipped flame.",
+      highlight: "100% Smokeless Combustion"
     },
     {
       icon: ShieldCheck,
       title: "Overheat Thermal Safety Cutoff",
       titleHindi: "ऑटोमैटिक थर्मल सेफ्टी प्रोटेक्शन",
-      desc: "Integrated back-fire protection and thermal overload protection protect internal circuitry, preventing any reverse flame propagation into the storage hopper."
+      tag: "Dual Back-Fire Barrier",
+      desc: "Integrated reverse-flame barrier, thermal sensor, and automatic electrical overload shutoff ensure completely safe and certified industrial cooking operations.",
+      highlight: "Certified Factory Safe"
+    }
+  ];
+
+  const cycleSteps = [
+    {
+      step: "01",
+      title: "Fuel Hopper Loading",
+      titleHindi: "ईंधन हॉपर लोडिंग",
+      desc: "High-density 6–10 mm biomass pellets loaded into top reservoir (25–100 kg capacity).",
+      metric: "Top Easy-Fill Lid"
+    },
+    {
+      step: "02",
+      title: "Metered Auger Feeding",
+      titleHindi: "सटीक ऑगर फीडिंग",
+      desc: "Heavy-duty spiral auger pushes exact calibrated pellets demanded by temperature sensor.",
+      metric: "Micro-Stepped Motor"
+    },
+    {
+      step: "03",
+      title: "Secondary Air Gasification",
+      titleHindi: "ऑक्सीजन गैसीकरण",
+      desc: "Turbo forced draft blower mixes oxygen at high velocity for complete, residue-free burn.",
+      metric: "High Velocity Draft"
+    },
+    {
+      step: "04",
+      title: "Clean High-Flame Heat",
+      titleHindi: "धुआं-रहित तीव्र आंच",
+      desc: "Stable, uniform thermal flame up to 2 Lakh Kcal for rapid frying, boiling, or baking.",
+      metric: "20k – 200k Kcal Output"
     }
   ];
 
   return (
-    <section id="technology" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section id="technology" className="py-10 sm:py-14 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border border-[#74bf1a]/30">
-            State-Of-The-Art Engineering
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        {/* Section Header with Bilingual Punch */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border-2 border-[#74bf1a]/30">
+            <Cpu className="w-3.5 h-3.5 text-[#5c9914]" />
+            <span>State-Of-The-Art Engineering • ऑटोमैटिक आधुनिक तकनीक</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             How DEO Biomass Burner Technology Works
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Replacing primitive coal bhattis with computerized micro-controlled clean biomass combustion.
+          <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
+            कंप्यूटराइज्ड ऑटो-फीडिंग और डुअल एयर ब्लोअर से पाएं एकसमान तेज आंच, बिना किसी धुएं और बिना किसी झंझट के।
           </p>
         </div>
 
-        {/* 4 Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4 Feature Cards with Permanent 2px Borders */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {techFeatures.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#74bf1a] transition-all duration-300 flex flex-col justify-between group shadow-2xs hover:shadow-xl"
+                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between group shadow-sm hover:border-[#74bf1a] transition-colors relative overflow-hidden"
               >
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#0a1128] text-[#74bf1a] flex items-center justify-center font-bold group-hover:scale-110 transition-transform shadow-xs">
-                    <Icon className="w-6 h-6" />
+                {/* Subtle top indicator bar */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#74bf1a] transition-colors" />
+
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 rounded-xl bg-[#0a1128] text-[#74bf1a] border-2 border-[#1e2f5b] flex items-center justify-center font-bold shadow-md">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                      {item.tag}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#5c9914] transition">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs font-bold text-[#5c9914]">{item.titleHindi}</p>
+
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-bold text-[#5c9914] mt-0.5">{item.titleHindi}</p>
+                  </div>
+
                   <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500 font-mono font-semibold">
-                  <Zap className="w-3.5 h-3.5 text-[#74bf1a]" />
-                  <span>220V / 415V Standard Power</span>
+                <div className="pt-3.5 mt-3.5 border-t-2 border-slate-200/80 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-slate-800 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#5c9914]" />
+                    <span>{item.highlight}</span>
+                  </span>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Visual Workflow Steps */}
-        <div className="mt-14 p-8 rounded-3xl bg-[#0a1128] border-2 border-[#1e2f5b] text-white shadow-xl">
-          <div className="text-center mb-8">
-            <h4 className="text-lg font-bold text-white">Combustion Cycle: From Hopper to Clean High-Heat</h4>
-            <p className="text-xs text-slate-400">Continuous closed-loop process delivering stable uniform thermal output</p>
+        {/* Closed-Loop Combustion Cycle Roadmap Visual */}
+        <div className="mt-10 sm:mt-12 p-5 sm:p-8 rounded-3xl bg-[#0a1128] border-2 border-[#1e2f5b] text-white shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#74bf1a]/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#1e2f5b]">
+            <div>
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#74bf1a] block mb-0.5">
+                Thermal Engineering Cycle
+              </span>
+              <h4 className="text-base sm:text-xl font-black text-white">
+                4-Stage Closed-Loop Combustion Roadmap
+              </h4>
+            </div>
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#74bf1a]/20 text-[#74bf1a] border border-[#74bf1a]/40 shrink-0">
+              ⚡ 220V Single / 415V 3-Phase Compatible
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b] relative">
-              <span className="text-xs font-mono text-[#74bf1a] font-bold block mb-1">STAGE 1</span>
-              <h5 className="text-sm font-bold text-white mb-1">Fuel Hopper Loading</h5>
-              <p className="text-xs text-slate-300">High-density 6-10 mm pellets loaded into top reservoir hopper.</p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+            {cycleSteps.map((st, i) => (
+              <div
+                key={i}
+                className="p-4 rounded-2xl bg-[#0f1c3f] border-2 border-[#1e2f5b] relative space-y-2.5 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="w-7 h-7 rounded-lg bg-[#74bf1a] text-slate-950 font-mono font-black text-xs flex items-center justify-center">
+                      {st.step}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#74bf1a] font-semibold bg-[#070c1e] px-2 py-0.5 rounded">
+                      {st.metric}
+                    </span>
+                  </div>
 
-            <div className="p-4 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b] relative">
-              <span className="text-xs font-mono text-[#74bf1a] font-bold block mb-1">STAGE 2</span>
-              <h5 className="text-sm font-bold text-white mb-1">Metered Auger Feeding</h5>
-              <p className="text-xs text-slate-300">Screw feeder pushes exact quantity requested by temperature sensor.</p>
-            </div>
+                  <h5 className="text-sm font-bold text-white leading-snug">{st.title}</h5>
+                  <p className="text-[11px] font-bold text-[#74bf1a] -mt-1">{st.titleHindi}</p>
+                  <p className="text-xs text-slate-300 leading-relaxed pt-1">{st.desc}</p>
+                </div>
 
-            <div className="p-4 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b] relative">
-              <span className="text-xs font-mono text-[#74bf1a] font-bold block mb-1">STAGE 3</span>
-              <h5 className="text-sm font-bold text-white mb-1">Secondary Air Gasification</h5>
-              <p className="text-xs text-slate-300">Blower feeds oxygen at multiple angles for complete smoke-free burn.</p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b] relative">
-              <span className="text-xs font-mono text-[#74bf1a] font-bold block mb-1">STAGE 4</span>
-              <h5 className="text-sm font-bold text-white mb-1">Instant Flame Regulation</h5>
-              <p className="text-xs text-slate-300">Immediate heat response to frying, boiling, or baking demands.</p>
-            </div>
+                <div className="pt-2 border-t border-[#1e2f5b] flex items-center gap-1.5 text-[10px] text-slate-400">
+                  <Flame className="w-3 h-3 text-[#74bf1a]" />
+                  <span>Automated & Tested</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

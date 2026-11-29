@@ -1,35 +1,35 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageSquare, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Phone, Mail, MapPin, MessageSquare, ArrowUpRight, ShieldCheck, Heart } from "lucide-react";
 import { COMPANY_DETAILS, BURNER_MODELS } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0a1128] text-slate-300 text-sm border-t border-[#1e2f5b]">
+    <footer className="bg-[#0a1128] text-slate-300 text-sm border-t-2 border-[#1e2f5b]">
       {/* Top Banner Callout */}
-      <div className="border-b border-[#1e2f5b] bg-gradient-to-r from-[#070c1e] via-[#0f1c3f] to-[#070c1e] py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left space-y-2">
-            <h3 className="text-xl sm:text-2xl font-black text-white">
+      <div className="border-b-2 border-[#1e2f5b] bg-gradient-to-r from-[#070c1e] via-[#0f1c3f] to-[#070c1e] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="text-center md:text-left space-y-1.5">
+            <h3 className="text-lg sm:text-2xl font-black text-white">
               Ready to cut your commercial fuel expenses by <span className="text-[#74bf1a]">40% to 50%</span>?
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
               Switch from polluting coal and expensive commercial LPG to Deo Enterprise automatic biomass pellet systems.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
             <a
               href={`tel:${COMPANY_DETAILS.phoneRaw}`}
-              className="px-5 py-3 rounded-xl bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black flex items-center justify-center gap-2 transition shadow-lg shadow-[#74bf1a]/25 text-xs sm:text-sm active:scale-95"
+              className="px-5 py-3 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black flex items-center justify-center gap-2 transition shadow-lg shadow-[#74bf1a]/25 text-xs sm:text-sm active:scale-95"
             >
               <Phone className="w-4 h-4 shrink-0" />
-              <span>Call Factory: {COMPANY_DETAILS.phone}</span>
+              <span>Call: {COMPANY_DETAILS.phone}</span>
             </a>
             <a
               href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-[#0f1c3f] hover:bg-[#172b5c] text-[#74bf1a] border border-[#1e2f5b] font-bold flex items-center justify-center gap-2 transition text-xs sm:text-sm active:scale-95"
+              className="px-5 py-3 rounded-full bg-[#0f1c3f] hover:bg-[#172b5c] text-[#74bf1a] border-2 border-[#1e2f5b] font-bold flex items-center justify-center gap-2 transition text-xs sm:text-sm active:scale-95"
             >
               <MessageSquare className="w-4 h-4 shrink-0" />
               <span>WhatsApp Chat</span>
@@ -39,7 +39,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
           
           {/* Brand info with logo.png */}
@@ -58,11 +58,11 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-slate-400 leading-relaxed text-xs sm:text-sm pr-0 sm:pr-4">
-              Leading biomass energy and automatic pellet burner manufacturing enterprise based in Gorakhpur, Uttar Pradesh. Transforming agricultural residues into high-density solid clean fuel and complete burning ecosystems.
+              Leading biomass energy and automatic pellet burner manufacturing enterprise based in Gorakhpur, Uttar Pradesh. Transforming agricultural residues into high-density solid clean fuel and complete automated burning ecosystems.
             </p>
             <div className="pt-2 text-xs text-slate-400 space-y-1">
               <p className="text-[#74bf1a] font-bold">The Complete Biomass Ecosystem:</p>
-              <p>Stove Manufacturing + Fuel Supply + Mobile App Reordering + Dedicated Service</p>
+              <p>Stove Manufacturing + Fuel Supply + Reordering + Dedicated Factory Service</p>
             </div>
           </div>
 
@@ -122,7 +122,7 @@ export default function Footer() {
               <div className="pt-2">
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-[#74bf1a] transition bg-[#0f1c3f] border border-[#1e2f5b] px-3 py-1.5 rounded-lg"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-[#74bf1a] transition bg-[#0f1c3f] border-2 border-[#1e2f5b] px-3 py-1.5 rounded-lg"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-[#74bf1a]" />
                   <span>Admin Management Panel</span>
@@ -133,12 +133,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright */}
-        <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-[#1e2f5b] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
+        <div className="mt-8 sm:mt-10 pt-6 border-t-2 border-[#1e2f5b] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
           <p>© 2026 DEO ENTERPRISE. All Rights Reserved. Gorakhpur, Uttar Pradesh.</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <span className="text-[#74bf1a] font-semibold">Clean Energy • Made in India</span>
-            <span>Privacy Policy</span>
-            <span>Terms & Conditions</span>
+            <span className="text-[#74bf1a] font-semibold flex items-center gap-1">
+              <span>Made in Gorakhpur, Uttar Pradesh</span>
+            </span>
+            <span>•</span>
+            <span>100% Green Energy Solutions</span>
           </div>
         </div>
       </div>

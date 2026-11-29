@@ -53,7 +53,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0a1128]/80 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl p-5 sm:p-8 my-auto">
+      <div className="relative w-full max-w-lg rounded-3xl bg-white border-2 border-slate-200 shadow-2xl p-5 sm:p-8 my-auto">
         
         {/* Close Button */}
         <button
@@ -110,7 +110,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Full Name"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="e.g. 7052529336"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
               />
             </div>
 
@@ -135,7 +135,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                   placeholder="Gorakhpur / Lucknow"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 <select
                   value={formData.businessType}
                   onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
                 >
                   <option value="Namkeen Manufacturing">Namkeen Factory</option>
                   <option value="Catering / Wedding">Catering / Banquet</option>
@@ -173,7 +173,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Current daily fuel used or specific requirements"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
               />
             </div>
 

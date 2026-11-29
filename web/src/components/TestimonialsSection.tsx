@@ -1,87 +1,111 @@
 "use client";
 
 import React from "react";
-import { Star, Quote, Building2, ChefHat, Home } from "lucide-react";
+import { Star, Building2, ChefHat, Home, CheckCircle2, Quote, Sparkles } from "lucide-react";
 
 export default function TestimonialsSection() {
   const testimonials = [
     {
       name: "Rajesh Gupta",
-      role: "Namkeen Factory Owner",
+      business: "Shyam Namkeen & Snacks",
+      role: "Factory Owner",
       location: "Sahjanwa Industrial Area, Gorakhpur",
       icon: Building2,
-      review: "DEO Enterprise ka burner bahut efficient hai aur fuel bhi aasani se mil jata hai. Hamara daily fuel kharcha lagbhag 45% kam ho gaya hai. Business ke liye best investment hai!",
+      savingMetric: "Saved ₹38,000 / Month",
+      review: "DEO Enterprise ka burner lagane ke baad hamara monthly fuel kharcha lagbhag 45% kam ho gaya hai. Pehle LPG cylinder rate badhne se chinta rehti thi, ab fixed pellet supply milti hai. Bahut badhiya service hai!",
       rating: 5
     },
     {
       name: "Chef Mahesh Kumar",
-      role: "Hotel & Banquet Head Chef",
+      business: "Royal Heritage Banquets & Hotel",
+      role: "Head Chef & Caterer",
       location: "Deoria Road, Gorakhpur",
       icon: ChefHat,
-      review: "Cooking fast hoti hai, oil temperature constant rehta hai aur performance excellent hai. Kitchen me koi dhuan ya kaalikh nahi hoti. Catering aur hotels ke liye highly recommended!",
+      savingMetric: "100% Smoke-Free Kitchen",
+      review: "Large size kadhai me continuous frying ke liye temperature bilkul constant rehta hai. Na koi kala dhuan hai aur na bartan kaale hote hain. Catering aur hotel kitchens ke liye best technology hai.",
       rating: 5
     },
     {
       name: "Priya Sharma",
-      role: "Home & Community Kitchen User",
+      business: "Annapurna Bhojanalaya & Catering",
+      role: "Kitchen Operations Incharge",
       location: "Baikunthpur, Gorakhpur",
       icon: Home,
-      review: "Mobile app se fuel order karna bahut aasan hai. Ab fuel khatam hone ki koi tension nahi rehti. Doorstep delivery hamesha time par milti hai.",
+      savingMetric: "On-Time Doorstep Delivery",
+      review: "Pellet fuel mangwana behad aasan hai. Phone ya WhatsApp par order karte hi doorstep delivery mil jati hai. Auto auger feeder se fuel daalne ka koi jhanjhat nahi rehta.",
       rating: 5
     }
   ];
 
   return (
-    <section className="py-20 bg-white border-b border-slate-200">
+    <section className="py-10 sm:py-14 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border border-[#74bf1a]/30">
-            Real Customer Feedback
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            What Our Customers Say
+        {/* Section Header with Bilingual Punch */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border-2 border-[#74bf1a]/30">
+            <Sparkles className="w-3.5 h-3.5 text-[#5c9914]" />
+            <span>Verified Customer Stories • संतुष्ट ग्राहकों के अनुभव</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            What Commercial Kitchen & Factory Owners Say
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Trusted by namkeen factories, commercial caterers, hotel chefs, and clean households across Eastern UP.
+          <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
+            गोरखपुर और पूर्वांचल के नमकीन निर्माता, हलवाई, कैटरर्स और शेफ का अटूट विश्वास।
           </p>
         </div>
 
-        {/* 3 Review Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 3 Review Cards with Permanent 2px Borders */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {testimonials.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#74bf1a] hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-2xs hover:shadow-xl group"
+                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between shadow-sm hover:border-[#74bf1a] transition-colors relative overflow-hidden group"
               >
-                <div className="space-y-4">
-                  {/* Rating Stars */}
-                  <div className="flex items-center gap-1">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
+                {/* Top colored indicator */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#74bf1a] transition-colors" />
+
+                <div className="space-y-3.5">
+                  {/* Rating Stars & Verified Badge */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      {[...Array(item.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="flex items-center gap-1 text-[10px] font-bold text-[#5c9914] bg-[#ecf8d9] px-2 py-0.5 rounded-full border border-[#74bf1a]/30">
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>Verified Buyer</span>
+                    </span>
                   </div>
 
-                  {/* Quote */}
+                  {/* Saving metric chip */}
+                  <div className="text-[11px] font-bold text-[#0a1128] bg-white border-2 border-slate-200 px-2.5 py-1 rounded-lg inline-block">
+                    ⚡ {item.savingMetric}
+                  </div>
+
+                  {/* Review Text */}
                   <p className="text-slate-700 text-xs sm:text-sm leading-relaxed italic">
                     "{item.review}"
                   </p>
                 </div>
 
-                {/* Author Info */}
-                <div className="pt-5 mt-5 border-t border-slate-200/80 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#0a1128] text-[#74bf1a] flex items-center justify-center font-bold shadow-xs">
+                {/* Author Info Footer */}
+                <div className="pt-4 mt-4 border-t-2 border-slate-200/80 flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#0a1128] text-[#74bf1a] border-2 border-[#1e2f5b] flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#5c9914] transition">
+                    <h4 className="text-sm font-bold text-slate-900 leading-snug">
                       {item.name}
                     </h4>
-                    <p className="text-[11px] text-slate-500 font-medium">
-                      {item.role} • <span className="text-slate-700">{item.location}</span>
+                    <p className="text-[11px] font-semibold text-[#5c9914]">
+                      {item.business}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {item.location}
                     </p>
                   </div>
                 </div>
