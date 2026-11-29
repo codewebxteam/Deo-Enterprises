@@ -48,11 +48,11 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-[#050b16]/90 backdrop-blur-xl border-b border-white/10 transition-all">
       {/* 1. TOP MICRO ANNOUNCEMENT BAR (Slim & neat) */}
-      <div className="bg-gradient-to-r from-[#030712] via-[#08142b] to-[#030712] border-b border-white/5 py-1 px-3 sm:px-8 text-[10px] sm:text-xs">
+      <div className="bg-gradient-to-r from-[#030712] via-[#08142b] to-[#030712] border-b border-white/5 py-0.5 sm:py-1 px-3 sm:px-8 text-[9px] sm:text-xs">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           
           <div className="flex items-center gap-2 text-slate-300 truncate">
-            <span className="w-2 h-2 rounded-full bg-[#74bf1a] animate-pulse shrink-0"></span>
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#74bf1a] animate-pulse shrink-0"></span>
             <span className="truncate text-slate-300 font-medium">
               <span className="hidden sm:inline">Direct Factory Plant • </span>Baikunthpur, Gorakhpur (U.P.)
             </span>
@@ -71,25 +71,25 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
         </div>
       </div>
 
-      {/* 2. MAIN HEADER NAVIGATION BAR (Slim in phone view: h-14 sm:h-16 lg:h-20) */}
+      {/* 2. MAIN HEADER NAVIGATION BAR (Ultra-slim in phone view: h-12 sm:h-16 lg:h-20) */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
+        <div className="flex items-center justify-between h-12 sm:h-16 lg:h-20">
           
           {/* Logo Brand */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-            <div className="relative p-1 rounded-lg bg-white/5 border border-white/10 group-hover:border-[#74bf1a]/50 transition-all shadow-xs">
+            <div className="relative p-0.5 sm:p-1 rounded-lg bg-white/5 border border-white/10 group-hover:border-[#74bf1a]/50 transition-all shadow-xs">
               <img
                 src="/images/logo.png"
                 alt="DEO ENTERPRISE"
-                className="h-8 sm:h-9 lg:h-10 w-auto object-contain rounded-md"
+                className="h-7 sm:h-9 lg:h-10 w-auto object-contain rounded-md"
               />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1">
-                <span className="text-sm sm:text-lg lg:text-xl font-display font-extrabold tracking-tight text-white leading-none">
+                <span className="text-xs sm:text-lg lg:text-xl font-display font-extrabold tracking-tight text-white leading-none">
                   DEO
                 </span>
-                <span className="text-sm sm:text-lg lg:text-xl font-display font-black tracking-tight text-[#74bf1a] leading-none">
+                <span className="text-xs sm:text-lg lg:text-xl font-display font-black tracking-tight text-[#74bf1a] leading-none">
                   ENTERPRISE
                 </span>
               </div>
@@ -162,7 +162,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
 
       {/* 3. MOBILE FULL-SCREEN SLIDE DRAWER & BACKDROP */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[78px] sm:top-[86px] z-50 lg:hidden flex flex-col bg-[#050b16]/98 backdrop-blur-2xl border-t border-white/10 overflow-y-auto animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="fixed inset-0 top-[68px] sm:top-[86px] z-50 lg:hidden flex flex-col bg-[#050b16]/98 backdrop-blur-2xl border-t border-white/10 overflow-y-auto animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
             
             {/* Navigation Links with Icons & Touch Friendly Targets */}

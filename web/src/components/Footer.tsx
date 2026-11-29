@@ -1,146 +1,155 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageSquare, ArrowUpRight, ShieldCheck, Heart } from "lucide-react";
+import { Phone, Mail, MapPin, MessageSquare, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { COMPANY_DETAILS, BURNER_MODELS } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0a1128] text-slate-300 text-sm border-t-2 border-[#1e2f5b]">
-      {/* Top Banner Callout */}
-      <div className="border-b-2 border-[#1e2f5b] bg-gradient-to-r from-[#070c1e] via-[#0f1c3f] to-[#070c1e] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="text-center md:text-left space-y-1.5">
-            <h3 className="text-lg sm:text-2xl font-black text-white">
-              Ready to cut your commercial fuel expenses by <span className="text-[#74bf1a]">40% to 50%</span>?
+    <footer className="bg-[#0a1128] text-slate-300 text-xs sm:text-sm border-t-2 border-[#1e2f5b]">
+      {/* Top Banner Callout - Slim & Compact */}
+      <div className="border-b-2 border-[#1e2f5b] bg-gradient-to-r from-[#070c1e] via-[#0f1c3f] to-[#070c1e] py-3.5 sm:py-5 px-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-center md:text-left">
+          <div className="space-y-0.5">
+            <h3 className="text-base sm:text-xl font-black text-white">
+              Ready to cut commercial fuel expenses by <span className="text-[#74bf1a]">40% to 50%</span>?
             </h3>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-2xl">
-              Switch from polluting coal and expensive commercial LPG to Deo Enterprise automatic biomass pellet systems.
+            <p className="text-slate-300 text-[11px] sm:text-xs">
+              Switch from high-cost LPG & coal to automated biomass pellet systems.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
+          <div className="flex items-center justify-center gap-2 w-full md:w-auto shrink-0">
             <a
               href={`tel:${COMPANY_DETAILS.phoneRaw}`}
-              className="px-5 py-3 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black flex items-center justify-center gap-2 transition shadow-lg shadow-[#74bf1a]/25 text-xs sm:text-sm active:scale-95"
+              className="flex-1 md:flex-initial px-4 py-2 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black flex items-center justify-center gap-1.5 transition text-xs active:scale-95 shadow-md shadow-[#74bf1a]/25"
             >
-              <Phone className="w-4 h-4 shrink-0" />
-              <span>Call: {COMPANY_DETAILS.phone}</span>
+              <Phone className="w-3.5 h-3.5 shrink-0" />
+              <span>Call Factory</span>
             </a>
             <a
               href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-full bg-[#0f1c3f] hover:bg-[#172b5c] text-[#74bf1a] border-2 border-[#1e2f5b] font-bold flex items-center justify-center gap-2 transition text-xs sm:text-sm active:scale-95"
+              className="flex-1 md:flex-initial px-4 py-2 rounded-full bg-[#0f1c3f] hover:bg-[#172b5c] text-[#74bf1a] border-2 border-[#1e2f5b] font-bold flex items-center justify-center gap-1.5 transition text-xs active:scale-95"
             >
-              <MessageSquare className="w-4 h-4 shrink-0" />
-              <span>WhatsApp Chat</span>
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
+      {/* Main Footer Content - Compact 2-column mobile layout */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6 lg:gap-8">
           
-          {/* Brand info with logo.png */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
+          {/* Brand Column (Span 2 on Desktop) */}
+          <div className="lg:col-span-2 space-y-2.5">
+            <div className="flex items-center gap-2.5">
               <img
                 src="/images/logo.png"
                 alt="DEO ENTERPRISE"
-                className="h-11 sm:h-12 w-auto object-contain rounded-md"
+                className="h-8 sm:h-10 w-auto object-contain rounded-md"
               />
               <div>
-                <span className="text-lg sm:text-xl font-black text-white tracking-wide block">
+                <span className="text-base sm:text-lg font-black text-white tracking-wide block leading-none">
                   DEO <span className="text-[#74bf1a]">ENTERPRISE</span>
                 </span>
-                <span className="text-xs text-[#74bf1a] font-semibold">Green Energy, Better Tomorrow.</span>
+                <span className="text-[10px] text-[#74bf1a] font-semibold">Green Energy, Better Tomorrow.</span>
               </div>
             </div>
-            <p className="text-slate-400 leading-relaxed text-xs sm:text-sm pr-0 sm:pr-4">
-              Leading biomass energy and automatic pellet burner manufacturing enterprise based in Gorakhpur, Uttar Pradesh. Transforming agricultural residues into high-density solid clean fuel and complete automated burning ecosystems.
+            <p className="text-slate-400 leading-relaxed text-xs max-w-sm">
+              Biomass energy & automatic pellet burner manufacturing plant in Gorakhpur, UP. 100% clean burning ecosystems.
             </p>
-            <div className="pt-2 text-xs text-slate-400 space-y-1">
-              <p className="text-[#74bf1a] font-bold">The Complete Biomass Ecosystem:</p>
-              <p>Stove Manufacturing + Fuel Supply + Reordering + Dedicated Factory Service</p>
+            <div className="hidden sm:block text-[11px] text-slate-400 space-y-0.5 pt-1">
+              <span className="text-[#74bf1a] font-bold block">The Complete Biomass Ecosystem:</span>
+              <span>Burner Manufacturing + Doorstep Fuel Supply + Factory Support</span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm sm:text-base">Quick Links</h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-              <li><Link href="/#about" className="hover:text-[#74bf1a] transition">About Us</Link></li>
-              <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Our Products</Link></li>
-              <li><Link href="/#technology" className="hover:text-[#74bf1a] transition">Burner Technology</Link></li>
-              <li><Link href="/#comparison" className="hover:text-[#74bf1a] transition">Fuel Comparison</Link></li>
-              <li><Link href="/#calculator" className="hover:text-[#74bf1a] transition">Savings Calculator</Link></li>
-              <li><Link href="/#applications" className="hover:text-[#74bf1a] transition">Our Applications</Link></li>
-            </ul>
+          {/* Quick Links & Products Side-by-Side in 2 Columns on Mobile! */}
+          <div className="grid grid-cols-2 gap-4 lg:contents">
+            
+            {/* Quick Links */}
+            <div className="space-y-2">
+              <h4 className="text-white font-bold text-xs sm:text-sm uppercase tracking-wider text-[#74bf1a]">
+                Quick Links
+              </h4>
+              <ul className="space-y-1.5 text-xs text-slate-400">
+                <li><Link href="/#about" className="hover:text-[#74bf1a] transition">About Us</Link></li>
+                <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Our Products</Link></li>
+                <li><Link href="/#technology" className="hover:text-[#74bf1a] transition">Technology</Link></li>
+                <li><Link href="/#comparison" className="hover:text-[#74bf1a] transition">Fuel Comparison</Link></li>
+                <li><Link href="/#calculator" className="hover:text-[#74bf1a] transition">Savings Calc</Link></li>
+                <li><Link href="/#applications" className="hover:text-[#74bf1a] transition">Applications</Link></li>
+              </ul>
+            </div>
+
+            {/* Our Products */}
+            <div className="space-y-2">
+              <h4 className="text-white font-bold text-xs sm:text-sm uppercase tracking-wider text-[#74bf1a]">
+                Our Products
+              </h4>
+              <ul className="space-y-1.5 text-xs text-slate-400">
+                <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Biomass Pellets</Link></li>
+                <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Auto Burners</Link></li>
+                {BURNER_MODELS.map((b) => (
+                  <li key={b.id}>
+                    <Link href="/#products" className="hover:text-[#74bf1a] transition flex items-center gap-1">
+                      <span>{b.modelCode}</span>
+                    </Link>
+                  </li>
+                ))}
+                <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Bulk Fuel Supply</Link></li>
+              </ul>
+            </div>
+
           </div>
 
-          {/* Products */}
-          <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm sm:text-base">Our Products</h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-              <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Biomass Pellets (Fuel)</Link></li>
-              <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Biomass Pellet Burners</Link></li>
-              {BURNER_MODELS.map((b) => (
-                <li key={b.id}>
-                  <Link href="/#products" className="hover:text-[#74bf1a] transition flex items-center gap-1 group">
-                    <span>{b.modelCode}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition text-[#74bf1a]" />
-                  </Link>
-                </li>
-              ))}
-              <li><Link href="/#products" className="hover:text-[#74bf1a] transition">Industrial Bulk Solutions</Link></li>
-            </ul>
-          </div>
-
-          {/* Factory Contact */}
-          <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm sm:text-base">Contact Us</h4>
-            <div className="space-y-3 text-xs sm:text-sm text-slate-400">
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#74bf1a] shrink-0" />
+          {/* Contact Us Column */}
+          <div className="space-y-2 pt-2 md:pt-0 border-t border-[#1e2f5b] md:border-t-0">
+            <h4 className="text-white font-bold text-xs sm:text-sm uppercase tracking-wider text-[#74bf1a]">
+              Contact Us
+            </h4>
+            <div className="space-y-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#74bf1a] shrink-0" />
                 <a href={`tel:${COMPANY_DETAILS.phoneRaw}`} className="hover:text-white transition font-mono font-bold text-slate-200">
                   {COMPANY_DETAILS.phone}
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#74bf1a] shrink-0" />
-                <a href={`mailto:${COMPANY_DETAILS.email}`} className="hover:text-white transition">
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#74bf1a] shrink-0" />
+                <a href={`mailto:${COMPANY_DETAILS.email}`} className="hover:text-white transition truncate">
                   {COMPANY_DETAILS.email}
                 </a>
               </div>
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#74bf1a] shrink-0 mt-0.5" />
-                <span>
+              <div className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#74bf1a] shrink-0 mt-0.5" />
+                <span className="leading-tight text-[11px]">
                   Baikunthpur, Gorakhpur (U.P.) – 273202
                 </span>
               </div>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-[#74bf1a] transition bg-[#0f1c3f] border-2 border-[#1e2f5b] px-3 py-1.5 rounded-lg"
+                  className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 hover:text-[#74bf1a] transition bg-[#0f1c3f] border border-[#1e2f5b] px-2.5 py-1 rounded-lg"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#74bf1a]" />
-                  <span>Admin Management Panel</span>
+                  <ShieldCheck className="w-3 h-3 text-[#74bf1a]" />
+                  <span>Admin Panel</span>
                 </Link>
               </div>
             </div>
           </div>
+
         </div>
 
-        {/* Bottom copyright */}
-        <div className="mt-8 sm:mt-10 pt-6 border-t-2 border-[#1e2f5b] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
-          <p>© 2026 DEO ENTERPRISE. All Rights Reserved. Gorakhpur, Uttar Pradesh.</p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <span className="text-[#74bf1a] font-semibold flex items-center gap-1">
-              <span>Made in Gorakhpur, Uttar Pradesh</span>
-            </span>
+        {/* Bottom copyright - Slim & Compact */}
+        <div className="mt-5 pt-3.5 border-t border-[#1e2f5b] flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-1.5 text-center sm:text-left">
+          <p>© 2026 DEO ENTERPRISE. All Rights Reserved.</p>
+          <div className="flex items-center gap-2 text-slate-400">
+            <span className="text-[#74bf1a] font-medium">Made in Gorakhpur, UP</span>
             <span>•</span>
-            <span>100% Green Energy Solutions</span>
+            <span>Green Energy India</span>
           </div>
         </div>
       </div>
