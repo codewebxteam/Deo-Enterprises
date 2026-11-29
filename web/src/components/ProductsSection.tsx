@@ -33,18 +33,30 @@ export default function ProductsSection({ onOpenEnquiry }: ProductsSectionProps)
           
           {/* Card 1: Biomass Pellets */}
           <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#74bf1a] shadow-xs hover:shadow-xl transition flex flex-col justify-between group">
-            <div className="space-y-3 sm:space-y-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#ecf8d9] text-[#5c9914] flex items-center justify-center font-bold">
-                <Package className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="space-y-4">
+              {/* Product Photo: pallets.png */}
+              <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-3">
+                <img
+                  src="/images/pallets.png"
+                  alt="Biomass Pellets (Fuel)"
+                  className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+                <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ecf8d9] text-[#5c9914] border border-[#74bf1a]/30">
+                  Eco Solid Fuel
+                </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition">
-                Biomass Pellets (Fuel)
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                High calorific value (2800–4000 kcal/kg), low ash content (~1%), precision compressed agricultural residue pellets.
-              </p>
+
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition">
+                  Biomass Pellets (Fuel)
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
+                  High calorific value (2800–4000 kcal/kg), low ash content (~1%), precision compressed agricultural residue pellets.
+                </p>
+              </div>
             </div>
-            <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-slate-100 flex items-center justify-between">
+
+            <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between">
               <span className="text-xs font-bold text-[#5c9914]">6–10 mm Size</span>
               <button
                 onClick={() => setActiveTab("pellets")}
@@ -58,18 +70,30 @@ export default function ProductsSection({ onOpenEnquiry }: ProductsSectionProps)
 
           {/* Card 2: Biomass Pellet Burners */}
           <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#74bf1a] shadow-xs hover:shadow-xl transition flex flex-col justify-between group">
-            <div className="space-y-3 sm:space-y-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0a1128] text-[#74bf1a] flex items-center justify-center font-bold">
-                <Flame className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="space-y-4">
+              {/* Product Photo: image.png */}
+              <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-3">
+                <img
+                  src="/images/image.png"
+                  alt="Biomass Pellet Burners"
+                  className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+                <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0a1128] text-[#74bf1a] border border-[#1e2f5b]">
+                  Auto Bhatti
+                </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition">
-                Biomass Pellet Burners
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Automatic auger feeding system with digital thermocouple temperature controller and forced secondary combustion.
-              </p>
+
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition">
+                  Biomass Pellet Burners
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
+                  Automatic auger feeding system with digital thermocouple temperature controller and forced secondary combustion.
+                </p>
+              </div>
             </div>
-            <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-slate-100 flex items-center justify-between">
+
+            <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between">
               <span className="text-xs font-bold text-[#0a1128]">20k to 2 Lakh Kcal</span>
               <button
                 onClick={() => setActiveTab("burners")}
@@ -83,33 +107,39 @@ export default function ProductsSection({ onOpenEnquiry }: ProductsSectionProps)
 
           {/* Card 3: Why Choose Us? */}
           <div className="p-5 sm:p-6 rounded-2xl bg-[#0a1128] border-2 border-[#1e2f5b] text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
-            <div className="space-y-3 relative z-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#74bf1a]">
-                Why Choose Us?
-              </span>
+            <div className="space-y-4 relative z-10">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#74bf1a]">
+                  Why Choose Us?
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#74bf1a] animate-pulse"></span>
+              </div>
+
               <h3 className="text-base sm:text-lg font-black text-white">
                 Proven Commercial Superiority
               </h3>
-              <div className="space-y-2 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
+
+              <div className="space-y-2.5 text-xs text-slate-300">
+                <div className="flex items-center gap-2.5 p-2 rounded-lg bg-white/5 border border-white/5">
                   <CheckCircle2 className="w-4 h-4 text-[#74bf1a] shrink-0" />
                   <span>Renewable & Eco-Friendly</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 p-2 rounded-lg bg-white/5 border border-white/5">
                   <CheckCircle2 className="w-4 h-4 text-[#74bf1a] shrink-0" />
                   <span>40% to 50% Cost Effective</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 p-2 rounded-lg bg-white/5 border border-white/5">
                   <CheckCircle2 className="w-4 h-4 text-[#74bf1a] shrink-0" />
                   <span>Advanced Auto Technology</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 p-2 rounded-lg bg-white/5 border border-white/5">
                   <CheckCircle2 className="w-4 h-4 text-[#74bf1a] shrink-0" />
                   <span>Reliable Lifetime Fuel Supply</span>
                 </div>
               </div>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#1e2f5b] flex items-center justify-between text-xs text-[#74bf1a]">
+
+            <div className="pt-4 mt-5 border-t border-[#1e2f5b] flex items-center justify-between text-xs text-[#74bf1a]">
               <span className="font-semibold">Gorakhpur Factory Unit</span>
               <span className="font-bold">100% Tested</span>
             </div>
