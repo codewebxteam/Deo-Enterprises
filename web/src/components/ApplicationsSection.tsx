@@ -20,6 +20,15 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
     Home: Home,
   };
 
+  const appImages: Record<string, string> = {
+    namkeen: "/images/serve-for/namkeenfactory.png",
+    catering: "/images/serve-for/wedding.png",
+    sweets: "/images/serve-for/sweetehouse.png",
+    bakeries: "/images/serve-for/bakries.png",
+    "food-processing": "/images/serve-for/foodprocess.png",
+    domestic: "/images/serve-for/communitykitchen.png",
+  };
+
   const industryThemes: Record<string, { gradient: string; accentColor: string; badge: string }> = {
     namkeen: {
       gradient: "from-amber-500/15 via-orange-500/10 to-transparent",
@@ -114,7 +123,7 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
           })}
         </div>
 
-        {/* Detailed Application Cards Grid with Enhanced Graphics & Permanent Borders */}
+        {/* Detailed Application Cards Grid with Real Photographs & Permanent Borders */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredApps.map((app) => {
             const Icon = iconMap[app.icon] || Flame;
@@ -123,40 +132,49 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
               accentColor: "#5c9914",
               badge: "Industrial Heating",
             };
+            const photoUrl = appImages[app.id] || "/images/serve-for/namkeenfactory.png";
 
             return (
               <div
                 key={app.id}
                 className="rounded-3xl bg-white border-2 border-slate-200/90 hover:border-[#74bf1a] flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl group overflow-hidden relative"
               >
-                {/* Top Subtle Color Accent Glow Bar */}
-                <div className={`h-2.5 w-full bg-gradient-to-r ${theme.gradient} border-b border-slate-100`} />
+                {/* 1. Dedicated Real Industry Photograph Header */}
+                <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-100">
+                  <img
+                    src={photoUrl}
+                    alt={app.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128]/80 via-transparent to-transparent pointer-events-none" />
 
+                  {/* Top-Left Floating Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#050b16]/85 backdrop-blur-md text-white border border-white/20 text-[10px] font-bold shadow-xs">
+                    <Icon className="w-3.5 h-3.5 text-[#74bf1a]" />
+                    <span>{theme.badge}</span>
+                  </div>
+
+                  {/* Top-Right Burner Compatibility Tag */}
+                  <span className="absolute top-3 right-3 text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#74bf1a] text-slate-950 shadow-md">
+                    {app.suitableBurner}
+                  </span>
+
+                  {/* Bottom Hindi Title on Photo */}
+                  <div className="absolute bottom-2.5 left-4 right-4">
+                    <span className="text-xs font-bold text-[#74bf1a] drop-shadow-md">
+                      {app.titleHindi}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 2. Card Content Body */}
                 <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  
-                  {/* Top Industry Header Badges */}
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      {/* Styled Graphical Icon Box */}
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#ecf8d9] to-white border-2 border-[#74bf1a]/40 text-[#5c9914] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
-                        <Icon className="w-6 h-6" />
-                      </div>
-
-                      {/* Burner Compatibility Tag */}
-                      <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#0a1128] text-[#74bf1a] border border-[#1e2f5b] shadow-xs">
-                        {app.suitableBurner}
-                      </span>
-                    </div>
-
-                    {/* Titles */}
+                    {/* Official Industry Title */}
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        {theme.badge}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition mt-0.5">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#5c9914] transition">
                         {app.title}
                       </h3>
-                      <p className="text-xs font-semibold text-[#5c9914] mt-0.5">{app.titleHindi}</p>
                     </div>
 
                     {/* Graphical Commercial Advantage Box */}
