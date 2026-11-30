@@ -231,6 +231,27 @@ body {
     inset -1px -1px 2px rgba(160, 30, 0, 0.3);
 }
 
+/* 7. Vertical 3D Clay Columns for Column Graphs / Charts */
+.clay-bar-red {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  border-radius: 10px 10px 3px 3px;
+  box-shadow: 
+    3px 6px 14px rgba(220, 38, 38, 0.32),
+    inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.6),
+    inset -1.5px -1.5px 3px rgba(150, 20, 20, 0.35);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-bar-green {
+  background: linear-gradient(180deg, #55b425 0%, #027318 100%);
+  border-radius: 10px 10px 3px 3px;
+  box-shadow: 
+    3px 6px 14px rgba(2, 115, 24, 0.35),
+    inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.6),
+    inset -1.5px -1.5px 3px rgba(1, 70, 14, 0.35);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Custom Brand Utilities */
 .glow-orange {
   box-shadow: 0 10px 30px -5px rgba(240, 62, 0, 0.35);
