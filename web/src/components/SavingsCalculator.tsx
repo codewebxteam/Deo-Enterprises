@@ -59,7 +59,7 @@ export default function SavingsCalculator() {
   const savingsPercent = currentDailyCost > 0 ? Math.round((dailySavings / currentDailyCost) * 100) : 0;
 
   const handleWhatsAppInquiry = () => {
-    const text = `*Fuel Savings Inquiry - DEO ENTERPRISE*\n\n*Current Fuel:* ${activeCurrent.name}\n*Daily Hours:* ${dailyHours} hrs/day\n*Burner Feed Rate:* ${fuelKgPerHour} kg/hr\n*Estimated Monthly Savings:* ₹${monthlySavings.toLocaleString("en-IN")}\n*Projected Annual Savings:* ₹${annualSavings.toLocaleString("en-IN")}\n\nPlease share suitable burner model quotation & pellet delivery details.`;
+    const text = `*Fuel Savings Inquiry - ONE FLAME*\n\n*Current Fuel:* ${activeCurrent.name}\n*Daily Hours:* ${dailyHours} hrs/day\n*Burner Feed Rate:* ${fuelKgPerHour} kg/hr\n*Estimated Monthly Savings:* ₹${monthlySavings.toLocaleString("en-IN")}\n*Projected Annual Savings:* ₹${annualSavings.toLocaleString("en-IN")}\n\nPlease share suitable One Flame burner model quotation & pellet delivery details.`;
     window.open(`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
@@ -69,15 +69,15 @@ export default function SavingsCalculator() {
         
         {/* Section Header with Bilingual Punch */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border-2 border-[#74bf1a]/30">
-            <Calculator className="w-3.5 h-3.5 text-[#5c9914]" />
-            <span>Interactive ROI Calculator • लागत एवं बचत का हिसाब</span>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">
+            <Calculator className="w-3.5 h-3.5 text-[#ff5500]" />
+            <span>ONE FLAME ROI Calculator • लागत एवं बचत का हिसाब</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             Calculate Your Industrial Fuel Cost Savings
           </h2>
           <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
-            अपने वर्तमान ईंधन का चयन करें और देखें कि Deo Enterprise बायोमास तकनीक से हर महीने कितने रुपयों की सीधी बचत होगी।
+            अपने वर्तमान ईंधन का चयन करें और देखें कि One Flame बायोमास तकनीक से हर महीने कितने रुपयों की सीधी बचत होगी।
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function SavingsCalculator() {
               {/* Step 1: Fuel Selection */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2.5 flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-[#0a1128] text-white flex items-center justify-center text-[10px] font-mono">1</span>
+                  <span className="w-5 h-5 rounded-full bg-[#0c1427] text-white flex items-center justify-center text-[10px] font-mono">1</span>
                   <span>Select Current Conventional Fuel:</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -100,15 +100,15 @@ export default function SavingsCalculator() {
                     onClick={() => setCurrentFuel("lpg")}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between ${
                       currentFuel === "lpg"
-                        ? "bg-[#ecf8d9] border-[#74bf1a] text-slate-950 shadow-sm"
+                        ? "bg-orange-50 border-orange-500 text-slate-950 shadow-sm"
                         : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-900">Commercial LPG</span>
-                      {currentFuel === "lpg" && <Check className="w-4 h-4 text-[#5c9914]" />}
+                      {currentFuel === "lpg" && <Check className="w-4 h-4 text-[#ff5500]" />}
                     </div>
-                    <span className="text-[11px] text-[#5c9914] font-bold">₹95 / kg (Cylinder)</span>
+                    <span className="text-[11px] text-[#ea580c] font-bold">₹95 / kg (Cylinder)</span>
                   </button>
 
                   <button
@@ -116,15 +116,15 @@ export default function SavingsCalculator() {
                     onClick={() => setCurrentFuel("coal")}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between ${
                       currentFuel === "coal"
-                        ? "bg-[#ecf8d9] border-[#74bf1a] text-slate-950 shadow-sm"
+                        ? "bg-orange-50 border-orange-500 text-slate-950 shadow-sm"
                         : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-900">Steam Coal / Coke</span>
-                      {currentFuel === "coal" && <Check className="w-4 h-4 text-[#5c9914]" />}
+                      {currentFuel === "coal" && <Check className="w-4 h-4 text-[#ff5500]" />}
                     </div>
-                    <span className="text-[11px] text-[#5c9914] font-bold">₹20 / kg (Raw)</span>
+                    <span className="text-[11px] text-[#ea580c] font-bold">₹20 / kg (Raw)</span>
                   </button>
 
                   <button
@@ -132,15 +132,15 @@ export default function SavingsCalculator() {
                     onClick={() => setCurrentFuel("diesel")}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between ${
                       currentFuel === "diesel"
-                        ? "bg-[#ecf8d9] border-[#74bf1a] text-slate-950 shadow-sm"
+                        ? "bg-orange-50 border-orange-500 text-slate-950 shadow-sm"
                         : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-900">Diesel / LDO</span>
-                      {currentFuel === "diesel" && <Check className="w-4 h-4 text-[#5c9914]" />}
+                      {currentFuel === "diesel" && <Check className="w-4 h-4 text-[#ff5500]" />}
                     </div>
-                    <span className="text-[11px] text-[#5c9914] font-bold">₹94 / Litre</span>
+                    <span className="text-[11px] text-[#ea580c] font-bold">₹94 / Litre</span>
                   </button>
 
                   <button
@@ -148,20 +148,20 @@ export default function SavingsCalculator() {
                     onClick={() => setCurrentFuel("wood")}
                     className={`p-3 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between ${
                       currentFuel === "wood"
-                        ? "bg-[#ecf8d9] border-[#74bf1a] text-slate-950 shadow-sm"
+                        ? "bg-orange-50 border-orange-500 text-slate-950 shadow-sm"
                         : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-900">Firewood (लकड़ी)</span>
-                      {currentFuel === "wood" && <Check className="w-4 h-4 text-[#5c9914]" />}
+                      {currentFuel === "wood" && <Check className="w-4 h-4 text-[#ff5500]" />}
                     </div>
-                    <span className="text-[11px] text-[#5c9914] font-bold">₹10 / kg</span>
+                    <span className="text-[11px] text-[#ea580c] font-bold">₹10 / kg</span>
                   </button>
                 </div>
                 <div className="p-2.5 mt-2 rounded-xl bg-white border-2 border-slate-200 text-[11px] text-slate-600 flex items-center justify-between">
                   <span>Selected: <strong>{activeCurrent.name}</strong></span>
-                  <span className="text-[#5c9914] font-bold">Deo Pellets: ₹14/kg</span>
+                  <span className="text-emerald-700 font-bold">One Flame Pellets: ₹14/kg</span>
                 </div>
               </div>
 
@@ -169,10 +169,10 @@ export default function SavingsCalculator() {
               <div className="p-4 rounded-2xl bg-white border-2 border-slate-200 space-y-2">
                 <div className="flex justify-between items-center text-xs font-bold text-slate-900">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-[#0a1128] text-white flex items-center justify-center text-[10px] font-mono">2</span>
+                    <span className="w-5 h-5 rounded-full bg-[#0c1427] text-white flex items-center justify-center text-[10px] font-mono">2</span>
                     <span>Daily Bhatti / Kitchen Operation Hours:</span>
                   </span>
-                  <span className="text-[#5c9914] font-mono text-sm font-bold bg-[#ecf8d9] px-2 py-0.5 rounded">
+                  <span className="text-white font-mono text-sm font-bold bg-gradient-to-r from-[#ff5500] to-[#ea580c] px-2.5 py-0.5 rounded-lg shadow-2xs">
                     {dailyHours} Hours / Day
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export default function SavingsCalculator() {
                   step="1"
                   value={dailyHours}
                   onChange={(e) => setDailyHours(Number(e.target.value))}
-                  className="w-full accent-[#74bf1a] cursor-pointer h-2.5 bg-slate-200 rounded-lg touch-pan-x"
+                  className="w-full accent-[#ff5500] cursor-pointer h-2.5 bg-slate-200 rounded-lg touch-pan-x"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 font-medium">
                   <span>4 hrs (Small Eatery)</span>
@@ -196,10 +196,10 @@ export default function SavingsCalculator() {
               <div className="p-4 rounded-2xl bg-white border-2 border-slate-200 space-y-2">
                 <div className="flex justify-between items-center text-xs font-bold text-slate-900">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-[#0a1128] text-white flex items-center justify-center text-[10px] font-mono">3</span>
+                    <span className="w-5 h-5 rounded-full bg-[#0c1427] text-white flex items-center justify-center text-[10px] font-mono">3</span>
                     <span>Burner Pellet Feeding Rate:</span>
                   </span>
-                  <span className="text-[#5c9914] font-mono text-sm font-bold bg-[#ecf8d9] px-2 py-0.5 rounded">
+                  <span className="text-white font-mono text-sm font-bold bg-gradient-to-r from-[#ff5500] to-[#ea580c] px-2.5 py-0.5 rounded-lg shadow-2xs">
                     {fuelKgPerHour} kg / hr
                   </span>
                 </div>
@@ -210,7 +210,7 @@ export default function SavingsCalculator() {
                   step="1"
                   value={fuelKgPerHour}
                   onChange={(e) => setFuelKgPerHour(Number(e.target.value))}
-                  className="w-full accent-[#74bf1a] cursor-pointer h-2.5 bg-slate-200 rounded-lg touch-pan-x"
+                  className="w-full accent-[#ff5500] cursor-pointer h-2.5 bg-slate-200 rounded-lg touch-pan-x"
                 />
                 <div className="flex justify-between text-[10px] text-slate-500 font-medium">
                   <span>BRV30 (5–15 kg/h)</span>
@@ -221,75 +221,75 @@ export default function SavingsCalculator() {
 
             </div>
 
-            {/* Right Column: Live Savings Result Box (Deep Navy #0a1128 & Logo Green) */}
+            {/* Right Column: Live Savings Result Box (Carbon & Flame Glow) */}
             <div className="lg:col-span-6 flex flex-col justify-between">
-              <div className="p-5 sm:p-7 rounded-2xl bg-[#0a1128] border-2 border-[#1e2f5b] text-white space-y-5 shadow-2xl relative overflow-hidden flex flex-col justify-between h-full">
+              <div className="p-5 sm:p-7 rounded-2xl bg-[#0c1427] border-2 border-slate-800 text-white space-y-5 shadow-2xl relative overflow-hidden flex flex-col justify-between h-full">
                 
                 {/* Glow */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[#74bf1a]/15 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff5500]/15 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="space-y-4">
                   {/* Title and Percentage Badge */}
-                  <div className="flex items-center justify-between border-b border-[#1e2f5b] pb-3">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                     <span className="text-xs text-slate-300 uppercase font-bold tracking-wider">
                       Live Economics Analysis
                     </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-black bg-[#74bf1a] text-slate-950 shadow-md">
+                    <span className="px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-[#ff5500] to-[#ea580c] text-white shadow-md shadow-orange-500/30">
                       SAVE {savingsPercent}% COST
                     </span>
                   </div>
 
                   {/* Comparison Rows */}
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs sm:text-sm p-2.5 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b]">
+                    <div className="flex items-center justify-between text-xs sm:text-sm p-2.5 rounded-xl bg-[#080d1a] border border-slate-800">
                       <span className="text-slate-300 font-medium">Current Fuel Cost (Monthly):</span>
                       <span className="font-bold text-red-400 font-mono text-base">
                         ₹{(currentDailyCost * 26).toLocaleString("en-IN")}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs sm:text-sm p-2.5 rounded-xl bg-[#0f1c3f] border border-[#1e2f5b]">
-                      <span className="text-slate-300 font-medium">DEO Biomass Pellets (Monthly):</span>
-                      <span className="font-bold text-[#74bf1a] font-mono text-base">
+                    <div className="flex items-center justify-between text-xs sm:text-sm p-2.5 rounded-xl bg-[#080d1a] border border-slate-800">
+                      <span className="text-slate-300 font-medium">ONE FLAME Pellets (Monthly):</span>
+                      <span className="font-bold text-emerald-400 font-mono text-base">
                         ₹{(pelletDailyCost * 26).toLocaleString("en-IN")}
                       </span>
                     </div>
                   </div>
 
                   {/* Big Glowing Monthly Net Savings Card */}
-                  <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#74bf1a] to-[#8fe022] text-slate-950 text-center space-y-1 shadow-lg shadow-[#74bf1a]/25">
-                    <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-900 block">
+                  <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] text-white text-center space-y-1 shadow-lg shadow-orange-500/25">
+                    <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-amber-100 block">
                       Estimated Net Monthly Cash Savings:
                     </span>
-                    <div className="text-3xl sm:text-4xl font-black font-mono tracking-tight">
+                    <div className="text-3xl sm:text-4xl font-black font-mono tracking-tight drop-shadow-sm">
                       ₹{monthlySavings.toLocaleString("en-IN")}
                     </div>
-                    <div className="text-xs text-slate-900 font-bold pt-1 flex items-center justify-center gap-1.5">
+                    <div className="text-xs text-amber-100 font-bold pt-1 flex items-center justify-center gap-1.5">
                       <span>Annual Savings:</span>
-                      <strong className="font-black text-slate-950">₹{annualSavings.toLocaleString("en-IN")} / year</strong>
+                      <strong className="font-black text-white">₹{annualSavings.toLocaleString("en-IN")} / year</strong>
                     </div>
                   </div>
 
                   {/* Payback period note */}
-                  <div className="p-2.5 rounded-xl bg-[#070c1e] border border-[#1e2f5b] text-[11px] text-slate-300 flex items-center justify-between">
+                  <div className="p-2.5 rounded-xl bg-[#060b17] border border-slate-800 text-[11px] text-slate-300 flex items-center justify-between">
                     <span>Payback Period on Burner:</span>
-                    <span className="font-bold text-[#74bf1a]">3 to 5 Months Only</span>
+                    <span className="font-bold text-[#ff5500]">3 to 5 Months Only</span>
                   </div>
                 </div>
 
                 {/* Direct Action Button to WhatsApp */}
-                <div className="pt-4 mt-2 border-t border-[#1e2f5b] space-y-2">
+                <div className="pt-4 mt-2 border-t border-slate-800 space-y-2">
                   <button
                     type="button"
                     onClick={handleWhatsAppInquiry}
-                    className="w-full py-3.5 px-5 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-[#74bf1a]/30 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    className="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] hover:from-[#ea580c] hover:to-[#ff5500] text-white font-black text-xs sm:text-sm transition shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                   >
                     <MessageSquare className="w-4 h-4 shrink-0" />
                     <span>Claim This Saving on WhatsApp</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                   <p className="text-[10px] text-slate-400 text-center">
-                    *Calculations based on 26 monthly working days and verified Gorakhpur commercial rates.
+                    *Calculations based on 26 monthly working days and verified commercial market rates.
                   </p>
                 </div>
 

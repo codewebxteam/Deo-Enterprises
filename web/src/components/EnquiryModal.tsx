@@ -47,7 +47,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
   };
 
   const handleWhatsAppForward = () => {
-    const text = `*New Instant Enquiry - DEO ENTERPRISE*\n*Name:* ${formData.name || "Customer"}\n*Phone:* ${formData.phone}\n*City:* ${formData.city}\n*Product:* ${productPrefill || formData.interestedProduct}\n*Message:* ${formData.message || "Please provide quotation."}`;
+    const text = `*New Instant Enquiry - ONE FLAME*\n*Name:* ${formData.name || "Customer"}\n*Phone:* ${formData.phone}\n*City:* ${formData.city}\n*Product:* ${productPrefill || formData.interestedProduct}\n*Message:* ${formData.message || "Please provide quotation."}`;
     window.open(`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
@@ -66,17 +66,17 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
 
         {submitted ? (
           <div className="text-center py-6 sm:py-8 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#ecf8d9] text-[#5c9914] flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-700 border-2 border-emerald-300 flex items-center justify-center mx-auto shadow-xs">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <h3 className="text-xl font-bold text-slate-900">Quotation Request Received</h3>
             <p className="text-xs text-slate-600">
-              Our engineering team will call you at <span className="text-[#5c9914] font-bold">{formData.phone}</span> shortly.
+              Our engineering team will call you at <span className="text-[#ff5500] font-bold">{formData.phone}</span> shortly.
             </p>
             <div className="pt-2 flex flex-col gap-2">
               <button
                 onClick={handleWhatsAppForward}
-                className="w-full py-3 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer active:scale-95"
+                className="w-full py-3 rounded-full bg-gradient-to-r from-[#ff5500] to-[#ea580c] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer active:scale-95"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat on WhatsApp Directly</span>
@@ -95,7 +95,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#5c9914]">Deo Enterprise Direct</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#ff5500]">ONE FLAME Factory Direct</span>
               <h3 className="text-lg sm:text-xl font-black text-slate-900">
                 Request Factory Quotation
               </h3>
@@ -110,7 +110,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Full Name"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#ff5500] focus:bg-white outline-none"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="e.g. 7052529336"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#ff5500] focus:bg-white outline-none"
               />
             </div>
 
@@ -135,7 +135,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                   placeholder="Gorakhpur / Lucknow"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#ff5500] focus:bg-white outline-none"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 <select
                   value={formData.businessType}
                   onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#ff5500] focus:bg-white outline-none"
                 >
                   <option value="Namkeen Manufacturing">Namkeen Factory</option>
                   <option value="Catering / Wedding">Catering / Banquet</option>
@@ -173,7 +173,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Current daily fuel used or specific requirements"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#74bf1a] focus:bg-white outline-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#ff5500] focus:bg-white outline-none"
               />
             </div>
 
@@ -181,7 +181,7 @@ export default function EnquiryModal({ isOpen, onClose, productPrefill = "" }: E
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#74bf1a]/30 transition cursor-pointer active:scale-95 disabled:opacity-50"
+                className="w-full py-3 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] hover:from-[#ea580c] hover:to-[#ff5500] text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/30 transition cursor-pointer active:scale-95 disabled:opacity-50"
               >
                 {loading ? "Submitting..." : "Send Request"}
                 <Send className="w-4 h-4" />

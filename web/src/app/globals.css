@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050b16;
+  --background: #060b17;
   --foreground: #f8fafc;
-  /* Brand Theme Colors */
-  --brand-green: #74bf1a;       /* 40% primary logo green */
-  --brand-green-dark: #5c9914;  /* darker logo green */
-  --brand-green-light: #ecf8d9; /* light green tint */
-  --brand-navy: #0a1128;        /* 30% deep navy blue */
-  --brand-navy-card: #0f1c3f;   /* navy card background */
-  --brand-navy-border: #1e2f5b; /* navy subtle border */
+  
+  /* ONE FLAME Color Palette */
+  /* 1. Fiery Flame (Orange & Amber) - Fire, Heat, Burner Power */
+  --brand-flame: #ff5500;
+  --brand-flame-hover: #ea580c;
+  --brand-flame-glow: rgba(255, 85, 0, 0.4);
+  --brand-amber: #f59e0b;
+  
+  /* 2. Eco Leaf Green - Biomass, Agriculture, Stubble Recycling */
+  --brand-green: #16a34a;
+  --brand-green-hover: #15803d;
+  --brand-green-light: #dcfce7;
+  --brand-green-glow: rgba(22, 163, 74, 0.35);
+
+  /* 3. Deep Carbon / Navy - High Contrast Industrial Background */
+  --brand-navy: #060b17;
+  --brand-navy-card: #0c1427;
+  --brand-navy-border: #1e293b;
 }
 
 @theme inline {
@@ -22,7 +33,7 @@ html {
 }
 
 body {
-  background-color: #050b16;
+  background-color: #060b17;
   color: #f8fafc;
   font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
@@ -33,26 +44,43 @@ body {
   font-family: var(--font-syne), "Segoe UI", sans-serif;
 }
 
-/* Custom scrollbars */
+/* Custom scrollbars with One Flame gradient */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050b16;
+  background: #060b17;
 }
 ::-webkit-scrollbar-thumb {
-  background: #74bf1a;
+  background: linear-gradient(180deg, #ff5500 0%, #16a34a 100%);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5c9914;
+  background: #ea580c;
 }
 
 /* Custom Brand Utilities */
-.glow-brand-green {
-  box-shadow: 0 10px 35px -5px rgba(116, 191, 26, 0.45);
+.glow-flame {
+  box-shadow: 0 10px 35px -5px rgba(255, 85, 0, 0.45);
 }
 
-.glow-amber-fire {
-  box-shadow: 0 10px 40px -5px rgba(245, 158, 11, 0.35);
+.glow-green {
+  box-shadow: 0 10px 35px -5px rgba(22, 163, 74, 0.45);
+}
+
+.glow-flame-sm {
+  box-shadow: 0 4px 20px -2px rgba(255, 85, 0, 0.3);
+}
+
+/* Dual Flame & Leaf Gradient Text */
+.text-gradient-flame {
+  background: linear-gradient(135deg, #ff6b00 0%, #ff3d00 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-eco {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

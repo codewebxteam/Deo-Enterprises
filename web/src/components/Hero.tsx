@@ -10,7 +10,7 @@ interface HeroProps {
 
 export default function Hero({ onOpenEnquiry }: HeroProps) {
   return (
-    <section className="relative w-full bg-[#050b16] overflow-hidden">
+    <section className="relative w-full bg-[#060b17] overflow-hidden">
       
       {/* ============================================================== */}
       {/* 1. DESKTOP VIEW (Screens >= 1024px: Full-screen Side-by-Side) */}
@@ -21,20 +21,20 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
         <div className="absolute inset-0 w-full h-full z-0">
           <img
             src="/images/hero.png"
-            alt="DEO Enterprise Biomass Bhatti with high roaring flame and pellets"
+            alt="One Flame Industrial Biomass Burner Bhatti with roaring flame"
             className="w-full h-full object-cover object-[84%_center]"
           />
           
           {/* Left-Side Solid-to-Transparent Dark Gradient (Right side 100% untouched) */}
-          <div className="absolute inset-y-0 left-0 w-[54%] bg-gradient-to-r from-[#050b16] via-[#050b16]/98 via-75% to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-[54%] bg-gradient-to-r from-[#060b17] via-[#060b17]/98 via-75% to-transparent pointer-events-none" />
         </div>
 
-        {/* Floating Green Badge on Desktop (Top Right over hero machine) */}
+        {/* Floating One Flame Badge on Desktop (Top Right over hero machine) */}
         <div className="absolute top-8 right-10 z-10 pointer-events-none">
-          <div className="flex flex-col items-center justify-center w-24 h-24 rounded-full bg-[#74bf1a] text-slate-950 font-black text-xs text-center shadow-2xl shadow-[#74bf1a]/40 border-2 border-white/30 backdrop-blur-md transform hover:scale-105 transition">
-            <Leaf className="w-5 h-5 text-slate-950 mb-0.5" />
-            <span className="leading-tight text-[11px] font-extrabold uppercase">Go Green</span>
-            <span className="leading-tight text-[10px] font-black uppercase">Go Biomass</span>
+          <div className="flex flex-col items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-[#ff5500] via-[#ea580c] to-[#f59e0b] text-white font-black text-xs text-center shadow-2xl shadow-orange-500/40 border-2 border-white/40 backdrop-blur-md transform hover:scale-105 transition">
+            <Flame className="w-6 h-6 text-white mb-0.5 animate-pulse" />
+            <span className="leading-tight text-[11px] font-extrabold uppercase">ONE FLAME</span>
+            <span className="leading-tight text-[9px] font-bold uppercase text-amber-200">Go Green Bio</span>
           </div>
         </div>
 
@@ -43,17 +43,17 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           <div className="max-w-2xl space-y-6 text-left">
             
             {/* Top Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#050b16]/90 border border-white/15 backdrop-blur-md shadow-sm">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#74bf1a] animate-pulse"></span>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#74bf1a]">
-                Sustainable Biomass Energy
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#060b17]/90 border border-orange-500/30 backdrop-blur-md shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5500] animate-pulse"></span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#ff5500]">
+                ONE FLAME • Sustainable Biomass Energy
               </span>
             </div>
 
             {/* Display Headline (Syne font) */}
             <h1 className="text-5xl lg:text-6xl xl:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.08]">
               Turning Agricultural Waste<br />
-              Into <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#74bf1a] via-[#8ce820] to-[#74bf1a]">Powerful Energy.</span>
+              Into <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#f97316] to-[#f59e0b]">Powerful Energy.</span>
             </h1>
 
             {/* Subtitle */}
@@ -70,7 +70,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
             <div className="flex items-center gap-4 pt-2">
               <Link
                 href="/#products"
-                className="px-8 py-4 rounded-full bg-[#74bf1a] hover:bg-[#64a914] text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-[#74bf1a]/30 hover:shadow-[#74bf1a]/50 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2.5 cursor-pointer"
+                className="px-8 py-4 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] hover:from-[#ea580c] hover:to-[#ff5500] text-white font-black text-sm sm:text-base shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2.5 cursor-pointer"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -78,25 +78,25 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
 
               <button
                 onClick={onOpenEnquiry}
-                className="px-8 py-4 rounded-full bg-[#050b16]/80 hover:bg-[#050b16] border border-white/25 hover:border-[#74bf1a]/60 text-white font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2 cursor-pointer backdrop-blur-md"
+                className="px-8 py-4 rounded-full bg-[#060b17]/80 hover:bg-[#060b17] border-2 border-slate-700 hover:border-[#ff5500]/60 text-white font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2 cursor-pointer backdrop-blur-md"
               >
                 <span>Get Factory Quotation</span>
               </button>
             </div>
 
             {/* 3 Sleek Micro Badges */}
-            <div className="pt-6 border-t border-white/10 flex items-center gap-6 text-xs text-slate-300 font-medium">
+            <div className="pt-6 border-t border-slate-800 flex items-center gap-6 text-xs text-slate-300 font-medium">
               <div className="flex items-center gap-2">
-                <Leaf className="w-4 h-4 text-[#74bf1a] shrink-0" />
-                <span>Waste to Clean Energy</span>
+                <Leaf className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>100% Eco Biomass</span>
               </div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#74bf1a] shrink-0" />
+                <TrendingUp className="w-4 h-4 text-[#ff5500] shrink-0" />
                 <span>Save 40% to 50% Cost</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#74bf1a] shrink-0" />
-                <span>~1% Low Ash Residue</span>
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>~1% Clean Low Ash</span>
               </div>
             </div>
 
@@ -109,36 +109,36 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
       {/* ============================================================== */}
       {/* 2. MOBILE & TABLET VIEW (Screens < 1024px: Clean Stacked Showcase) */}
       {/* ============================================================== */}
-      <div className="block lg:hidden px-4 sm:px-6 pt-8 pb-12">
-        <div className="max-w-xl mx-auto space-y-6">
+      <div className="block lg:hidden px-4 sm:px-6 pt-6 pb-10">
+        <div className="max-w-xl mx-auto space-y-5">
           
           {/* Top Pill Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#74bf1a] animate-pulse"></span>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#74bf1a]">
-              Sustainable Biomass Energy
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-orange-500/30 backdrop-blur-md shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse"></span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff5500]">
+              ONE FLAME • Clean Bio Energy
             </span>
           </div>
 
           {/* Mobile Display Headline */}
           <h1 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white leading-[1.14]">
             Turning Agricultural Waste<br />
-            Into <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#74bf1a] via-[#8ce820] to-[#74bf1a]">Powerful Energy.</span>
+            Into <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#f97316] to-[#f59e0b]">Powerful Energy.</span>
           </h1>
 
           {/* Mobile Subtitle */}
           <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
             Advanced biomass pellet fuel & intelligent automated burner systems replacing coal and LPG with <strong className="text-white font-bold">40% to 50% fuel economy.</strong>
-            <span className="block text-[#74bf1a] font-medium mt-1">
+            <span className="block text-[#ff5500] font-medium mt-1">
               कोयले और कमर्शियल LPG की तुलना में भारी ईंधन बचत।
             </span>
           </p>
 
           {/* Mobile Action Buttons (Full-width, thumb-friendly) */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
             <Link
               href="/#products"
-              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#74bf1a] to-[#8ce820] hover:from-[#64a914] hover:to-[#74bf1a] text-slate-950 font-black text-sm shadow-xl shadow-[#74bf1a]/30 active:scale-95 flex items-center justify-center gap-2 text-center"
+              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] text-white font-black text-sm shadow-xl shadow-orange-500/30 active:scale-95 flex items-center justify-center gap-2 text-center"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -146,7 +146,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
 
             <button
               onClick={onOpenEnquiry}
-              className="w-full py-3.5 px-6 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 hover:border-white/40 text-white font-bold text-sm transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-full bg-white/5 hover:bg-white/10 border-2 border-slate-700 hover:border-slate-500 text-white font-bold text-sm transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Get Factory Quotation</span>
             </button>
@@ -155,52 +155,56 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           {/* ========================================================== */}
           {/* CENTERPIECE PRODUCT SHOWCASE (100% Unobstructed Hero Photo) */}
           {/* ========================================================== */}
-          <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0a1128] mt-6 group">
+          <div className="relative rounded-3xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-[#0c1427] mt-5 group">
             
             {/* Ambient Background Glow Behind Card */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-[#74bf1a]/20 to-amber-500/10 rounded-3xl blur-lg pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#ff5500]/15 via-transparent to-emerald-500/10 pointer-events-none" />
 
-            {/* Full High-Resolution Bhatti Photograph */}
-            <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden">
+            {/* Photo Container */}
+            <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-900">
               <img
                 src="/images/hero.png"
-                alt="DEO Enterprise Biomass Bhatti with high roaring flame and pellets"
-                className="w-full h-full object-cover object-center"
+                alt="One Flame Biomass Bhatti with high roaring flame and pellets"
+                className="w-full h-full object-cover object-[78%_center] group-hover:scale-105 transition-transform duration-700"
               />
-
-              {/* Floating Green Badge (Top Right) */}
-              <div className="absolute top-3 right-3 bg-[#74bf1a] text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 border border-white/30 backdrop-blur-xs">
-                <Leaf className="w-3.5 h-3.5 text-slate-950 shrink-0" />
-                <span>Go Green, Go Biomass</span>
-              </div>
-
-              {/* Bottom Translucent Pill Over Image */}
-              <div className="absolute bottom-3 inset-x-3 bg-[#050b16]/85 backdrop-blur-md border border-white/15 px-3 py-2 rounded-xl flex items-center justify-between text-white text-[11px]">
-                <div className="flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0 animate-pulse" />
-                  <span className="font-bold truncate">Automatic Bhatti & Burners</span>
+              {/* Subtle bottom gradient to ensure text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060b17] via-transparent to-transparent pointer-events-none" />
+              
+              {/* Floating Top-Right Pill Badge on mobile */}
+              <div className="absolute top-3.5 right-3.5 z-10">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060b17]/90 text-white font-bold text-[11px] border border-orange-500/40 backdrop-blur-md shadow-lg">
+                  <Flame className="w-3.5 h-3.5 text-[#ff5500]" />
+                  <span>ONE FLAME</span>
                 </div>
-                <span className="font-mono text-[#74bf1a] font-bold text-[10px] shrink-0">
-                  20k – 2 Lakh Kcal
-                </span>
               </div>
+            </div>
+
+            {/* Bottom Info Bar inside Card */}
+            <div className="p-4 bg-[#0c1427] border-t-2 border-slate-800 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#ff5500] animate-pulse"></div>
+                <span className="font-bold text-white">Automatic Bhatti & Burners</span>
+              </div>
+              <span className="font-mono text-emerald-400 font-bold bg-[#060b17] px-2.5 py-1 rounded-full border border-slate-800">
+                20k – 2 Lakh Kcal
+              </span>
             </div>
 
           </div>
 
-          {/* 3 Sleek Micro Badges below the image on mobile */}
-          <div className="pt-2 grid grid-cols-3 gap-2 text-center text-[10px] sm:text-xs text-slate-300 font-medium">
-            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center gap-1">
-              <Leaf className="w-4 h-4 text-[#74bf1a]" />
-              <span className="leading-tight">Waste to Energy</span>
+          {/* 3 Mobile Badges */}
+          <div className="grid grid-cols-3 gap-2 pt-2 text-center">
+            <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+              <Leaf className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
+              <span className="text-[10px] text-slate-300 font-medium block">100% Eco Bio</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center gap-1">
-              <TrendingUp className="w-4 h-4 text-[#74bf1a]" />
-              <span className="leading-tight">Save 40%-50%</span>
+            <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+              <TrendingUp className="w-4 h-4 text-[#ff5500] mx-auto mb-1" />
+              <span className="text-[10px] text-slate-300 font-medium block">Save 40-50%</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center gap-1">
-              <ShieldCheck className="w-4 h-4 text-[#74bf1a]" />
-              <span className="leading-tight">~1% Low Ash</span>
+            <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
+              <span className="text-[10px] text-slate-300 font-medium block">&lt;1% Low Ash</span>
             </div>
           </div>
 

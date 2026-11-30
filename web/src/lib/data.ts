@@ -1,4 +1,4 @@
-// DEO ENTERPRISE - Master Product, Specifications & Ecosystem Data
+// ONE FLAME - Master Product, Specifications & Ecosystem Data
 
 export interface BurnerModel {
   id: string;
@@ -52,9 +52,10 @@ export interface ApplicationIndustry {
 
 // Company Master Details
 export const COMPANY_DETAILS = {
-  name: "DEO ENTERPRISE",
-  tagline: "Powering Industries with Sustainable Biomass Energy",
-  taglineHindi: "स्वच्छ, किफायती और आत्मनिर्भर बायोमास ऊर्जा क्रांति",
+  name: "ONE FLAME",
+  brandName: "One Flame",
+  tagline: "Clean Biomass Fuel & High-Efficiency Pellet Burners",
+  taglineHindi: "स्वच्छ बायोमास ईंधन एवं आधुनिक ऑटोमैटिक बर्नर क्रांति",
   address: "Village – Baikunthpur, Belwa-Babu Sundar Nagar, District – Gorakhpur, Uttar Pradesh, India – 273202",
   city: "Gorakhpur",
   state: "Uttar Pradesh",
@@ -194,7 +195,7 @@ export const PELLET_SPECS: PelletSpec[] = [
   {
     property: "Ash Content",
     specification: "Brochure spec: Below 14% (Tested claimed: ~1%)",
-    description: "Brochure shows below 14%; Deo Enterprise field trials show ~1 kg ash from 100 kg fuel.",
+    description: "Brochure shows below 14%; One Flame field trials show ~1 kg ash from 100 kg fuel.",
     commercialBenefit: "Minimal burner cleaning frequency; ash can be recycled as organic potassium fertilizer."
   },
   {
@@ -271,7 +272,7 @@ export const TARGET_APPLICATIONS: ApplicationIndustry[] = [
     titleHindi: "नमकीन एवं स्नैक्स निर्माण इकाइयाँ",
     suitableBurner: "BRV30-1 & BRV50-1",
     typicalSavings: "40% to 55% Cost Reduction vs LPG",
-    description: "Continuous frying requires rock-steady oil temperature. Deo Enterprise burners maintain exact oil temp without soot falling into food oil.",
+    description: "Continuous frying requires rock-steady oil temperature. One Flame burners maintain exact oil temp without soot falling into food oil.",
     benefits: [
       "No food contamination from coal dust",
       "Stable oil frying temperature",
@@ -367,11 +368,11 @@ export const FUEL_PACKAGES = [
 
 // The Complete 10-Step Customer Journey
 export const CUSTOMER_JOURNEY_STEPS = [
-  { step: 1, title: "Discover & Consult", desc: "Discover Deo Enterprise online or through local Gorakhpur showroom with expert fuel capacity audit." },
+  { step: 1, title: "Discover & Consult", desc: "Discover One Flame online or through local Gorakhpur showroom with expert fuel capacity audit." },
   { step: 2, title: "Choose Burner Model", desc: "Select BRV30-1, BRV50-1, or BRV50-2 based on your kitchen or factory Kcal requirement." },
   { step: 3, title: "Stove Delivery & Setup", desc: "Doorstep machine delivery with on-site technician installation and operator training." },
   { step: 4, title: "Initial Fuel Package", desc: "Comes with complimentary initial pellet fuel bags to start production immediately." },
-  { step: 5, title: "Mobile App Registration", desc: "Customer registers their burner serial number in the Deo Enterprise App for active warranty." },
+  { step: 5, title: "Mobile App Registration", desc: "Customer registers their burner serial number in the One Flame App for active warranty." },
   { step: 6, title: "1-Click Fuel Reorder", desc: "When fuel runs low, simply tap 'Reorder Fuel' on the mobile app or call our support." },
   { step: 7, title: "Fast Local Delivery", desc: "Dispatched from nearby city warehouse or authorized dealer directly to your kitchen." },
   { step: 8, title: "Live Order Tracking", desc: "Track fuel delivery status, dispatch updates, and driver contact directly in the app." },

@@ -74,12 +74,12 @@ export default function TechSection() {
         
         {/* Section Header with Bilingual Punch */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border-2 border-[#74bf1a]/30">
-            <Cpu className="w-3.5 h-3.5 text-[#5c9914]" />
-            <span>State-Of-The-Art Engineering • ऑटोमैटिक आधुनिक तकनीक</span>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">
+            <Flame className="w-3.5 h-3.5 text-[#ff5500]" />
+            <span>ONE FLAME Engineering • ऑटोमैटिक आधुनिक तकनीक</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-            How DEO Biomass Burner Technology Works
+            How ONE FLAME Burner Technology Works
           </h2>
           <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
             कंप्यूटराइज्ड ऑटो-फीडिंग और डुअल एयर ब्लोअर से पाएं एकसमान तेज आंच, बिना किसी धुएं और बिना किसी झंझट के।
@@ -93,14 +93,14 @@ export default function TechSection() {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between group shadow-sm hover:border-[#74bf1a] transition-colors relative overflow-hidden"
+                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between group shadow-sm hover:border-[#ff5500] transition-colors relative overflow-hidden"
               >
                 {/* Subtle top indicator bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#74bf1a] transition-colors" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#ff5500] transition-colors" />
 
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-[#0a1128] text-[#74bf1a] border-2 border-[#1e2f5b] flex items-center justify-center font-bold shadow-md">
+                    <div className="w-12 h-12 rounded-xl bg-[#0c1427] text-[#ff5500] border-2 border-slate-800 flex items-center justify-center font-bold shadow-md">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
@@ -112,7 +112,7 @@ export default function TechSection() {
                     <h3 className="text-base font-bold text-slate-900 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs font-bold text-[#5c9914] mt-0.5">{item.titleHindi}</p>
+                    <p className="text-xs font-bold text-[#ff5500] mt-0.5">{item.titleHindi}</p>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
@@ -120,7 +120,7 @@ export default function TechSection() {
 
                 <div className="pt-3.5 mt-3.5 border-t-2 border-slate-200/80 flex items-center justify-between text-[11px]">
                   <span className="font-semibold text-slate-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#5c9914]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>{item.highlight}</span>
                   </span>
                 </div>
@@ -130,19 +130,19 @@ export default function TechSection() {
         </div>
 
         {/* Closed-Loop Combustion Cycle Roadmap Visual */}
-        <div className="mt-10 sm:mt-12 p-5 sm:p-8 rounded-3xl bg-[#0a1128] border-2 border-[#1e2f5b] text-white shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#74bf1a]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="mt-10 sm:mt-12 p-5 sm:p-8 rounded-3xl bg-[#0c1427] border-2 border-slate-800 text-white shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#ff5500]/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#1e2f5b]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-slate-800">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#74bf1a] block mb-0.5">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff5500] block mb-0.5">
                 Thermal Engineering Cycle
               </span>
               <h4 className="text-base sm:text-xl font-black text-white">
                 4-Stage Closed-Loop Combustion Roadmap
               </h4>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#74bf1a]/20 text-[#74bf1a] border border-[#74bf1a]/40 shrink-0">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-950/80 text-orange-300 border border-orange-700/50 shrink-0">
               ⚡ 220V Single / 415V 3-Phase Compatible
             </span>
           </div>
@@ -151,25 +151,25 @@ export default function TechSection() {
             {cycleSteps.map((st, i) => (
               <div
                 key={i}
-                className="p-4 rounded-2xl bg-[#0f1c3f] border-2 border-[#1e2f5b] relative space-y-2.5 flex flex-col justify-between"
+                className="p-4 rounded-2xl bg-[#080d1a] border-2 border-slate-800 relative space-y-2.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="w-7 h-7 rounded-lg bg-[#74bf1a] text-slate-950 font-mono font-black text-xs flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-lg bg-gradient-to-r from-[#ff5500] to-[#ea580c] text-white font-mono font-black text-xs flex items-center justify-center shadow-xs">
                       {st.step}
                     </span>
-                    <span className="text-[10px] font-mono text-[#74bf1a] font-semibold bg-[#070c1e] px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-amber-300 font-semibold bg-[#050812] px-2 py-0.5 rounded border border-slate-800">
                       {st.metric}
                     </span>
                   </div>
 
                   <h5 className="text-sm font-bold text-white leading-snug">{st.title}</h5>
-                  <p className="text-[11px] font-bold text-[#74bf1a] -mt-1">{st.titleHindi}</p>
+                  <p className="text-[11px] font-bold text-[#ff5500] -mt-1">{st.titleHindi}</p>
                   <p className="text-xs text-slate-300 leading-relaxed pt-1">{st.desc}</p>
                 </div>
 
-                <div className="pt-2 border-t border-[#1e2f5b] flex items-center gap-1.5 text-[10px] text-slate-400">
-                  <Flame className="w-3 h-3 text-[#74bf1a]" />
+                <div className="pt-2 border-t border-slate-800 flex items-center gap-1.5 text-[10px] text-slate-400">
+                  <Flame className="w-3 h-3 text-[#ff5500]" />
                   <span>Automated & Tested</span>
                 </div>
               </div>

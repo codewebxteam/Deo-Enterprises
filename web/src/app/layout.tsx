@@ -17,10 +17,10 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "DEO ENTERPRISE | Sustainable Biomass Energy & Pellet Burners",
-  description: "Manufacturer of Commercial & Industrial Biomass Pellets and Automatic Pellet Burner Stoves (20,000 to 2,00,000 Kcal). Based in Gorakhpur, UP.",
-  keywords: "Biomass Pellets, Biomass Burner, Bhatti, Parali, Agricultural Waste Energy, Gorakhpur, Uttar Pradesh, Deo Enterprise",
-  authors: [{ name: "DEO ENTERPRISE" }],
+  title: "ONE FLAME | Sustainable Biomass Energy & Automated Pellet Burners",
+  description: "One Flame - Premium Manufacturer of Commercial Biomass Pellets and Intelligent Automated Pellet Burner Stoves (20,000 to 2,00,000 Kcal). Based in Gorakhpur, UP.",
+  keywords: "One Flame, Biomass Pellets, Biomass Burner, Bhatti, Parali, Agricultural Waste Energy, Gorakhpur, Uttar Pradesh, Commercial Cooking",
+  authors: [{ name: "ONE FLAME" }],
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${syne.variable} ${outfit.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-[#050b16] text-slate-100 antialiased selection:bg-[#74bf1a] selection:text-slate-950 font-sans">
+      <body className="min-h-screen bg-[#060b17] text-slate-100 antialiased selection:bg-[#ff5500] selection:text-white font-sans">
         {children}
       </body>
     </html>

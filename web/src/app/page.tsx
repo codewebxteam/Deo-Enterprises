@@ -36,7 +36,7 @@ export default function HomePage() {
         {/* Hero Section with hero.png, "Turning Agricultural Waste Into Powerful Energy" & Badges */}
         <Hero onOpenEnquiry={() => handleOpenEnquiry()} />
 
-        {/* About DEO Enterprise - Innovative Biomass Energy Solutions & 4 Highlight Cards */}
+        {/* About ONE FLAME - Innovative Biomass Energy Solutions & 4 Highlight Cards */}
         <AboutSection />
 
         {/* Our Products: Biomass Pellets, Pellet Burners & Why Choose Us Card */}

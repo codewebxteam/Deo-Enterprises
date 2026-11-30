@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Star, Building2, ChefHat, Home, CheckCircle2, Quote, Sparkles } from "lucide-react";
+import { Star, Building2, ChefHat, Home, CheckCircle2, Quote, Sparkles, Flame } from "lucide-react";
 
 export default function TestimonialsSection() {
   const testimonials = [
@@ -12,7 +12,7 @@ export default function TestimonialsSection() {
       location: "Sahjanwa Industrial Area, Gorakhpur",
       icon: Building2,
       savingMetric: "Saved ₹38,000 / Month",
-      review: "DEO Enterprise ka burner lagane ke baad hamara monthly fuel kharcha lagbhag 45% kam ho gaya hai. Pehle LPG cylinder rate badhne se chinta rehti thi, ab fixed pellet supply milti hai. Bahut badhiya service hai!",
+      review: "ONE FLAME ka burner lagane ke baad hamara monthly fuel kharcha lagbhag 45% kam ho gaya hai. Pehle LPG cylinder rate badhne se chinta rehti thi, ab fixed pellet supply milti hai. Bahut badhiya service hai!",
       rating: 5
     },
     {
@@ -32,7 +32,7 @@ export default function TestimonialsSection() {
       location: "Baikunthpur, Gorakhpur",
       icon: Home,
       savingMetric: "On-Time Doorstep Delivery",
-      review: "Pellet fuel mangwana behad aasan hai. Phone ya WhatsApp par order karte hi doorstep delivery mil jati hai. Auto auger feeder se fuel daalne ka koi jhanjhat nahi rehta.",
+      review: "One Flame pellet fuel mangwana behad aasan hai. Phone ya WhatsApp par order karte hi doorstep delivery mil jati hai. Auto auger feeder se fuel daalne ka koi jhanjhat nahi rehta.",
       rating: 5
     }
   ];
@@ -43,9 +43,9 @@ export default function TestimonialsSection() {
         
         {/* Section Header with Bilingual Punch */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#ecf8d9] text-[#5c9914] border-2 border-[#74bf1a]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#5c9914]" />
-            <span>Verified Customer Stories • संतुष्ट ग्राहकों के अनुभव</span>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">
+            <Flame className="w-3.5 h-3.5 text-[#ff5500]" />
+            <span>ONE FLAME Verified Stories • संतुष्ट ग्राहकों के अनुभव</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             What Commercial Kitchen & Factory Owners Say
@@ -62,10 +62,10 @@ export default function TestimonialsSection() {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between shadow-sm hover:border-[#74bf1a] transition-colors relative overflow-hidden group"
+                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between shadow-sm hover:border-[#ff5500] transition-colors relative overflow-hidden group"
               >
                 {/* Top colored indicator */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#74bf1a] transition-colors" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#ff5500] transition-colors" />
 
                 <div className="space-y-3.5">
                   {/* Rating Stars & Verified Badge */}
@@ -75,14 +75,14 @@ export default function TestimonialsSection() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-[#5c9914] bg-[#ecf8d9] px-2 py-0.5 rounded-full border border-[#74bf1a]/30">
+                    <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Verified Buyer</span>
                     </span>
                   </div>
 
                   {/* Saving metric chip */}
-                  <div className="text-[11px] font-bold text-[#0a1128] bg-white border-2 border-slate-200 px-2.5 py-1 rounded-lg inline-block">
+                  <div className="text-[11px] font-bold text-orange-950 bg-orange-50 border-2 border-orange-200 px-2.5 py-1 rounded-lg inline-block">
                     ⚡ {item.savingMetric}
                   </div>
 
@@ -94,14 +94,14 @@ export default function TestimonialsSection() {
 
                 {/* Author Info Footer */}
                 <div className="pt-4 mt-4 border-t-2 border-slate-200/80 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#0a1128] text-[#74bf1a] border-2 border-[#1e2f5b] flex items-center justify-center font-bold shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-xl bg-[#0c1427] text-[#ff5500] border-2 border-slate-800 flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-slate-900 leading-snug">
                       {item.name}
                     </h4>
-                    <p className="text-[11px] font-semibold text-[#5c9914]">
+                    <p className="text-[11px] font-semibold text-emerald-700">
                       {item.business}
                     </p>
                     <p className="text-[10px] text-slate-500">
