@@ -76,7 +76,7 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2 text-xs text-slate-600 font-medium">
-              <li><Link href="/#about" className="hover:text-[#f03e00] transition">About Us</Link></li>
+              <li><Link href="/about" className="hover:text-[#f03e00] transition">About Us (Company Story)</Link></li>
               <li><Link href="/#products" className="hover:text-[#f03e00] transition">Our Products</Link></li>
               <li><Link href="/#comparison" className="hover:text-[#f03e00] transition">Fuel Comparison</Link></li>
               <li><Link href="/#calculator" className="hover:text-[#f03e00] transition">Savings Calculator</Link></li>

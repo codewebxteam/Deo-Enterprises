@@ -68,7 +68,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
     { label: "Savings Calculator", href: "/#comparison" },
     { label: "Industry Applications", href: "/#applications" },
     { label: "Raw Materials", href: "/#raw-materials" },
-    { label: "About Factory", href: "/#about" },
+    { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/#contact" },
   ];
 
@@ -80,9 +80,9 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
       icon: Leaf,
     },
     {
-      label: "About One Flame",
-      desc: "Plant in Gorakhpur, UP",
-      href: "/#about",
+      label: "About Us & Plant",
+      desc: "Deo Enterprises & One Flame",
+      href: "/about",
       icon: Info,
     },
     {
