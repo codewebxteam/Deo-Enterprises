@@ -7,7 +7,6 @@ import AboutSection from "@/components/AboutSection";
 import ProductsSection from "@/components/ProductsSection";
 import ApplicationsSection from "@/components/ApplicationsSection";
 import FuelComparisonSection from "@/components/FuelComparisonSection";
-import TechSection from "@/components/TechSection";
 import RawMaterialsSection from "@/components/RawMaterialsSection";
 import SavingsCalculator from "@/components/SavingsCalculator";
 import EcosystemJourney from "@/components/EcosystemJourney";
@@ -47,9 +46,6 @@ export default function HomePage() {
 
         {/* Fuel Comparison: Conventional Fuel ₹250/hr vs Biomass Pellet ₹150/hr with 40-50% Cost Saving */}
         <FuelComparisonSection />
-
-        {/* Engineering & Technology Breakdown (Auger Feeder & Microprocessor Temp Sensor) */}
-        <TechSection />
 
         {/* 12 Raw Materials (Parali, Rice Husk, Sawdust, Bagasse, etc.) */}
         <RawMaterialsSection />

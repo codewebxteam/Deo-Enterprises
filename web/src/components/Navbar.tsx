@@ -12,7 +12,6 @@ import {
   ChevronDown,
   MapPin,
   Flame,
-  Cpu,
   Leaf,
   Info,
   PhoneCall
@@ -67,19 +66,12 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
     { label: "Products", href: "/#products" },
     { label: "Savings Calculator", href: "/#comparison" },
     { label: "Industry Applications", href: "/#applications" },
-    { label: "Technology & Specs", href: "/#technology" },
     { label: "Raw Materials", href: "/#raw-materials" },
     { label: "About Factory", href: "/#about" },
     { label: "Contact Us", href: "/#contact" },
   ];
 
   const dropdownItems = [
-    {
-      label: "Technology & Specs",
-      desc: "Microprocessor & Auger feeder",
-      href: "/#technology",
-      icon: Cpu,
-    },
     {
       label: "Raw Materials",
       desc: "12 Certified agri-residues",
