@@ -105,48 +105,25 @@ export default function CorporateLocationsSection({
             <div className={`clay-card p-0 bg-white border-2 border-slate-200/90 rounded-3xl flex flex-col justify-between shadow-[0_16px_36px_rgba(15,23,42,0.08)] relative overflow-hidden group hover:shadow-xl transition-all duration-300 ${activeTab === "office" ? "lg:col-span-2 max-w-3xl mx-auto w-full" : ""}`}>
               
               {/* Card Top Visual Banner with Official Machine Visual */}
-              <div className="relative h-44 sm:h-52 w-full bg-slate-900 overflow-hidden">
+              <div className="relative h-36 sm:h-44 w-full bg-slate-900 overflow-hidden">
                 <img
                   src="/images/stove.png"
                   alt="One Flame Commercial Burner Bhatti in Kitchen"
-                  className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 
                 {/* Visual Gradient Shading */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 
                 {/* Top Corner Floating Badge */}
-                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white/20 text-[#f03e00] text-[10px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-white/20 text-[#f03e00] text-[10px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                   <Flame className="w-3.5 h-3.5" />
                   <span>Commercial Energy Venture</span>
                 </div>
 
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[10px] sm:text-xs font-mono font-bold">
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md text-white text-[10px] sm:text-xs font-mono font-bold border border-white/10">
                   Gorakhpur City
                 </div>
-
-                {/* Overlaid Logo and Identity inside Banner */}
-                <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3">
-                  <div className="w-16 sm:w-20 h-12 sm:h-14 rounded-2xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-md">
-                    <img
-                      src="/images/logo.png"
-                      alt="One Flame Official Brand Logo"
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                  <div className="text-left text-white">
-                    <h3 className="text-xl sm:text-2xl font-black leading-tight flex items-center gap-2">
-                      <span>ONE FLAME</span>
-                      <span className="text-[10px] font-bold text-orange-200 bg-orange-600/60 px-2 py-0.5 rounded-full border border-orange-400/40">
-                        Operating Office
-                      </span>
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium">
-                      Brand Operations, Experience Center &amp; Sales Hub
-                    </p>
-                  </div>
-                </div>
-
               </div>
 
               {/* Card Body Content */}
@@ -154,6 +131,28 @@ export default function CorporateLocationsSection({
                 
                 <div className="space-y-4">
                   
+                  {/* Brand Logo & Name Header Row */}
+                  <div className="flex items-center gap-3.5 pb-2 border-b border-slate-100">
+                    <div className="w-16 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-2xs">
+                      <img
+                        src="/images/logo.png"
+                        alt="One Flame Official Brand Logo"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-black text-slate-950 flex items-center gap-2">
+                        <span>ONE FLAME</span>
+                        <span className="text-[10px] sm:text-xs font-bold text-[#f03e00] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                          Operating Office
+                        </span>
+                      </h3>
+                      <p className="text-xs text-slate-600 font-medium">
+                        Brand Operations, Experience Center &amp; Sales Hub
+                      </p>
+                    </div>
+                  </div>
+
                   {/* Physical Address Pod */}
                   <div className="clay-inset p-3.5 rounded-2xl space-y-2 bg-slate-50 border border-slate-200">
                     <div className="flex items-start gap-2.5">
@@ -245,7 +244,7 @@ export default function CorporateLocationsSection({
             <div className={`clay-card p-0 bg-white border-2 border-slate-200/90 rounded-3xl flex flex-col justify-between shadow-[0_16px_36px_rgba(15,23,42,0.08)] relative overflow-hidden group hover:shadow-xl transition-all duration-300 ${activeTab === "plant" ? "lg:col-span-2 max-w-3xl mx-auto w-full" : ""}`}>
               
               {/* Card Top Visual Banner with Genuine Biomass Pellets Photo */}
-              <div className="relative h-44 sm:h-52 w-full bg-slate-900 overflow-hidden">
+              <div className="relative h-36 sm:h-44 w-full bg-slate-900 overflow-hidden">
                 <img
                   src="/images/pallets.png"
                   alt="Deo Enterprises High Density Biomass Pellet Production"
@@ -253,40 +252,17 @@ export default function CorporateLocationsSection({
                 />
                 
                 {/* Visual Gradient Shading */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 
                 {/* Top Corner Floating Badge */}
-                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white/20 text-[#027318] text-[10px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-white/20 text-[#027318] text-[10px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                   <Factory className="w-3.5 h-3.5" />
                   <span>Pellet Manufacturing Plant</span>
                 </div>
 
-                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/30 text-emerald-300 text-[10px] sm:text-xs font-mono font-bold">
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1 rounded-full bg-emerald-950/85 backdrop-blur-md border border-emerald-400/40 text-emerald-300 text-[10px] sm:text-xs font-mono font-bold">
                   Parent Company
                 </div>
-
-                {/* Overlaid Logo and Identity inside Banner */}
-                <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3">
-                  <div className="w-16 sm:w-20 h-12 sm:h-14 rounded-2xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-md">
-                    <img
-                      src="/images/deo-enterprise-logo.png"
-                      alt="Deo Enterprise Official Logo"
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                  <div className="text-left text-white">
-                    <h3 className="text-xl sm:text-2xl font-black leading-tight flex items-center gap-2">
-                      <span>DEO ENTERPRISES</span>
-                      <span className="text-[10px] font-bold text-emerald-200 bg-emerald-700/60 px-2 py-0.5 rounded-full border border-emerald-400/40">
-                        Production Unit
-                      </span>
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium">
-                      High-Capacity Biomass Pellet Plant &amp; Engineering Depot
-                    </p>
-                  </div>
-                </div>
-
               </div>
 
               {/* Card Body Content */}
@@ -294,6 +270,28 @@ export default function CorporateLocationsSection({
                 
                 <div className="space-y-4">
                   
+                  {/* Company Logo & Name Header Row */}
+                  <div className="flex items-center gap-3.5 pb-2 border-b border-slate-100">
+                    <div className="w-16 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-2xs">
+                      <img
+                        src="/images/deo-enterprise-logo.png"
+                        alt="Deo Enterprise Official Logo"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-black text-slate-950 flex items-center gap-2">
+                        <span>DEO ENTERPRISES</span>
+                        <span className="text-[10px] sm:text-xs font-bold text-[#027318] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                          Production Unit
+                        </span>
+                      </h3>
+                      <p className="text-xs text-slate-600 font-medium">
+                        High-Capacity Biomass Pellet Plant &amp; Engineering Depot
+                      </p>
+                    </div>
+                  </div>
+
                   {/* Physical Address Pod */}
                   <div className="clay-inset p-3.5 rounded-2xl space-y-2 bg-slate-50 border border-slate-200">
                     <div className="flex items-start gap-2.5">

@@ -232,11 +232,11 @@ export default function AboutSection() {
         </div>
 
         {/* 3. DIRECTOR'S VISION & LEADERSHIP BLOCK (DIRECTOR-IMAGE.PNG) */}
-        <div className="clay-card p-6 sm:p-8 lg:p-10 bg-slate-900 text-white rounded-3xl shadow-[0_20px_45px_rgba(15,23,42,0.18)] relative overflow-hidden border-2 border-slate-800">
+        <div className="p-6 sm:p-8 lg:p-10 bg-[#090d16] text-white rounded-3xl shadow-[0_24px_50px_rgba(0,0,0,0.5)] relative overflow-hidden border-2 border-slate-800">
           
           {/* Subtle Ambient Backing Glow */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-600/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-600/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
             
@@ -260,11 +260,11 @@ export default function AboutSection() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
                     {/* Badge at Bottom of photo */}
-                    <div className="absolute bottom-3 left-3 right-3 text-left p-2.5 rounded-xl bg-black/70 backdrop-blur-md border border-white/10">
+                    <div className="absolute bottom-3 left-3 right-3 text-left p-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/20 shadow-md">
                       <p className="font-extrabold text-sm sm:text-base text-white leading-tight">
                         Managing Director
                       </p>
-                      <p className="text-[11px] text-amber-300 font-medium">
+                      <p className="text-[11px] text-amber-300 font-semibold mt-0.5">
                         Deo Enterprises &amp; One Flame
                       </p>
                     </div>
@@ -278,7 +278,7 @@ export default function AboutSection() {
             <div className="lg:col-span-7 xl:col-span-8 space-y-4 text-left">
               
               {/* Header Badges */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-mono font-bold tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-white text-[11px] font-mono font-bold tracking-wide shadow-xs">
                 <Quote className="w-3.5 h-3.5 text-amber-400" />
                 <span>DIRECTOR'S MESSAGE &amp; VISION</span>
               </div>
@@ -289,28 +289,28 @@ export default function AboutSection() {
               </h3>
 
               {/* Message Paragraphs */}
-              <div className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              <div className="space-y-3 text-xs sm:text-sm text-slate-100 leading-relaxed font-normal">
                 <p>
                   "पूर्वांचल में हर साल हजारों टन पराली और कृषि कचरा जलाया जाता था, जिससे वायु प्रदूषण और धुंध फैलती थी। वहीं दूसरी ओर, हमारे हलवाई भाई, नमकीन निर्माता और कैटरर्स महंगे कमर्शियल एलपीजी सिलेंडर और भारी धुएं वाले पत्थर कोयले की ऊंची कीमतों से परेशान थे।"
                 </p>
                 <p>
-                  "इसी समस्या के समाधान के लिए हमने <strong>देव एंटरप्राइजेज (रुद्रपुर)</strong> में हाई-कैपेसिटी बायोमास पेलेट मैन्युफैक्चरिंग प्लांट स्थापित किया और <strong>One Flame (मोहाद्दीपुर)</strong> ब्रांड के तहत ऑटोमैटिक पेलेट बर्नर तकनीक विकसित की। आज हमारी मशीनें 1100°C की स्थिर नीली लौ प्रदान करती हैं और रसोई का मासिक खर्च <strong>50% तक कम</strong> करती हैं।"
+                  "इसी समस्या के समाधान के लिए हमने <strong className="text-emerald-400">देव एंटरप्राइजेज (रुद्रपुर)</strong> में हाई-कैपेसिटी बायोमास पेलेट मैन्युफैक्चरिंग प्लांट स्थापित किया और <strong className="text-orange-400">One Flame (मोहाद्दीपुर)</strong> ब्रांड के तहत ऑटोमैटिक पेलेट बर्नर तकनीक विकसित की। आज हमारी मशीनें 1100°C की स्थिर नीली लौ प्रदान करती हैं और रसोई का मासिक खर्च <strong>50% तक कम</strong> करती हैं।"
                 </p>
               </div>
 
               {/* 3 Core Director Commitments */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                   <p className="font-mono font-black text-sm text-[#55b425]">100% In-House</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Rudrapur Plant Tested</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Rudrapur Plant Tested</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                   <p className="font-mono font-black text-sm text-orange-400">Zero Black Smoke</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Healthy &amp; Clean Kitchens</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Healthy &amp; Clean Kitchens</p>
                 </div>
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                   <p className="font-mono font-black text-sm text-amber-300">50% Fuel Saving</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Direct Monthly Profit</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Direct Monthly Profit</p>
                 </div>
               </div>
 

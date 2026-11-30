@@ -153,7 +153,7 @@ export default function ParentBrandSpotlight() {
         </div>
 
         {/* Director Teaser Strip with Direct Link to /about */}
-        <div className="clay-card p-4 sm:p-5 bg-slate-900 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800 shadow-sm">
+        <div className="p-4 sm:p-5 bg-slate-950 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800 shadow-md">
           <div className="flex items-center gap-3.5 text-left">
             <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/20 shrink-0 bg-slate-800">
               <img

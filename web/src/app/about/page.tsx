@@ -189,12 +189,13 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium flex items-center gap-3">
+            {/* Shared Solution Summary Banner */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 text-white text-xs sm:text-sm font-medium flex items-center gap-3 border border-slate-800 shadow-sm">
               <span className="w-8 h-8 rounded-xl bg-emerald-500/20 text-[#55b425] flex items-center justify-center shrink-0 font-bold">
                 ✓
               </span>
-              <span>
-                <strong>हमारा साझा समाधान:</strong> देव एंटरप्राइजेज ने रुद्रपुर में पराली से उच्च-कैलोरी बायोमास पेलेट्स बनाने का प्लांट लगाया, और वन फ्लेम ने मोहाद्दीपुर से ऑटोमैटिक पेलेट बर्नर भट्टी विकसित की। आज रसोई का <strong>50% खर्च बचता है</strong> और वातावरण 100% धुआं-मुक्त रहता है।
+              <span className="leading-relaxed text-slate-100">
+                <strong className="text-emerald-400 font-extrabold">हमारा साझा समाधान:</strong> देव एंटरप्राइजेज ने रुद्रपुर में पराली से उच्च-कैलोरी बायोमास पेलेट्स बनाने का प्लांट लगाया, और वन फ्लेम ने मोहाद्दीपुर से ऑटोमैटिक पेलेट बर्नर भट्टी विकसित की। आज रसोई का <strong className="text-orange-400 font-extrabold">50% खर्च बचता है</strong> और वातावरण 100% धुआं-मुक्त रहता है।
               </span>
             </div>
 
@@ -361,11 +362,11 @@ export default function AboutPage() {
         {/* SECTION 3: MANAGING DIRECTOR'S VISION & PROFILE          */}
         {/* ======================================================== */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="clay-card p-6 sm:p-10 lg:p-12 bg-slate-900 text-white rounded-3xl shadow-xl relative overflow-hidden border-2 border-slate-800">
+          <div className="p-6 sm:p-10 lg:p-12 bg-[#090d16] text-white rounded-3xl shadow-[0_24px_50px_rgba(0,0,0,0.5)] relative overflow-hidden border-2 border-slate-800">
             
             {/* Ambient Background Glows */}
-            <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-orange-600/15 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none" />
+            <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-orange-600/20 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center relative z-10">
               
@@ -383,7 +384,7 @@ export default function AboutPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
                       
-                      <div className="absolute bottom-4 left-4 right-4 text-left p-3 rounded-xl bg-black/75 backdrop-blur-md border border-white/10">
+                      <div className="absolute bottom-4 left-4 right-4 text-left p-3 rounded-xl bg-black/85 backdrop-blur-md border border-white/20 shadow-lg">
                         <p className="font-extrabold text-base sm:text-lg text-white leading-tight">
                           Managing Director
                         </p>
@@ -399,7 +400,7 @@ export default function AboutPage() {
               {/* Director Message & Philosophy */}
               <div className="lg:col-span-7 space-y-5 text-left">
                 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-xs font-mono font-bold">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-mono font-bold shadow-xs">
                   <Quote className="w-3.5 h-3.5 text-amber-400" />
                   <span>DIRECTOR'S STATEMENT &amp; VISION</span>
                 </div>
@@ -408,30 +409,30 @@ export default function AboutPage() {
                   "हमारा उद्देश्य केवल मशीनें बेचना नहीं, बल्कि पूर्वांचल के हर किचन को स्वावलंबी और प्रदूषण-मुक्त बनाना है।"
                 </h3>
 
-                <div className="space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                <div className="space-y-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed font-normal">
                   <p>
                     "जब हमने उत्तर प्रदेश के ग्रामीण और अर्ध-शहरी इलाकों में देखा कि किसान पराली जलाने को मजबूर हैं और दूसरी ओर हमारे छोटे-बड़े व्यवसायी भाई हर महीने एलपीजी और कोयले के बढ़े बिलों से जूझ रहे हैं, तो हमने तय किया कि इसका समाधान स्थानीय स्तर पर ही तैयार करना होगा।"
                   </p>
                   <p>
                     "देव एंटरप्राइजेज (रुद्रपुर) के माध्यम से हमने स्थानीय किसानों से कृषि कचरा खरीदने का सशक्त नेटवर्क बनाया, जिससे किसानों की जेब में अतिरिक्त पैसा आया। और वन फ्लेम (मोहाद्दीपुर) के माध्यम से हमने ऐसी आधुनिक ऑटोमैटिक बर्नर भट्टियां तैयार कीं, जो हलवाईयों और फैक्ट्री मालिकों के मासिक खर्च को 50% तक घटा देती हैं।"
                   </p>
-                  <p className="text-slate-200 font-medium">
+                  <p className="text-amber-200 font-semibold">
                     "आज हम गर्व के साथ कह सकते हैं कि हमारे रुद्रपुर प्लांट का प्रत्येक पेलेट और मोहाद्दीपुर का प्रत्येक बर्नर 'मेक इन पूर्वांचल, मेक फॉर इंडिया' के संकल्प को साकार कर रहा है।"
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                     <p className="font-mono font-black text-sm text-[#55b425]">100% In-House</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Rudrapur Plant Tested</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Rudrapur Plant Tested</p>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                     <p className="font-mono font-black text-sm text-orange-400">Zero Black Smoke</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Healthy &amp; Clean Kitchens</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Healthy &amp; Clean Kitchens</p>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-left">
+                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
                     <p className="font-mono font-black text-sm text-amber-300">50% Fuel Saving</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Direct Monthly Profit</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Direct Monthly Profit</p>
                   </div>
                 </div>
 
@@ -497,7 +498,7 @@ export default function AboutPage() {
         {/* SECTION 6: READY TO JOIN THE REVOLUTION CTA BANNER       */}
         {/* ======================================================== */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-          <div className="clay-card p-8 sm:p-10 bg-gradient-to-r from-[#027318] to-[#0f172a] text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 text-left shadow-lg">
+          <div className="p-8 sm:p-10 bg-gradient-to-r from-[#027318] via-slate-950 to-[#0f172a] text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 text-left shadow-2xl border-2 border-emerald-600/30">
             <div className="space-y-2">
               <span className="px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-bold text-amber-300">
                 TAKE THE NEXT STEP
@@ -505,7 +506,7 @@ export default function AboutPage() {
               <h3 className="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
                 रुद्रपुर प्लांट विजिट करें या मोहाद्दीपुर में लाइव डेमो देखें
               </h3>
-              <p className="text-xs sm:text-sm text-slate-200 max-w-xl font-medium">
+              <p className="text-xs sm:text-sm text-slate-100 max-w-xl font-medium">
                 अपनी रसोई का ईंधन खर्च 50% कम करने के लिए हमारे एक्सपर्ट्स से सीधा संपर्क करें।
               </p>
             </div>
