@@ -121,11 +121,16 @@ export default function Footer() {
                   {COMPANY_DETAILS.email}
                 </a>
               </div>
-              <div className="flex items-start gap-2">
+              <div className="flex items-start gap-2 text-[11px] text-slate-600 space-y-1">
                 <MapPin className="w-3.5 h-3.5 text-[#f03e00] shrink-0 mt-0.5" />
-                <span className="leading-tight text-[11px] text-slate-600">
-                  Baikunthpur, Gorakhpur (U.P.) – 273202
-                </span>
+                <div className="space-y-1">
+                  <p>
+                    <strong className="text-slate-800">Brand Operations:</strong> Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur
+                  </p>
+                  <p>
+                    <strong className="text-slate-800">Pellet Plant:</strong> Kushmahi, Near Cement Factory, Rudrapur (Deo Enterprises)
+                  </p>
+                </div>
               </div>
               <div className="pt-2">
                 <Link
@@ -144,10 +149,10 @@ export default function Footer() {
         {/* Bottom Copyright Strip */}
         <div className="mt-10 pt-4 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-500 text-[11px]">
           <div>
-            © 2026 <strong>ONE FLAME BIO ENERGY</strong>. All Rights Reserved.
+            © 2026 <strong>ONE FLAME BIO ENERGY</strong> • Commercial Brand of <strong>DEO ENTERPRISES</strong>. All Rights Reserved.
           </div>
           <div>
-            Manufactured in Gorakhpur, Uttar Pradesh
+            Operating Office: Mohaddipur, Gorakhpur • Manufacturing Plant: Rudrapur (U.P.)
           </div>
         </div>
       </div>

@@ -6,9 +6,9 @@ import { Layers, Warehouse, CheckCircle2, AlertTriangle, MapPin } from "lucide-r
 export default function AdminInventoryPage() {
   const warehouses = [
     {
-      name: "Baikunthpur Central Factory Warehouse",
-      city: "Gorakhpur",
-      address: "Village – Baikunthpur, Belwa-Babu Sundar Nagar",
+      name: "Rudrapur Central Pellet Plant & Warehouse (Deo Enterprises)",
+      city: "Rudrapur",
+      address: "Kushmahi, Near Cement Factory, Rudrapur",
       pelletStockTons: 38.5,
       burnerBrv30Stock: 12,
       burnerBrv501Stock: 8,

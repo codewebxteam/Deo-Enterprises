@@ -148,10 +148,10 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
                     <span>50% Fuel Cost Saving</span>
                   </div>
 
-                  {/* Bottom-Right Tag: Plant in Gorakhpur */}
+                  {/* Bottom-Right Tag: Plant in Rudrapur */}
                   <div className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 hidden sm:flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-black/80 backdrop-blur-md text-[11px] sm:text-xs font-mono font-bold text-white shadow-xl border border-white/10">
                     <Factory className="w-4 h-4 text-amber-300" />
-                    <span>Gorakhpur Plant Firing</span>
+                    <span>Rudrapur Plant Tested</span>
                   </div>
                 </div>
               </div>
@@ -177,7 +177,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
                   Direct Manufacturing
                 </p>
                 <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
-                  Plant – Gorakhpur
+                  Deo Enterprises • Rudrapur
                 </p>
               </div>
             </div>
@@ -204,10 +204,10 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
               </div>
               <div className="text-left">
                 <p className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
-                  Installation &amp;
+                  Brand Operations
                 </p>
                 <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
-                  Technical Support
+                  V.K. Tower, Mohaddipur
                 </p>
               </div>
             </div>
@@ -345,7 +345,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
                   One Flame Live Firing Demonstration
                 </h3>
                 <p className="text-xs text-slate-600">
-                  Baikunthpur Plant, Gorakhpur (U.P.)
+                  Rudrapur Plant, Deo Enterprises
                 </p>
               </div>
             </div>

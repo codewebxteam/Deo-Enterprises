@@ -54,19 +54,46 @@ export interface ApplicationIndustry {
 export const COMPANY_DETAILS = {
   name: "ONE FLAME",
   brandName: "One Flame",
+  parentCompany: "Deo Enterprises",
+  parentCompanyLegal: "Deo Enterprises (Parent Company)",
+  parentLogo: "/images/deo-enterprise-logo.png",
+  directorImage: "/images/director-image.png",
   tagline: "Clean Biomass Fuel & High-Efficiency Pellet Burners",
   taglineHindi: "स्वच्छ बायोमास ईंधन एवं आधुनिक ऑटोमैटिक बर्नर क्रांति",
-  address: "Village – Baikunthpur, Belwa-Babu Sundar Nagar, District – Gorakhpur, Uttar Pradesh, India – 273202",
+  // 1. One Flame Brand Operating Office
+  operatingOffice: {
+    brand: "One Flame Bio Energy Solutions",
+    role: "Brand Operations, Commercial Consulting & Experience Center",
+    address: "Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur, Uttar Pradesh – 273008",
+    landmark: "Ground Floor, V.K. Tower, Mohaddipur",
+    city: "Gorakhpur",
+    state: "Uttar Pradesh",
+    pincode: "273008",
+  },
+  // 2. Manufacturing & Pellet Production Plant (Deo Enterprises)
+  manufacturingPlant: {
+    company: "Deo Enterprises",
+    role: "Central Biomass Pellet Manufacturing & Heavy Engineering Plant",
+    address: "Kushmahi, Near Cement Factory, Rudrapur, Uttar Pradesh",
+    landmark: "Near Cement Factory, Kushmahi, Rudrapur",
+    city: "Rudrapur",
+    state: "Uttar Pradesh",
+    logo: "/images/deo-enterprise-logo.png",
+  },
+  // Default legacy accessors
+  address: "Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur, Uttar Pradesh – 273008",
+  plantAddress: "Kushmahi, Near Cement Factory, Rudrapur, Uttar Pradesh",
+  officeAddress: "Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur, Uttar Pradesh – 273008",
   city: "Gorakhpur",
   state: "Uttar Pradesh",
-  pincode: "273202",
+  pincode: "273008",
   phone: "+91 7052529336",
   phoneRaw: "7052529336",
   whatsapp: "+917052529336",
   email: "tinkuniit@gmail.com",
   workingHours: "Monday - Saturday: 9:00 AM - 7:00 PM",
   established: "2024",
-  gstin: "Pending Verification / Available on Invoice",
+  gstin: "Available on Official Quotation & Invoice",
 };
 
 // Burner Models from Brochure

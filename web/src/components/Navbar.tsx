@@ -14,7 +14,8 @@ import {
   Flame,
   Leaf,
   Info,
-  PhoneCall
+  PhoneCall,
+  Factory
 } from "lucide-react";
 import { COMPANY_DETAILS } from "@/lib/data";
 
@@ -102,7 +103,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
           <div className="flex items-center gap-2 text-slate-700 truncate">
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
             <span className="truncate font-medium">
-              <span className="hidden sm:inline">Direct Manufacturing Plant • </span>Baikunthpur, Gorakhpur (U.P.)
+              <span className="hidden sm:inline">Brand Office: Mohaddipur, Gorakhpur • </span>Plant: Kushmahi, Rudrapur (Deo Enterprises)
             </span>
           </div>
 
@@ -333,9 +334,15 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               </button>
 
               {/* Plant Location Mini Badge */}
-              <div className="pt-2 flex items-center justify-center gap-2 text-slate-600 text-[11px]">
-                <MapPin className="w-3.5 h-3.5 text-[#f03e00]" />
-                <span>Baikunthpur, Gorakhpur (U.P.) • 273202</span>
+              <div className="pt-2 flex flex-col items-center justify-center gap-1 text-slate-600 text-[11px] text-center">
+                <span className="flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#f03e00]" />
+                  <span>Office: V.K. Tower, Mohaddipur, Gorakhpur</span>
+                </span>
+                <span className="flex items-center gap-1 text-[10px] text-slate-500">
+                  <Factory className="w-3 h-3 text-[#027318]" />
+                  <span>Plant: Kushmahi, Rudrapur (Deo Enterprises)</span>
+                </span>
               </div>
             </div>
 

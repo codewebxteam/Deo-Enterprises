@@ -10,6 +10,7 @@ import FuelComparisonSection from "@/components/FuelComparisonSection";
 import RawMaterialsSection from "@/components/RawMaterialsSection";
 import SavingsCalculator from "@/components/SavingsCalculator";
 import EcosystemJourney from "@/components/EcosystemJourney";
+import CorporateLocationsSection from "@/components/CorporateLocationsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import EnquirySection from "@/components/EnquirySection";
 import Footer from "@/components/Footer";
@@ -55,6 +56,9 @@ export default function HomePage() {
 
         {/* How It Works (4 Simple Steps) & Ready to Go Green Banner */}
         <EcosystemJourney onOpenEnquiry={() => handleOpenEnquiry()} />
+
+        {/* Corporate Dual-Hub: One Flame Operating Office & Deo Enterprises Manufacturing Plant */}
+        <CorporateLocationsSection onOpenEnquiry={handleOpenEnquiry} />
 
         {/* What Our Customers Say (Social Proof from Namkeen owner, Chef, Home user) */}
         <TestimonialsSection />

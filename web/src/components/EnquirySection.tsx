@@ -84,8 +84,10 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <strong className="text-slate-950 block font-bold">Plant Location:</strong>
-                    <span>Village – Baikunthpur, Belwa-Babu Sundar Nagar, District – Gorakhpur, Uttar Pradesh, India – 273202</span>
+                    <strong className="text-slate-950 block font-bold">Brand Operations Office:</strong>
+                    <span className="text-slate-600 block">Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur – 273008</span>
+                    <strong className="text-slate-950 block font-bold mt-2">Pellet Plant (Deo Enterprises):</strong>
+                    <span className="text-slate-600 block">Kushmahi, Near Cement Factory, Rudrapur, Uttar Pradesh</span>
                   </div>
                 </div>
 
@@ -166,7 +168,7 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                 <span>Live Plant Demonstration & Firing Test</span>
               </div>
               <p className="leading-relaxed text-xs text-slate-600">
-                You are welcome to visit our Baikunthpur (Gorakhpur) plant for live burner firing trials, inspecting flame stability, and testing raw pellet sample quality.
+                You are welcome to visit our Rudrapur manufacturing plant (Deo Enterprises) for live burner firing trials or meet our team at V.K. Tower, Mohaddipur (Gorakhpur) to inspect burner models and test pellet samples.
               </p>
             </div>
           </div>

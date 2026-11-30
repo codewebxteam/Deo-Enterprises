@@ -44,8 +44,8 @@ export default function AdminDashboardPage() {
       <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-slate-50 border border-emerald-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-mono font-bold text-emerald-700 uppercase">ONE FLAME Operations</span>
-          <h2 className="text-2xl font-bold text-slate-900">Gorakhpur Plant & Distribution Management</h2>
-          <p className="text-xs text-slate-500 font-medium mt-1">Village – Baikunthpur, Belwa-Babu Sundar Nagar, Dist – Gorakhpur, UP</p>
+          <h2 className="text-2xl font-bold text-slate-900">Brand Operations & Pellet Plant Management</h2>
+          <p className="text-xs text-slate-500 font-medium mt-1">Brand Office: Mohaddipur, Gorakhpur • Plant: Kushmahi, Rudrapur (Deo Enterprises)</p>
         </div>
         <div className="flex items-center gap-2">
           <Link
@@ -108,7 +108,7 @@ export default function AdminDashboardPage() {
             </div>
           </div>
           <div className="text-2xl font-bold text-slate-900 font-mono">38.5 Tons</div>
-          <span className="text-[11px] text-amber-800 font-bold">Ready in Baikunthpur Plant</span>
+          <span className="text-[11px] text-amber-800 font-bold">Ready in Rudrapur Plant (Deo Enterprises)</span>
         </div>
       </div>
 
