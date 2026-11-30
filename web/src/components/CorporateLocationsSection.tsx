@@ -66,17 +66,26 @@ export default function CorporateLocationsSection({
                 </span>
               </div>
 
-              {/* Brand Title & Role */}
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-950 flex items-center gap-2">
-                  <span>ONE FLAME</span>
-                  <span className="text-xs font-bold text-[#f03e00] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
-                    Operating Office
-                  </span>
-                </h3>
-                <p className="text-xs text-slate-600 font-medium mt-1">
-                  जहां से One Flame ब्रांड का संपूर्ण संचालन, सेल्स कंसल्टेशन और कस्टमर सपोर्ट किया जाता है।
-                </p>
+              {/* Brand Title with Official One Flame Logo */}
+              <div className="flex items-center gap-3">
+                <div className="w-16 sm:w-20 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-2xs">
+                  <img
+                    src="/images/logo.png"
+                    alt="One Flame Official Brand Logo"
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-950 flex items-center gap-2">
+                    <span>ONE FLAME</span>
+                    <span className="text-xs font-bold text-[#f03e00] bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                      Operating Office
+                    </span>
+                  </h3>
+                  <p className="text-xs text-slate-600 font-medium">
+                    जहां से One Flame ब्रांड का संपूर्ण संचालन, सेल्स कंसल्टेशन और कस्टमर सपोर्ट किया जाता है।
+                  </p>
+                </div>
               </div>
 
               {/* Address Highlight Card */}
