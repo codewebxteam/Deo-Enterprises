@@ -638,7 +638,7 @@ export default function AboutPage() {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer onOpenEnquiry={handleOpenEnquiry} />
 
       {/* Mobile Floating Action Bar */}
       <MobileBottomBar onOpenEnquiry={() => handleOpenEnquiry()} />

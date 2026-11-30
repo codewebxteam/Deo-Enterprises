@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   Phone,
@@ -26,7 +27,12 @@ interface NavbarProps {
 export default function Navbar({ onOpenEnquiry }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -64,11 +70,13 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Products", href: "/#products" },
-    { label: "Savings Calculator", href: "/#comparison" },
+    { label: "Products & Burners", href: "/#products" },
+    { label: "Savings Calculator", href: "/#calculator" },
+    { label: "Fuel Comparison", href: "/#comparison" },
     { label: "Industry Applications", href: "/#applications" },
     { label: "Raw Materials", href: "/#raw-materials" },
-    { label: "About Us", href: "/about" },
+    { label: "About Us (Company & MD)", href: "/about" },
+    { label: "Operating Hub & Plant", href: "/#locations" },
     { label: "Contact Us", href: "/#contact" },
   ];
 
@@ -270,14 +278,62 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
         </div>
       </div>
 
-      {/* 3. MOBILE FULL-SCREEN SLIDE DRAWER & BACKDROP */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[60px] sm:top-[74px] z-50 lg:hidden flex flex-col bg-white border-t-2 border-slate-200 overflow-y-auto animate-in fade-in slide-in-from-top-4 duration-200 shadow-2xl">
-          <div className="p-4 sm:p-5 space-y-4 flex-1 flex flex-col justify-between">
-            
-            {/* Navigation Links with Icons */}
-            <div className="space-y-1">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-slate-500 px-3 block mb-1.5">
+      {/* 3. MOBILE FULL-SCREEN SLIDE DRAWER (Portaled to document.body to avoid header backdrop-filter/z-index clipping) */}
+      {mounted && mobileMenuOpen && typeof document !== "undefined" && createPortal(
+        <div 
+          className="fixed inset-0 z-[9999] lg:hidden flex flex-col bg-white h-[100dvh] w-full overflow-hidden animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Top Header of the Fullscreen Mobile Drawer */}
+          <div className="flex items-center justify-between px-4 py-3.5 border-b-2 border-slate-200 bg-white shrink-0">
+            <Link 
+              href="/" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2"
+            >
+              <div className="p-1 rounded-xl bg-slate-50 border border-slate-200">
+                <img
+                  src="/images/oneflame-icon.png"
+                  alt="ONE FLAME"
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1 leading-none">
+                  <span className="text-base font-display font-black text-[#027318]">One</span>
+                  <span className="text-base font-display font-black text-[#f03e00]">Flame</span>
+                </div>
+                <span className="text-[9px] font-bold text-[#027318] uppercase tracking-wider mt-0.5">
+                  Bio Energy Solutions
+                </span>
+              </div>
+            </Link>
+
+            <div className="flex items-center gap-2">
+              <a
+                href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                className="clay-btn-white p-2 text-slate-800 flex items-center justify-center rounded-xl"
+                aria-label="Call Factory"
+              >
+                <Phone className="w-4 h-4 text-[#f03e00]" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 active:scale-95 transition cursor-pointer"
+                aria-label="Close Navigation Menu"
+              >
+                <X className="w-6 h-6 text-slate-900" />
+              </button>
+            </div>
+          </div>
+
+          {/* Scrollable Navigation Body */}
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 overscroll-contain">
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-black tracking-wider uppercase text-slate-400 px-1 block mb-1">
                 Navigation Menu
               </span>
               {navLinks.map((link) => (
@@ -285,7 +341,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-[#fd7b02] text-slate-800 hover:text-[#f03e00] font-bold text-xs sm:text-sm transition active:scale-[0.99]"
+                  className="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 hover:bg-orange-50/70 border border-slate-200/90 text-slate-800 hover:text-[#f03e00] font-bold text-sm transition active:scale-[0.99]"
                 >
                   <span>{link.label}</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -295,17 +351,30 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
 
             {/* Quick Mobile Action Buttons */}
             <div className="pt-3 border-t-2 border-slate-200 space-y-2.5">
-              <span className="text-[10px] font-bold tracking-wider uppercase text-slate-500 px-1 block">
+              <span className="text-[10px] font-black tracking-wider uppercase text-slate-400 px-1 block">
                 Instant Factory Contact
               </span>
 
-              {/* Direct WhatsApp Chat */}
+              {/* Request Quotation Primary CTA */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenEnquiry?.();
+                }}
+                className="clay-btn-orange flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl font-black text-sm shadow-md transition active:scale-98 cursor-pointer"
+              >
+                <span>Request Custom Quotation</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              {/* WhatsApp Chat */}
               <a
                 href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent("Hello ONE FLAME, I want quotation for Biomass Pellet Burner & Fuel.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#25D366]/20 transition active:scale-95"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-sm shadow-sm transition active:scale-98"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat on WhatsApp Directly</span>
@@ -315,39 +384,33 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
               <a
                 href={`tel:${COMPANY_DETAILS.phoneRaw}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-xs sm:text-sm transition active:scale-95"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-900 font-bold text-sm transition active:scale-98 shadow-2xs"
               >
                 <Phone className="w-4 h-4 text-[#f03e00]" />
                 <span className="font-mono">Call: {COMPANY_DETAILS.phone}</span>
               </a>
 
-              {/* Get Quotation Primary CTA */}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenEnquiry?.();
-                }}
-                className="clay-btn-orange flex items-center justify-center gap-1.5 w-full py-3 font-black text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer"
-              >
-                <span>Request Custom Quotation</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-
-              {/* Plant Location Mini Badge */}
-              <div className="pt-2 flex flex-col items-center justify-center gap-1 text-slate-600 text-[11px] text-center">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#f03e00]" />
-                  <span>Office: V.K. Tower, Mohaddipur, Gorakhpur</span>
-                </span>
-                <span className="flex items-center gap-1 text-[10px] text-slate-500">
-                  <Factory className="w-3 h-3 text-[#027318]" />
-                  <span>Plant: Kushmahi, Rudrapur (Deo Enterprises)</span>
-                </span>
+              {/* Plant & Office Mini Card */}
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-left">
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#f03e00] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-slate-900">One Flame Operating Office</p>
+                    <p className="text-[11px] text-slate-600">Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2 pt-1 border-t border-slate-200/80">
+                  <Factory className="w-4 h-4 text-[#027318] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-slate-900">Deo Enterprises Pellet Plant</p>
+                    <p className="text-[11px] text-slate-600">Kushmahi (Near Cement Factory), Rudrapur</p>
+                  </div>
+                </div>
               </div>
             </div>
-
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );

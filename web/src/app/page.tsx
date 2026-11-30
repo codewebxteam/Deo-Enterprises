@@ -68,7 +68,7 @@ export default function HomePage() {
       </main>
 
       {/* Footer with logo.png, Green Energy Better Tomorrow, Links and Factory Address */}
-      <Footer />
+      <Footer onOpenEnquiry={handleOpenEnquiry} />
 
       {/* Sticky Mobile Floating Action Bar for Phone View */}
       <MobileBottomBar onOpenEnquiry={() => handleOpenEnquiry()} />
