@@ -90,6 +90,24 @@ body {
     inset -2px -2px 6px rgba(180, 195, 215, 0.22);
 }
 
+/* 1b. Solid Color Clay Card (3D Polymer highlight & depth for rich colored cards) */
+.clay-card-solid {
+  border-radius: 1.5rem;
+  box-shadow: 
+    8px 16px 28px rgba(15, 23, 42, 0.22),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.42),
+    inset -2px -3px 6px rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clay-card-solid:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    12px 22px 34px rgba(15, 23, 42, 0.3),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 6px rgba(0, 0, 0, 0.3);
+}
+
 /* 2. Soft Clay Inset / Pressed Surface (For tracks, sliders, recesses) */
 .clay-inset {
   background: #f1f5f9;

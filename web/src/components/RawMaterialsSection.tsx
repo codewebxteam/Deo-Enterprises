@@ -2,27 +2,20 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import {
-  Wheat,
-  Sprout,
-  Nut,
-  Trees,
-  Sparkles,
-  Axe,
   Leaf,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Flame,
-  ShieldCheck,
 } from "lucide-react";
 
 export default function RawMaterialsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [maxTranslate, setMaxTranslate] = useState(0);
 
-  // 8 Certified Organic Raw Materials in Solid Colorful Cards with Official Images
+  // 8 Certified Organic Raw Materials in Solid Multicolor Clay Cards
   const rawMaterials = [
     {
       id: 1,
@@ -34,10 +27,8 @@ export default function RawMaterialsSection() {
       tag: "Zero Stubble Burning",
       description: "पराली जलाने के प्रदूषण से मुक्ति — किसानों को फसल अवशेष से अतिरिक्त नकद आय।",
       image: "/images/meterials/straw.png",
-      solidColor: "bg-[#b45309]", // Solid Warm Amber Gold
-      shadowColor: "shadow-[8px_16px_32px_rgba(180,83,9,0.38)]",
-      borderColor: "border-amber-300/40",
-      calorieHighlight: "text-amber-200",
+      solidHex: "#d97706", // Solid Warm Amber Gold
+      borderHex: "rgba(253, 230, 138, 0.5)",
     },
     {
       id: 2,
@@ -49,10 +40,8 @@ export default function RawMaterialsSection() {
       tag: "High Silica Heat",
       description: "राइस मिलों से प्राप्त सूखा अपशिष्ट — कम नमी व लंबे समय तक स्थिर रहने वाली आंच।",
       image: "/images/meterials/ricehusk.png",
-      solidColor: "bg-[#047857]", // Solid Emerald Green
-      shadowColor: "shadow-[8px_16px_32px_rgba(4,120,87,0.38)]",
-      borderColor: "border-emerald-300/40",
-      calorieHighlight: "text-emerald-200",
+      solidHex: "#059669", // Solid Deep Bio Emerald
+      borderHex: "rgba(167, 243, 208, 0.5)",
     },
     {
       id: 3,
@@ -64,10 +53,8 @@ export default function RawMaterialsSection() {
       tag: "High Thermal Output",
       description: "प्राकृतिक ऑयल्स से भरपूर — तुरंत तेज फ्लेम इग्निशन और अधिकतम कैलोरी हीट।",
       image: "/images/meterials/Peanut-Shells.png",
-      solidColor: "bg-[#c2410c]", // Solid Flame Terracotta Orange
-      shadowColor: "shadow-[8px_16px_32px_rgba(194,65,12,0.38)]",
-      borderColor: "border-orange-300/40",
-      calorieHighlight: "text-orange-200",
+      solidHex: "#ea580c", // Solid Flame Terracotta Orange
+      borderHex: "rgba(254, 215, 170, 0.5)",
     },
     {
       id: 4,
@@ -77,12 +64,10 @@ export default function RawMaterialsSection() {
       category: "Timber Byproduct",
       calorific: "4,800 Kcal/kg",
       tag: "< 1% Near Zero Ash",
-      description: "आरा मशीनों का सूखा हार्डवुड बुरादा — उच्च दबाव संपीड़न और 1% से भी कम राख।",
+      description: "आरा मशीनों का सूखा हार्डवुड बुरादा — उच्च दबाव संपीड़न और 1% से कम राख।",
       image: "/images/meterials/Sawdust-Shavings.png",
-      solidColor: "bg-[#4d7c0f]", // Solid Olive Wood / Lime Green
-      shadowColor: "shadow-[8px_16px_32px_rgba(77,124,15,0.38)]",
-      borderColor: "border-lime-300/40",
-      calorieHighlight: "text-lime-200",
+      solidHex: "#65a30d", // Solid Fresh Olive Lime
+      borderHex: "rgba(217, 249, 157, 0.5)",
     },
     {
       id: 5,
@@ -94,10 +79,8 @@ export default function RawMaterialsSection() {
       tag: "Clean Organic Fiber",
       description: "चीनी मिलों का जैविक सूखा रेशा — धुआं-मुक्त औद्योगिक भट्टी व बॉयलर स्टीम उत्पादन।",
       image: "/images/meterials/sugarcane.png",
-      solidColor: "bg-[#0f766e]", // Solid Deep Ocean Teal
-      shadowColor: "shadow-[8px_16px_32px_rgba(15,118,110,0.38)]",
-      borderColor: "border-teal-300/40",
-      calorieHighlight: "text-teal-200",
+      solidHex: "#0d9488", // Solid Deep Ocean Teal
+      borderHex: "rgba(153, 246, 228, 0.5)",
     },
     {
       id: 6,
@@ -109,10 +92,8 @@ export default function RawMaterialsSection() {
       tag: "Heavy Calorie Density",
       description: "पेड़ों की सूखी टहनियाँ व वेस्ट वुड — सघन थर्मल घनत्व और निरंतर उच्च आंच।",
       image: "/images/meterials/waste-wood.png",
-      solidColor: "bg-[#9f1239]", // Solid Crimson Rose / Cedar Wood
-      shadowColor: "shadow-[8px_16px_32px_rgba(159,18,57,0.38)]",
-      borderColor: "border-rose-300/40",
-      calorieHighlight: "text-rose-200",
+      solidHex: "#e11d48", // Solid Deep Crimson Rose
+      borderHex: "rgba(254, 205, 211, 0.5)",
     },
     {
       id: 7,
@@ -124,10 +105,8 @@ export default function RawMaterialsSection() {
       tag: "Dense Farm Stalks",
       description: "सरसों व दलहन कटाई का सूखा डंठल — बिना केमिकल या बाइंडर के सघन पेलेट्स।",
       image: "/images/meterials/musteredwaste.png",
-      solidColor: "bg-[#a16207]", // Solid Mustard Ochre
-      shadowColor: "shadow-[8px_16px_32px_rgba(161,98,7,0.38)]",
-      borderColor: "border-yellow-300/40",
-      calorieHighlight: "text-yellow-200",
+      solidHex: "#ca8a04", // Solid Harvest Mustard Gold
+      borderHex: "rgba(254, 240, 138, 0.5)",
     },
     {
       id: 8,
@@ -139,10 +118,8 @@ export default function RawMaterialsSection() {
       tag: "100% Chemical-Free",
       description: "प्राकृतिक वानिकी बायोमास — पर्यावरण के अनुकूल 100% कार्बन न्यूट्रल ईंधन।",
       image: "/images/meterials/Forestry-Residue.png",
-      solidColor: "bg-[#0369a1]", // Solid Azure Blue / Pine Forest
-      shadowColor: "shadow-[8px_16px_32px_rgba(3,105,161,0.38)]",
-      borderColor: "border-sky-300/40",
-      calorieHighlight: "text-sky-200",
+      solidHex: "#0284c7", // Solid Deep Azure Sky
+      borderHex: "rgba(186, 230, 253, 0.5)",
     },
   ];
 
@@ -151,8 +128,8 @@ export default function RawMaterialsSection() {
     const updateDimensions = () => {
       if (!trackRef.current) return;
       const trackWidth = trackRef.current.scrollWidth;
-      const windowWidth = window.innerWidth;
-      const maxT = Math.max(0, trackWidth - windowWidth + 60);
+      const viewportWidth = window.innerWidth;
+      const maxT = Math.max(0, trackWidth - viewportWidth + 36);
       setMaxTranslate(maxT);
     };
 
@@ -171,7 +148,8 @@ export default function RawMaterialsSection() {
 
       if (scrollableDistance <= 0) return;
 
-      const scrolled = -rect.top;
+      const topOffset = window.innerWidth < 640 ? 64 : 80;
+      const scrolled = -(rect.top - topOffset);
       const progress = Math.min(Math.max(scrolled / scrollableDistance, 0), 1);
       setScrollProgress(progress);
     };
@@ -180,6 +158,17 @@ export default function RawMaterialsSection() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Jump to specific card index
+  const scrollToCard = (index: number) => {
+    if (!sectionRef.current) return;
+    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
+    const targetScroll = (scrollableDistance / (rawMaterials.length - 1)) * index;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const topOffset = window.innerWidth < 640 ? 64 : 80;
+    const currentAbsoluteTop = window.scrollY + rect.top - topOffset;
+    window.scrollTo({ top: currentAbsoluteTop + targetScroll, behavior: "smooth" });
+  };
 
   // Manual Prev / Next Buttons
   const handleNext = () => {
@@ -196,6 +185,28 @@ export default function RawMaterialsSection() {
     window.scrollBy({ top: -step, behavior: "smooth" });
   };
 
+  // Touch Swipe Handlers for mobile horizontal dragging
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartXRef.current === null || !sectionRef.current) return;
+    const currentX = e.touches[0].clientX;
+    const diffX = touchStartXRef.current - currentX;
+
+    if (Math.abs(diffX) > 8) {
+      const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
+      const ratio = maxTranslate > 0 ? scrollableDistance / maxTranslate : 1;
+      window.scrollBy({ top: diffX * ratio * 0.45, behavior: "auto" });
+      touchStartXRef.current = currentX;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    touchStartXRef.current = null;
+  };
+
   const currentTranslateX = scrollProgress * maxTranslate;
   const currentCardIndex = Math.min(
     Math.round(scrollProgress * (rawMaterials.length - 1)),
@@ -203,91 +214,101 @@ export default function RawMaterialsSection() {
   );
 
   return (
-    // Tall outer container providing vertical scroll distance to drive horizontal carousel
+    // Outer scroll driver section
     <section
       id="raw-materials"
       ref={sectionRef}
-      className="relative bg-slate-50 border-b-2 border-slate-200 h-[280vh] sm:h-[320vh]"
+      className="relative bg-slate-100/70 border-b-2 border-slate-200 h-[260vh] sm:h-[300vh]"
     >
-      {/* Sticky Viewport Container: Stays pinned while scrolling through cards */}
-      <div className="sticky top-12 sm:top-16 h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)] flex flex-col justify-between py-3 sm:py-5 overflow-hidden">
+      {/* Sticky Viewport Container: Centered, balanced, no giant whitespace */}
+      <div className="sticky top-16 sm:top-20 h-[calc(100vh-4.5rem)] sm:h-[calc(100vh-5.5rem)] max-h-[720px] flex flex-col justify-center gap-2 sm:gap-3 py-2 sm:py-3 overflow-hidden">
         
-        {/* 1. Header (Compact & Clear) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-1 sm:space-y-1.5 shrink-0">
+        {/* 1. Header (Compact, Zero Text Gradient, High Contrast) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-1 shrink-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white clay-pill shadow-xs">
             <Leaf className="w-3.5 h-3.5 text-[#027318]" />
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#027318]">
-              ONE FLAME Eco Sourcing • Horizontal Scroll
+              Clean Energy From Farm Waste
             </span>
           </div>
 
-          <h2 className="text-xl sm:text-3xl lg:text-4xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
-            Raw Materials: <span className="text-[#027318]">Clean Energy</span> From Farm Waste
+          <h2 className="text-xl sm:text-3xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
+            8 Certified Raw Materials • <span className="text-[#027318]">100% Eco Biomass</span>
           </h2>
 
-          <p className="text-slate-600 text-xs max-w-xl mx-auto hidden sm:block">
-            नीचे स्क्रॉल करें — सभी 8 सामग्रियां सॉलिड कलरफुल कार्ड्स में (Right to Left) स्लाइड होंगी।
+          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto font-medium hidden sm:block">
+            नीचे स्क्रॉल करें — सभी 8 सामग्रियां सॉलिड कलरफुल क्ले कार्ड्स में (दाएं से बाएं) स्लाइड होंगी।
           </p>
         </div>
 
         {/* 2. THE HORIZONTAL PINNED CAROUSEL TRACK */}
-        <div className="w-full my-auto overflow-hidden py-2 sm:py-3">
+        <div
+          className="w-full overflow-hidden py-1 sm:py-2 shrink-0 cursor-grab active:cursor-grabbing"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
           <div
             ref={trackRef}
-            className="flex items-center gap-4 sm:gap-6 px-4 sm:px-12 will-change-transform transition-transform duration-75 ease-out"
+            className="flex items-center gap-3.5 sm:gap-5 px-4 sm:px-10 will-change-transform transition-transform duration-75 ease-out"
             style={{ transform: `translateX(-${currentTranslateX}px)` }}
           >
             {rawMaterials.map((mat) => (
               <div
                 key={mat.id}
-                className={`clay-card p-3.5 sm:p-4 w-[280px] sm:w-[320px] md:w-[330px] h-[430px] sm:h-[455px] shrink-0 flex flex-col justify-between ${mat.solidColor} ${mat.shadowColor} border-2 ${mat.borderColor} text-white relative group overflow-hidden`}
+                style={{
+                  backgroundColor: mat.solidHex,
+                  borderColor: mat.borderHex,
+                }}
+                className="clay-card-solid p-3.5 sm:p-4 w-[275px] sm:w-[320px] h-[375px] sm:h-[415px] shrink-0 flex flex-col justify-between text-white relative group overflow-hidden select-none"
               >
-                {/* 1. Raw Material Photo Container */}
-                <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-black/20 shadow-inner">
+                {/* 1. Photo Container */}
+                <div className="relative h-36 sm:h-44 w-full rounded-2xl overflow-hidden bg-black/25 shadow-inner shrink-0">
                   <img
                     src={mat.image}
                     alt={mat.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    loading="lazy"
                   />
 
                   {/* Top-Left Card Number Pill */}
-                  <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono font-black text-white shadow-xs">
+                  <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-mono font-bold text-white shadow-xs">
                     {mat.num} / 08
                   </div>
 
                   {/* Top-Right Category Badge */}
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-black text-slate-900 shadow-xs">
+                  <div className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-black text-slate-900 shadow-xs">
                     {mat.category}
                   </div>
                 </div>
 
                 {/* 2. Titles Area */}
                 <div className="space-y-0.5 text-left pt-1">
-                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
+                  <h3 className="text-base sm:text-lg font-black text-white leading-tight drop-shadow-xs">
                     {mat.name}
                   </h3>
-                  <p className="text-xs font-bold text-white/90">
+                  <p className="text-xs font-semibold text-white/90">
                     {mat.nameHindi}
                   </p>
                 </div>
 
                 {/* 3. Calorie Output Recessed Pod */}
-                <div className="bg-black/25 backdrop-blur-xs border border-white/20 p-2.5 rounded-xl flex items-center justify-between text-xs">
+                <div className="bg-black/25 backdrop-blur-xs border border-white/20 px-3 py-1.5 rounded-xl flex items-center justify-between text-xs">
                   <span className="text-white/80 font-medium text-[11px]">Calorific Output:</span>
-                  <span className={`font-mono font-black text-xs sm:text-sm ${mat.calorieHighlight}`}>
+                  <span className="font-mono font-black text-xs sm:text-sm text-amber-200">
                     {mat.calorific}
                   </span>
                 </div>
 
                 {/* 4. 1-Line Description */}
-                <p className="text-[11px] sm:text-xs text-white/85 leading-relaxed text-left line-clamp-2">
+                <p className="text-[11px] sm:text-xs text-white/90 leading-snug text-left line-clamp-2">
                   {mat.description}
                 </p>
 
                 {/* 5. Bottom Status Tag */}
                 <div className="pt-2 border-t border-white/20 flex items-center justify-between text-[11px]">
                   <span className="flex items-center gap-1.5 font-bold text-white bg-black/30 px-2.5 py-1 rounded-lg">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
                     <span>{mat.tag}</span>
                   </span>
                   <span className="text-white/70 font-mono text-[10px]">100% Eco</span>
@@ -297,52 +318,61 @@ export default function RawMaterialsSection() {
           </div>
         </div>
 
-        {/* 3. BOTTOM CAROUSEL CONTROLS & PROGRESS BAR */}
+        {/* 3. BOTTOM CAROUSEL CONTROLS & PROGRESS */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0">
-          <div className="clay-card p-2 sm:p-3 bg-white flex items-center justify-between gap-3 text-xs">
+          <div className="clay-card p-2 sm:p-2.5 bg-white flex flex-col gap-1.5 sm:gap-2">
             
-            {/* Active Card Indicator */}
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse" />
-              <span className="font-mono font-bold text-slate-900 text-xs truncate max-w-[180px] sm:max-w-none">
-                Material {currentCardIndex + 1} of 8:{" "}
-                <strong className="text-[#027318]">
-                  {rawMaterials[currentCardIndex].name}
-                </strong>
-              </span>
-            </div>
+            <div className="flex items-center justify-between gap-3 text-xs">
+              {/* Active Card Indicator */}
+              <div className="flex items-center gap-2 truncate">
+                <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
+                <span className="font-mono font-bold text-slate-900 text-xs truncate">
+                  Material {currentCardIndex + 1} of 8:{" "}
+                  <strong className="text-[#027318]">
+                    {rawMaterials[currentCardIndex].name}
+                  </strong>
+                </span>
+              </div>
 
-            {/* Visual Scroll Meter Bar */}
-            <div className="hidden sm:flex items-center gap-2 flex-1 max-w-xs mx-4">
-              <div className="clay-inset w-full h-2 p-0.5 rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#027318] via-[#fd7b02] to-[#f03e00] transition-all duration-75"
-                  style={{ width: `${Math.max(scrollProgress * 100, 10)}%` }}
-                />
+              {/* Manual Navigation Arrows */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  disabled={scrollProgress <= 0.05}
+                  className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
+                  aria-label="Previous Material"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={scrollProgress >= 0.95}
+                  className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
+                  aria-label="Next Material"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
-            {/* Manual Navigation Arrows */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={scrollProgress <= 0.05}
-                className="clay-btn-white p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-40 cursor-pointer shadow-xs"
-                aria-label="Previous Material"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={scrollProgress >= 0.95}
-                className="clay-btn-orange p-2 text-white disabled:opacity-40 cursor-pointer shadow-xs"
-                aria-label="Next Material"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+            {/* Clickable 8 Pagination Dots */}
+            <div className="flex items-center justify-center gap-1.5 pt-0.5">
+              {rawMaterials.map((mat, idx) => (
+                <button
+                  key={mat.id}
+                  type="button"
+                  onClick={() => scrollToCard(idx)}
+                  className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === currentCardIndex
+                      ? "w-6 bg-[#f03e00]"
+                      : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                  aria-label={`Jump to ${mat.name}`}
+                />
+              ))}
             </div>
 
           </div>
@@ -352,5 +382,3 @@ export default function RawMaterialsSection() {
     </section>
   );
 }
-
-
