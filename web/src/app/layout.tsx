@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${syne.variable} ${outfit.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-[#060b17] text-slate-100 antialiased selection:bg-[#ff5500] selection:text-white font-sans">
+      <body className="min-h-screen bg-white text-slate-900 antialiased selection:bg-[#fd7b02] selection:text-white font-sans">
         {children}
       </body>
     </html>

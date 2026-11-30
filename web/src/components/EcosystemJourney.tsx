@@ -45,16 +45,16 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
   ];
 
   return (
-    <section className="py-10 sm:py-14 bg-slate-50 border-b border-slate-200">
+    <section className="py-10 sm:py-16 bg-slate-50/70 border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Bilingual Punch */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">
-            <Flame className="w-3.5 h-3.5 text-[#ff5500]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#f03e00] border-2 border-orange-200 shadow-2xs">
+            <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
             <span>The ONE FLAME 4-Step Ecosystem • आसान और सुगम प्रक्रिया</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
             Just 4 Simple Steps to Switch to Clean Energy
           </h2>
           <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
@@ -69,17 +69,17 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
             return (
               <div
                 key={st.num}
-                className="p-5 sm:p-6 rounded-2xl bg-white border-2 border-slate-200 flex flex-col justify-between space-y-4 shadow-sm hover:border-[#ff5500] transition-colors group relative overflow-hidden"
+                className="p-5 sm:p-6 rounded-2xl bg-white border-2 border-slate-200 flex flex-col justify-between space-y-4 shadow-2xs hover:border-[#fd7b02] hover:shadow-md transition-all group relative overflow-hidden"
               >
                 {/* Top colored indicator */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#ff5500] transition-colors" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#fd7b02] transition-colors" />
 
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5500] border-2 border-orange-200 flex items-center justify-center font-bold shadow-xs">
+                    <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#f03e00] border-2 border-orange-200 flex items-center justify-center font-bold shadow-xs">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-2xl font-black text-slate-300 font-mono group-hover:text-[#ff5500] transition">
+                    <span className="text-2xl font-black text-slate-300 font-mono group-hover:text-[#f03e00] transition">
                       {st.num}
                     </span>
                   </div>
@@ -88,7 +88,7 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
                     <h3 className="text-base font-bold text-slate-900 leading-snug">
                       {st.title}
                     </h3>
-                    <p className="text-xs font-bold text-[#ff5500] mt-0.5">{st.titleHindi}</p>
+                    <p className="text-xs font-bold text-[#f03e00] mt-0.5">{st.titleHindi}</p>
                   </div>
 
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -96,8 +96,8 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
                   </p>
                 </div>
 
-                <div className="pt-3 border-t-2 border-slate-100 flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="pt-3 border-t-2 border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-slate-800">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#027318] shrink-0" />
                   <span>{st.tag}</span>
                 </div>
               </div>
@@ -105,18 +105,17 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
           })}
         </div>
 
-        {/* Ready to Go Green Callout Banner */}
-        <div className="mt-8 sm:mt-12 p-5 sm:p-8 rounded-3xl bg-[#0c1427] border-2 border-slate-800 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#ff5500]/15 rounded-full blur-3xl pointer-events-none" />
-
+        {/* Ready to Go Green Callout Banner (Clean Light Mode) */}
+        <div className="mt-8 sm:mt-12 p-5 sm:p-8 rounded-3xl bg-gradient-to-r from-orange-50 via-white to-green-50/40 border-2 border-orange-200 text-slate-900 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm relative overflow-hidden">
+          
           <div className="space-y-2 text-center lg:text-left relative z-10">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff5500] block">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#f03e00] block">
               Instant Plant Dispatch
             </span>
-            <h3 className="text-xl sm:text-3xl font-black text-white">
+            <h3 className="text-xl sm:text-3xl font-black text-slate-950">
               Ready to Cut Fuel Costs & Upgrade with ONE FLAME?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+            <p className="text-xs sm:text-sm text-slate-700 max-w-xl font-medium">
               Get factory-direct pricing on automated bhattis and doorstep recurring pellet deliveries throughout Eastern UP and Bihar.
             </p>
           </div>
@@ -125,7 +124,7 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
             <button
               type="button"
               onClick={onOpenEnquiry}
-              className="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#f59e0b] hover:from-[#ea580c] hover:to-[#ff5500] text-white font-black text-xs sm:text-sm transition shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f03e00] to-[#fd7b02] hover:opacity-95 text-white font-black text-xs sm:text-sm transition shadow-md shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
               <span>Get Factory Quotation</span>
               <ArrowRight className="w-4 h-4" />
@@ -134,12 +133,13 @@ export default function EcosystemJourney({ onOpenEnquiry }: EcosystemJourneyProp
               href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent("Hello ONE FLAME, I want to discuss installing a Biomass Pellet Burner at my setup.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-full bg-[#080d1a] hover:bg-[#15203d] text-orange-400 border-2 border-slate-800 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 active:scale-95"
+              className="px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 active:scale-95 shadow-md shadow-[#25D366]/20"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WhatsApp Us</span>
             </a>
           </div>
+
         </div>
 
       </div>

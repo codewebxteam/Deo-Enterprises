@@ -171,7 +171,7 @@ export default function AdminEnquiriesPage() {
                   </a>
                   <a
                     href={`https://wa.me/${enq.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                      `Hello ${enq.name}, Greetings from Deo Enterprise Gorakhpur. Regarding your enquiry for ${enq.interestedProduct}:`
+                      `Hello ${enq.name}, Greetings from One Flame (Bio Energy Solutions) Gorakhpur. Regarding your enquiry for ${enq.interestedProduct}:`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

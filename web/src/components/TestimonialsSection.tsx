@@ -38,16 +38,16 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-10 sm:py-14 bg-white border-b border-slate-200">
+    <section className="py-10 sm:py-16 bg-white border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Bilingual Punch */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#ea580c] border border-orange-200">
-            <Flame className="w-3.5 h-3.5 text-[#ff5500]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#f03e00] border-2 border-orange-200 shadow-2xs">
+            <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
             <span>ONE FLAME Verified Stories • संतुष्ट ग्राहकों के अनुभव</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
             What Commercial Kitchen & Factory Owners Say
           </h2>
           <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
@@ -62,10 +62,10 @@ export default function TestimonialsSection() {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border-2 border-slate-200 flex flex-col justify-between shadow-sm hover:border-[#ff5500] transition-colors relative overflow-hidden group"
+                className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 border-2 border-slate-200 flex flex-col justify-between shadow-2xs hover:border-[#fd7b02] hover:shadow-md transition-all relative overflow-hidden group"
               >
                 {/* Top colored indicator */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#ff5500] transition-colors" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-slate-200 group-hover:bg-[#fd7b02] transition-colors" />
 
                 <div className="space-y-3.5">
                   {/* Rating Stars & Verified Badge */}
@@ -75,14 +75,14 @@ export default function TestimonialsSection() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="flex items-center gap-1 text-[10px] font-bold text-[#027318] bg-green-50 px-2 py-0.5 rounded-full border border-green-200">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>Verified Buyer</span>
                     </span>
                   </div>
 
                   {/* Saving metric chip */}
-                  <div className="text-[11px] font-bold text-orange-950 bg-orange-50 border-2 border-orange-200 px-2.5 py-1 rounded-lg inline-block">
+                  <div className="text-[11px] font-bold text-slate-900 bg-white border-2 border-orange-200 px-2.5 py-1 rounded-xl inline-block shadow-2xs">
                     ⚡ {item.savingMetric}
                   </div>
 
@@ -94,19 +94,13 @@ export default function TestimonialsSection() {
 
                 {/* Author Info Footer */}
                 <div className="pt-4 mt-4 border-t-2 border-slate-200/80 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#0c1427] text-[#ff5500] border-2 border-slate-800 flex items-center justify-center font-bold shrink-0 shadow-xs">
+                  <div className="w-11 h-11 rounded-xl bg-orange-50 text-[#f03e00] border-2 border-orange-200 flex items-center justify-center font-bold shrink-0 shadow-2xs">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 leading-snug">
-                      {item.name}
-                    </h4>
-                    <p className="text-[11px] font-semibold text-emerald-700">
-                      {item.business}
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      {item.location}
-                    </p>
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">{item.name}</h3>
+                    <p className="text-[11px] text-[#f03e00] font-bold">{item.business}</p>
+                    <p className="text-[10px] text-slate-500">{item.location}</p>
                   </div>
                 </div>
               </div>

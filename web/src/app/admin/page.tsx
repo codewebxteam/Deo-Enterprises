@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
       {/* Welcome Banner */}
       <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-slate-50 border border-emerald-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-mono font-bold text-emerald-700 uppercase">DEO ENTERPRISE Operations</span>
+          <span className="text-xs font-mono font-bold text-emerald-700 uppercase">ONE FLAME Operations</span>
           <h2 className="text-2xl font-bold text-slate-900">Gorakhpur Plant & Distribution Management</h2>
           <p className="text-xs text-slate-500 font-medium mt-1">Village – Baikunthpur, Belwa-Babu Sundar Nagar, Dist – Gorakhpur, UP</p>
         </div>
