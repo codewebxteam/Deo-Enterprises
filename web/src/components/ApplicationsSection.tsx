@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import {
   Flame,
   CheckCircle2,
@@ -8,8 +8,6 @@ import {
   ChevronRight,
   ArrowRight,
   TrendingUp,
-  Zap,
-  Factory,
 } from "lucide-react";
 
 interface ApplicationsSectionProps {
@@ -17,11 +15,8 @@ interface ApplicationsSectionProps {
 }
 
 export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSectionProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const touchStartXRef = useRef<number | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [maxTranslate, setMaxTranslate] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   // 6 Verified Commercial Industries with High-Impact Data
   const industries = [
@@ -36,7 +31,6 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "निरंतर फ्राइंग के लिए सटीक स्थिर तेल तापमान — तेल में कालिख या राख गिरने की कोई समस्या नहीं।",
       image: "/images/serve-for/namkeenfactory.png",
       tag: "Zero Oil Contamination",
-      accentColor: "#f03e00",
     },
     {
       id: 2,
@@ -49,7 +43,6 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "बड़ी हलवाई कढ़ाइयों के लिए त्वरित तेज आंच — बिना धुएं के 500 से 5,000 मेहमानों का स्वादिष्ट खाना।",
       image: "/images/serve-for/wedding.png",
       tag: "Instant High Heat",
-      accentColor: "#fd7b02",
     },
     {
       id: 3,
@@ -62,7 +55,6 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "दूध मावा, खोया और चाशनी पकाने के लिए एकसमान स्थिर आंच — मिठाई जलने का कोई डर नहीं।",
       image: "/images/serve-for/sweetehouse.png",
       tag: "Even Milk Boiling",
-      accentColor: "#f03e00",
     },
     {
       id: 4,
@@ -75,7 +67,6 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "रोटरी रैक ओवन और बिस्किट भट्टियों के लिए 250°C स्वच्छ गर्म हवा — शून्य कार्बन गंध।",
       image: "/images/serve-for/bakries.png",
       tag: "Clean Hot Air",
-      accentColor: "#ca8a04",
     },
     {
       id: 5,
@@ -88,7 +79,6 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "औद्योगिक स्टीम बॉयलर्स में प्रदूषण-मुक्त कोयले का 100% विकल्प — 1% से कम राख और ऑटो-फीडिंग।",
       image: "/images/serve-for/foodprocess.png",
       tag: "< 1% Ash Boiler Firing",
-      accentColor: "#027318",
     },
     {
       id: 6,
@@ -101,112 +91,40 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
       description: "सैकड़ों लोगों के भोजन के लिए सुरक्षित, स्वच्छ व किफायती बायोमास कुकिंग — एलपीजी सिलेंडर लीकेज से मुक्ति।",
       image: "/images/serve-for/communitykitchen.png",
       tag: "100% Fire-Safe Kitchen",
-      accentColor: "#0f766e",
     },
   ];
 
-  // Measure max scrollable track width
-  useEffect(() => {
-    const updateDimensions = () => {
-      if (!trackRef.current) return;
-      const trackWidth = trackRef.current.scrollWidth;
-      const viewportWidth = window.innerWidth;
-      const maxT = Math.max(0, trackWidth - viewportWidth + 36);
-      setMaxTranslate(maxT);
-    };
+  // Smooth Next / Prev button scroll
+  const scroll = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    const scrollAmount = (cardWidth + 16) * (direction === "left" ? -1 : 1);
+    scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  };
 
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-    return () => window.removeEventListener("resize", updateDimensions);
-  }, []);
-
-  // Track scroll position of sectionRef to drive horizontal translation
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const scrollableDistance = sectionRef.current.offsetHeight - windowHeight;
-
-      if (scrollableDistance <= 0) return;
-
-      const topOffset = window.innerWidth < 640 ? 64 : 80;
-      const scrolled = -(rect.top - topOffset);
-      const progress = Math.min(Math.max(scrolled / scrollableDistance, 0), 1);
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Jump to specific card index
+  // Jump to specific card dot
   const scrollToCard = (index: number) => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const targetScroll = (scrollableDistance / (industries.length - 1)) * index;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const topOffset = window.innerWidth < 640 ? 64 : 80;
-    const currentAbsoluteTop = window.scrollY + rect.top - topOffset;
-    window.scrollTo({ top: currentAbsoluteTop + targetScroll, behavior: "smooth" });
+    if (!scrollRef.current) return;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    scrollRef.current.scrollTo({ left: (cardWidth + 16) * index, behavior: "smooth" });
+    setActiveIndex(index);
   };
 
-  // Manual Prev / Next Buttons
-  const handleNext = () => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const step = scrollableDistance / (industries.length - 1);
-    window.scrollBy({ top: step, behavior: "smooth" });
+  // Passive high-performance scroll observer (Zero Layout Thrashing)
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const scrollLeft = scrollRef.current.scrollLeft;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    const index = Math.round(scrollLeft / (cardWidth + 16));
+    setActiveIndex(Math.min(Math.max(index, 0), industries.length - 1));
   };
-
-  const handlePrev = () => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const step = scrollableDistance / (industries.length - 1);
-    window.scrollBy({ top: -step, behavior: "smooth" });
-  };
-
-  // Touch Swipe Handlers for mobile horizontal dragging
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartXRef.current = e.touches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStartXRef.current === null || !sectionRef.current) return;
-    const currentX = e.touches[0].clientX;
-    const diffX = touchStartXRef.current - currentX;
-
-    if (Math.abs(diffX) > 8) {
-      const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-      const ratio = maxTranslate > 0 ? scrollableDistance / maxTranslate : 1;
-      window.scrollBy({ top: diffX * ratio * 0.45, behavior: "auto" });
-      touchStartXRef.current = currentX;
-    }
-  };
-
-  const handleTouchEnd = () => {
-    touchStartXRef.current = null;
-  };
-
-  const currentTranslateX = scrollProgress * maxTranslate;
-  const currentCardIndex = Math.min(
-    Math.round(scrollProgress * (industries.length - 1)),
-    industries.length - 1
-  );
 
   return (
-    // Outer scroll driver section
-    <section
-      id="applications"
-      ref={sectionRef}
-      className="relative bg-slate-100/70 border-b-2 border-slate-200 h-[240vh] sm:h-[280vh]"
-    >
-      {/* Sticky Viewport Container: Centered, balanced, zero giant whitespace */}
-      <div className="sticky top-16 sm:top-20 h-[calc(100vh-4.5rem)] sm:h-[calc(100vh-5.5rem)] max-h-[720px] flex flex-col justify-center gap-2 sm:gap-3 py-2 sm:py-3 overflow-hidden">
+    <section id="applications" className="py-8 sm:py-12 bg-white border-b-2 border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         
         {/* 1. Header (Compact, Zero Text Gradient, High Contrast) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-1 shrink-0">
+        <div className="text-center space-y-1.5 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white clay-pill shadow-xs">
             <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#f03e00]">
@@ -218,27 +136,23 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
             Serving Multiple <span className="text-[#f03e00]">Industries</span>
           </h2>
 
-          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto font-medium hidden sm:block">
-            नीचे स्क्रॉल करें — सभी 6 उद्योग कार्ड्स (दाएं से बाएं) स्लाइड होंगे।
+          <p className="text-slate-600 text-xs sm:text-sm font-medium">
+            कोयले और LPG का सुरक्षित विकल्प — 40% से 50% प्रत्यक्ष ईंधन बचत।
           </p>
         </div>
 
-        {/* 2. THE HORIZONTAL PINNED CAROUSEL TRACK */}
-        <div
-          className="w-full overflow-hidden py-1 sm:py-2 shrink-0 cursor-grab active:cursor-grabbing"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
+        {/* 2. THE HARDWARE-ACCELERATED NATIVE SNAP CAROUSEL (Butter-smooth 60/120fps) */}
+        <div className="relative">
           <div
-            ref={trackRef}
-            className="flex items-center gap-3.5 sm:gap-5 px-4 sm:px-10 will-change-transform transition-transform duration-75 ease-out"
-            style={{ transform: `translateX(-${currentTranslateX}px)` }}
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex items-center gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar py-3 px-1"
+            style={{ WebkitOverflowScrolling: "touch" }}
           >
             {industries.map((ind) => (
               <div
                 key={ind.id}
-                className="clay-card p-3.5 sm:p-4 w-[280px] sm:w-[330px] h-[395px] sm:h-[435px] shrink-0 flex flex-col justify-between bg-white border-2 border-slate-200/90 shadow-[0_12px_28px_rgba(15,23,42,0.1)] rounded-3xl relative group overflow-hidden select-none hover:-translate-y-1 transition-all duration-300"
+                className="snap-center clay-card p-3.5 sm:p-4 w-[280px] sm:w-[330px] h-[395px] sm:h-[430px] shrink-0 flex flex-col justify-between bg-white border-2 border-slate-200/90 shadow-[0_12px_28px_rgba(15,23,42,0.1)] rounded-3xl relative group overflow-hidden select-none hover:-translate-y-1 transition-all duration-300"
               >
                 {/* 1. High-Res Photo Container */}
                 <div className="relative h-36 sm:h-44 w-full rounded-2xl overflow-hidden bg-slate-100 shadow-inner shrink-0">
@@ -310,62 +224,58 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
         </div>
 
         {/* 3. BOTTOM CAROUSEL CONTROLS & PROGRESS */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0">
-          <div className="clay-card p-2 sm:p-2.5 bg-white flex flex-col gap-1.5 sm:gap-2">
-            
-            <div className="flex items-center justify-between gap-3 text-xs">
-              {/* Active Industry Indicator */}
-              <div className="flex items-center gap-2 truncate">
-                <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
-                <span className="font-mono font-bold text-slate-900 text-xs truncate">
-                  Industry {currentCardIndex + 1} of 6:{" "}
-                  <strong className="text-[#f03e00]">
-                    {industries[currentCardIndex].name}
-                  </strong>
-                </span>
-              </div>
-
-              {/* Manual Navigation Arrows */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={scrollProgress <= 0.05}
-                  className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
-                  aria-label="Previous Industry"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={scrollProgress >= 0.95}
-                  className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
-                  aria-label="Next Industry"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+        <div className="clay-card p-2 sm:p-2.5 bg-slate-50 border border-slate-200/90 flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            {/* Active Industry Indicator */}
+            <div className="flex items-center gap-2 truncate">
+              <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
+              <span className="font-mono font-bold text-slate-900 text-xs truncate">
+                Industry {activeIndex + 1} of 6:{" "}
+                <strong className="text-[#f03e00]">
+                  {industries[activeIndex].name}
+                </strong>
+              </span>
             </div>
 
-            {/* Clickable 6 Pagination Dots */}
-            <div className="flex items-center justify-center gap-1.5 pt-0.5">
-              {industries.map((ind, idx) => (
-                <button
-                  key={ind.id}
-                  type="button"
-                  onClick={() => scrollToCard(idx)}
-                  className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === currentCardIndex
-                      ? "w-6 bg-[#f03e00]"
-                      : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                  aria-label={`Jump to ${ind.name}`}
-                />
-              ))}
-            </div>
+            {/* Manual Navigation Arrows */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => scroll("left")}
+                disabled={activeIndex === 0}
+                className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
+                aria-label="Previous Industry"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
 
+              <button
+                type="button"
+                onClick={() => scroll("right")}
+                disabled={activeIndex === industries.length - 1}
+                className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
+                aria-label="Next Industry"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Clickable 6 Pagination Dots */}
+          <div className="flex items-center justify-center gap-1.5 pt-0.5">
+            {industries.map((ind, idx) => (
+              <button
+                key={ind.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-6 bg-[#f03e00]"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+                aria-label={`Jump to ${ind.name}`}
+              />
+            ))}
           </div>
         </div>
 

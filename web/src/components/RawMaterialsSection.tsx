@@ -9,11 +9,8 @@ import {
 } from "lucide-react";
 
 export default function RawMaterialsSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const touchStartXRef = useRef<number | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [maxTranslate, setMaxTranslate] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   // 8 Certified Organic Raw Materials in Solid Multicolor Clay Cards
   const rawMaterials = [
@@ -123,108 +120,37 @@ export default function RawMaterialsSection() {
     },
   ];
 
-  // Measure max scrollable track width
-  useEffect(() => {
-    const updateDimensions = () => {
-      if (!trackRef.current) return;
-      const trackWidth = trackRef.current.scrollWidth;
-      const viewportWidth = window.innerWidth;
-      const maxT = Math.max(0, trackWidth - viewportWidth + 36);
-      setMaxTranslate(maxT);
-    };
+  // Smooth Next / Prev button scroll
+  const scroll = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    const scrollAmount = (cardWidth + 16) * (direction === "left" ? -1 : 1);
+    scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  };
 
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-    return () => window.removeEventListener("resize", updateDimensions);
-  }, []);
-
-  // Track scroll position of sectionRef to drive horizontal translation
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const scrollableDistance = sectionRef.current.offsetHeight - windowHeight;
-
-      if (scrollableDistance <= 0) return;
-
-      const topOffset = window.innerWidth < 640 ? 64 : 80;
-      const scrolled = -(rect.top - topOffset);
-      const progress = Math.min(Math.max(scrolled / scrollableDistance, 0), 1);
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Jump to specific card index
+  // Jump to specific card dot
   const scrollToCard = (index: number) => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const targetScroll = (scrollableDistance / (rawMaterials.length - 1)) * index;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const topOffset = window.innerWidth < 640 ? 64 : 80;
-    const currentAbsoluteTop = window.scrollY + rect.top - topOffset;
-    window.scrollTo({ top: currentAbsoluteTop + targetScroll, behavior: "smooth" });
+    if (!scrollRef.current) return;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    scrollRef.current.scrollTo({ left: (cardWidth + 16) * index, behavior: "smooth" });
+    setActiveIndex(index);
   };
 
-  // Manual Prev / Next Buttons
-  const handleNext = () => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const step = scrollableDistance / (rawMaterials.length - 1);
-    window.scrollBy({ top: step, behavior: "smooth" });
+  // Passive high-performance scroll observer (Zero Layout Thrashing)
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const scrollLeft = scrollRef.current.scrollLeft;
+    const cardWidth = scrollRef.current.firstElementChild?.clientWidth || 290;
+    const index = Math.round(scrollLeft / (cardWidth + 16));
+    setActiveIndex(Math.min(Math.max(index, 0), rawMaterials.length - 1));
   };
-
-  const handlePrev = () => {
-    if (!sectionRef.current) return;
-    const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-    const step = scrollableDistance / (rawMaterials.length - 1);
-    window.scrollBy({ top: -step, behavior: "smooth" });
-  };
-
-  // Touch Swipe Handlers for mobile horizontal dragging
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartXRef.current = e.touches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStartXRef.current === null || !sectionRef.current) return;
-    const currentX = e.touches[0].clientX;
-    const diffX = touchStartXRef.current - currentX;
-
-    if (Math.abs(diffX) > 8) {
-      const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
-      const ratio = maxTranslate > 0 ? scrollableDistance / maxTranslate : 1;
-      window.scrollBy({ top: diffX * ratio * 0.45, behavior: "auto" });
-      touchStartXRef.current = currentX;
-    }
-  };
-
-  const handleTouchEnd = () => {
-    touchStartXRef.current = null;
-  };
-
-  const currentTranslateX = scrollProgress * maxTranslate;
-  const currentCardIndex = Math.min(
-    Math.round(scrollProgress * (rawMaterials.length - 1)),
-    rawMaterials.length - 1
-  );
 
   return (
-    // Outer scroll driver section
-    <section
-      id="raw-materials"
-      ref={sectionRef}
-      className="relative bg-slate-100/70 border-b-2 border-slate-200 h-[260vh] sm:h-[300vh]"
-    >
-      {/* Sticky Viewport Container: Centered, balanced, no giant whitespace */}
-      <div className="sticky top-16 sm:top-20 h-[calc(100vh-4.5rem)] sm:h-[calc(100vh-5.5rem)] max-h-[720px] flex flex-col justify-center gap-2 sm:gap-3 py-2 sm:py-3 overflow-hidden">
+    <section id="raw-materials" className="py-8 sm:py-12 bg-slate-100/70 border-b-2 border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         
         {/* 1. Header (Compact, Zero Text Gradient, High Contrast) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-1 shrink-0">
+        <div className="text-center space-y-1.5 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white clay-pill shadow-xs">
             <Leaf className="w-3.5 h-3.5 text-[#027318]" />
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#027318]">
@@ -236,22 +162,18 @@ export default function RawMaterialsSection() {
             8 Certified Raw Materials • <span className="text-[#027318]">100% Eco Biomass</span>
           </h2>
 
-          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto font-medium hidden sm:block">
-            नीचे स्क्रॉल करें — सभी 8 सामग्रियां सॉलिड कलरफुल क्ले कार्ड्स में (दाएं से बाएं) स्लाइड होंगी।
+          <p className="text-slate-600 text-xs sm:text-sm font-medium">
+            पराली, धान की भूसी व कृषि अवशेषों से निर्मित उच्च कैलोरी बायोमास पेलेट्स — 100% धुआं-मुक्त।
           </p>
         </div>
 
-        {/* 2. THE HORIZONTAL PINNED CAROUSEL TRACK */}
-        <div
-          className="w-full overflow-hidden py-1 sm:py-2 shrink-0 cursor-grab active:cursor-grabbing"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
+        {/* 2. THE HARDWARE-ACCELERATED NATIVE SNAP CAROUSEL (Butter-smooth 60/120fps) */}
+        <div className="relative">
           <div
-            ref={trackRef}
-            className="flex items-center gap-3.5 sm:gap-5 px-4 sm:px-10 will-change-transform transition-transform duration-75 ease-out"
-            style={{ transform: `translateX(-${currentTranslateX}px)` }}
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex items-center gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar py-3 px-1"
+            style={{ WebkitOverflowScrolling: "touch" }}
           >
             {rawMaterials.map((mat) => (
               <div
@@ -260,7 +182,7 @@ export default function RawMaterialsSection() {
                   backgroundColor: mat.solidHex,
                   borderColor: mat.borderHex,
                 }}
-                className="clay-card-solid p-3.5 sm:p-4 w-[275px] sm:w-[320px] h-[375px] sm:h-[415px] shrink-0 flex flex-col justify-between text-white relative group overflow-hidden select-none"
+                className="snap-center clay-card-solid p-3.5 sm:p-4 w-[280px] sm:w-[320px] h-[385px] sm:h-[415px] shrink-0 flex flex-col justify-between text-white relative group overflow-hidden select-none"
               >
                 {/* 1. Photo Container */}
                 <div className="relative h-36 sm:h-44 w-full rounded-2xl overflow-hidden bg-black/25 shadow-inner shrink-0">
@@ -318,63 +240,59 @@ export default function RawMaterialsSection() {
           </div>
         </div>
 
-        {/* 3. BOTTOM CAROUSEL CONTROLS & PROGRESS */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0">
-          <div className="clay-card p-2 sm:p-2.5 bg-white flex flex-col gap-1.5 sm:gap-2">
-            
-            <div className="flex items-center justify-between gap-3 text-xs">
-              {/* Active Card Indicator */}
-              <div className="flex items-center gap-2 truncate">
-                <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
-                <span className="font-mono font-bold text-slate-900 text-xs truncate">
-                  Material {currentCardIndex + 1} of 8:{" "}
-                  <strong className="text-[#027318]">
-                    {rawMaterials[currentCardIndex].name}
-                  </strong>
-                </span>
-              </div>
-
-              {/* Manual Navigation Arrows */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={scrollProgress <= 0.05}
-                  className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
-                  aria-label="Previous Material"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={scrollProgress >= 0.95}
-                  className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
-                  aria-label="Next Material"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+        {/* 3. BOTTOM CAROUSEL CONTROLS & SNAP INDICATORS */}
+        <div className="clay-card p-2 sm:p-2.5 bg-white flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            {/* Active Card Indicator */}
+            <div className="flex items-center gap-2 truncate">
+              <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
+              <span className="font-mono font-bold text-slate-900 text-xs truncate">
+                Material {activeIndex + 1} of 8:{" "}
+                <strong className="text-[#027318]">
+                  {rawMaterials[activeIndex].name}
+                </strong>
+              </span>
             </div>
 
-            {/* Clickable 8 Pagination Dots */}
-            <div className="flex items-center justify-center gap-1.5 pt-0.5">
-              {rawMaterials.map((mat, idx) => (
-                <button
-                  key={mat.id}
-                  type="button"
-                  onClick={() => scrollToCard(idx)}
-                  className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === currentCardIndex
-                      ? "w-6 bg-[#f03e00]"
-                      : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                  aria-label={`Jump to ${mat.name}`}
-                />
-              ))}
-            </div>
+            {/* Manual Navigation Arrows */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => scroll("left")}
+                disabled={activeIndex === 0}
+                className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
+                aria-label="Previous Material"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
 
+              <button
+                type="button"
+                onClick={() => scroll("right")}
+                disabled={activeIndex === rawMaterials.length - 1}
+                className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
+                aria-label="Next Material"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Clickable 8 Pagination Dots */}
+          <div className="flex items-center justify-center gap-1.5 pt-0.5">
+            {rawMaterials.map((mat, idx) => (
+              <button
+                key={mat.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-6 bg-[#f03e00]"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+                aria-label={`Jump to ${mat.name}`}
+              />
+            ))}
           </div>
         </div>
 
