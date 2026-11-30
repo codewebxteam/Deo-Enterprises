@@ -130,27 +130,24 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
 
       {/* 2. MAIN HEADER NAVIGATION BAR (Responsive on all screen sizes) */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 lg:h-18">
+        <div className="flex items-center justify-between h-16 sm:h-18 lg:h-20">
           
-          {/* One Flame Logo Brand */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
-            <div className="relative p-1 rounded-2xl bg-white clay-pill group-hover:scale-105 transition-all">
+          {/* One Flame Logo Brand (Full Navbar Height, No Circle, Original Typography) */}
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 py-1" aria-label="One Flame Home">
+            {/* Emblem without any circle/wrapper, full height */}
+            <img
+              src="/images/oneflame-icon.png"
+              alt="One Flame Emblem"
+              className="h-11 sm:h-13 lg:h-15 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
+            />
+            {/* Original Typography & Brand Context */}
+            <div className="flex flex-col justify-center">
               <img
-                src="/images/oneflame-icon.png"
-                alt="ONE FLAME"
-                className="h-7 sm:h-8 lg:h-9 w-auto object-contain"
+                src="/images/oneflame-text-trimmed.png"
+                alt="One Flame"
+                className="h-6 sm:h-7.5 lg:h-8.5 w-auto object-contain"
               />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1">
-                <span className="text-base sm:text-lg lg:text-xl font-display font-black tracking-tight text-[#027318] leading-none">
-                  One
-                </span>
-                <span className="text-base sm:text-lg lg:text-xl font-display font-black tracking-tight text-[#f03e00] leading-none">
-                  Flame
-                </span>
-              </div>
-              <span className="text-[8px] sm:text-[9px] font-bold tracking-wider text-[#027318] uppercase mt-0.5 hidden sm:inline leading-none">
+              <span className="text-[8px] sm:text-[9.5px] font-extrabold tracking-wider text-[#027318] uppercase mt-0.5 leading-none font-sans">
                 Bio Energy Solutions
               </span>
             </div>
@@ -290,21 +287,21 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
             <Link 
               href="/" 
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2.5"
+              aria-label="One Flame Home"
             >
-              <div className="p-1 rounded-xl bg-slate-50 border border-slate-200">
+              <img
+                src="/images/oneflame-icon.png"
+                alt="One Flame Emblem"
+                className="h-10 w-auto object-contain shrink-0"
+              />
+              <div className="flex flex-col justify-center">
                 <img
-                  src="/images/oneflame-icon.png"
-                  alt="ONE FLAME"
-                  className="h-7 w-auto object-contain"
+                  src="/images/oneflame-text-trimmed.png"
+                  alt="One Flame"
+                  className="h-6 w-auto object-contain"
                 />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1 leading-none">
-                  <span className="text-base font-display font-black text-[#027318]">One</span>
-                  <span className="text-base font-display font-black text-[#f03e00]">Flame</span>
-                </div>
-                <span className="text-[9px] font-bold text-[#027318] uppercase tracking-wider mt-0.5">
+                <span className="text-[8px] font-extrabold text-[#027318] uppercase tracking-wider mt-0.5 leading-none">
                   Bio Energy Solutions
                 </span>
               </div>

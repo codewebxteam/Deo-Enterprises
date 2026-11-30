@@ -108,20 +108,20 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
           {/* ---------------------------------------------------- */}
           <div className="lg:col-span-4 space-y-4 text-left">
             
-            {/* Brand Logo Header */}
+            {/* Brand Logo Header (No Circle, Full Height, Exact Original Typography) */}
             <div className="flex items-center gap-3">
-              <div className="p-1.5 rounded-2xl bg-white clay-pill shadow-xs shrink-0">
+              <img
+                src="/images/oneflame-icon.png"
+                alt="One Flame Official Logo"
+                className="h-11 sm:h-12 w-auto object-contain shrink-0"
+              />
+              <div className="flex flex-col justify-center">
                 <img
-                  src="/images/oneflame-icon.png"
-                  alt="ONE FLAME Official Logo"
-                  className="h-8 sm:h-9 w-auto object-contain"
+                  src="/images/oneflame-text-trimmed.png"
+                  alt="One Flame"
+                  className="h-7 sm:h-8 w-auto object-contain"
                 />
-              </div>
-              <div>
-                <span className="text-xl sm:text-2xl font-black tracking-wide block leading-none font-display">
-                  <span className="text-[#55b425]">ONE</span> <span className="text-[#fd7b02]">FLAME</span>
-                </span>
-                <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                <span className="text-[9.5px] text-emerald-400 font-bold uppercase tracking-wider mt-0.5 leading-none">
                   Bio Energy Solutions
                 </span>
               </div>
