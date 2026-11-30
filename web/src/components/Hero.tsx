@@ -3,17 +3,21 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  Zap,
+  Play,
   ArrowRight,
   Leaf,
-  ShieldCheck,
+  Factory,
   Flame,
-  Sparkles,
-  Zap,
-  TrendingDown,
+  Headphones,
+  ChefHat,
+  ShieldCheck,
+  Truck,
+  X,
   Phone,
+  MessageSquare,
+  Sparkles,
   CheckCircle2,
-  ChevronRight,
-  Factory
 } from "lucide-react";
 import { COMPANY_DETAILS } from "@/lib/data";
 
@@ -22,299 +26,336 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenEnquiry }: HeroProps) {
-  // Interactive Product Showcase Switcher (Gives the Hero interactive "kick")
-  const [activeTab, setActiveTab] = useState<"bhatti" | "pellets" | "stove">("bhatti");
-
-  const productData = {
-    bhatti: {
-      image: "/images/hero.png",
-      title: "Automated Pellet Bhatti",
-      titleHindi: "ऑटोमैटिक पेलेट भट्टी",
-      spec: "20,000 – 2,00,000 Kcal",
-      tag: "Auto Auger Feeder",
-      savings: "Save ₹35k–₹60k / Month",
-      accent: "#f03e00",
-    },
-    pellets: {
-      image: "/images/pallets.png",
-      title: "Biomass Pellet Fuel",
-      titleHindi: "बायोमास पेलेट्स (100% जैविक)",
-      spec: "4,200+ Kcal/Kg",
-      tag: "Pure Agri-Residue",
-      savings: "₹150/hr vs ₹250 LPG",
-      accent: "#027318",
-    },
-    stove: {
-      image: "/images/stove.png",
-      title: "Commercial Heavy Burner",
-      titleHindi: "हैवी कमर्शियल बर्नर यूनिट",
-      spec: "1100°C Constant Flame",
-      tag: "Industrial Firing",
-      savings: "Zero Black Smoke",
-      accent: "#f03e00",
-    },
-  };
-
-  const current = productData[activeTab];
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   return (
     <section className="relative w-full bg-[#f8faf8] overflow-hidden border-b-2 border-slate-200">
       
-      {/* Subtle Ambient 3D Clay Lighting Atmosphere (No Gradients on Text) */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-200/30 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-green-200/30 blur-3xl pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(#027318_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.035] pointer-events-none" />
+      {/* Soft Ambient Radial Lights (Clean Cleantech Atmosphere) */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-100/40 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 -left-24 w-96 h-96 rounded-full bg-emerald-100/40 blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#027318_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.03] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-10 lg:py-14 z-10">
-        
-        {/* Main 2-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
+      {/* 1. MAIN HERO GRID (Headline on Left, Roaring Machine on Right) */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-6 sm:pb-8 z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
-          {/* LEFT COLUMN: Punchy, Clear Value Proposition */}
-          <div className="lg:col-span-7 space-y-3 sm:space-y-5 text-left">
+          {/* LEFT COLUMN: Clean Typography & Direct Action */}
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
             
-            {/* Top Factory Badge */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 bg-white clay-pill shadow-xs">
-              <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-[#f03e00] animate-ping" />
-              <Flame className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#f03e00]" />
+            {/* Top Category Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f5e9] border border-[#c8e6c9] shadow-xs">
+              <Leaf className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#027318] fill-[#027318]/20 shrink-0" />
               <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#027318]">
-                Direct Factory • Gorakhpur (U.P.)
+                COMMERCIAL BIOMASS SOLUTIONS
               </span>
             </div>
 
-            {/* Display Headline - Perfectly Balanced on Mobile (No Awkward Word Break) */}
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-display font-black tracking-tight text-slate-950 leading-[1.18] sm:leading-[1.12]">
-              Turning Agri Waste Into<br />
-              <span className="text-[#027318]">High-Heat</span>{" "}
-              <span className="text-[#f03e00]">Clean Energy</span>
+            {/* Main Display Headline (100% Matching Uploaded Design) */}
+            <h1 className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-display font-black tracking-tight leading-[1.14] sm:leading-[1.1]">
+              <span className="block text-slate-950">
+                Power Your Business.
+              </span>
+              <span className="block text-[#027318]">
+                Not Your Fuel Bills.
+              </span>
+              <span className="relative inline-block text-[#f03e00]">
+                Switch to Biomass.
+                {/* Handcrafted Orange Underline Brush Stroke */}
+                <svg
+                  className="absolute -bottom-1.5 sm:-bottom-2.5 left-0 w-full h-3 sm:h-4 text-[#fd7b02] pointer-events-none"
+                  viewBox="0 0 260 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 14C60 6 155 3 256 9"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M30 16C85 9 180 6 248 11"
+                    stroke="#f03e00"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
 
-            {/* High-Impact Value Subtitle */}
-            <div className="space-y-1.5 sm:space-y-2.5 max-w-xl">
-              <p className="text-xs sm:text-base text-slate-700 font-medium leading-relaxed">
-                Automated biomass bhattis replacing LPG & coal —{" "}
-                <strong className="text-slate-950 font-black">
-                  guaranteed 40% to 50% fuel savings
-                </strong>{" "}
-                with zero black smoke.
-              </p>
+            {/* Sub-headline */}
+            <p className="text-sm sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl">
+              Clean, efficient heat for commercial kitchens — powered by agricultural waste.
+            </p>
 
-              {/* Hindi High-Impact Callout Tag */}
-              <div className="clay-inset px-2.5 sm:px-3.5 py-1 sm:py-1.5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-900">
-                <Zap className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#f03e00] shrink-0" />
-                <span>कमर्शियल LPG व कोयले से 50% बचत • धुआं-मुक्त</span>
-              </div>
-            </div>
-
-            {/* High-Impact Action CTAs: Side-by-Side on Mobile for Clean Elegance */}
-            <div className="flex items-center gap-2 sm:gap-3 pt-0.5">
+            {/* High-Impact CTA Row */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+              {/* Primary: Get Free Installation */}
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="clay-btn-orange flex-1 sm:flex-initial px-4 sm:px-7 py-2.5 sm:py-3.5 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md"
+                className="clay-btn-orange px-6 sm:px-8 py-3 sm:py-3.5 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl hover:scale-105 transition-all text-white"
               >
-                <span>Get Quotation</span>
-                <ArrowRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
+                <Zap className="w-4 h-4 fill-white" />
+                <span>Get Free Installation</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
-              <Link
-                href="/#products"
-                className="clay-btn-white flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 sm:py-3.5 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 sm:gap-2 text-slate-800 cursor-pointer shadow-xs hover:text-[#027318]"
+              {/* Secondary: Watch Live Demo */}
+              <button
+                type="button"
+                onClick={() => setDemoModalOpen(true)}
+                className="flex items-center gap-2.5 sm:gap-3 px-3 py-2 text-slate-800 hover:text-[#027318] transition group cursor-pointer"
               >
-                <span>Explore</span>
-                <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-slate-400" />
-              </Link>
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-[#027318] flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:bg-[#f0fdf4] transition">
+                  <Play className="w-4 h-4 text-[#027318] fill-[#027318] ml-0.5" />
+                </div>
+                <span className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#027318]">
+                  Watch Live Demo
+                </span>
+              </button>
+            </div>
+
+          </div>
+
+          {/* RIGHT COLUMN: Real Commercial Kitchen & Roaring Machine Visual */}
+          <div className="lg:col-span-5 relative mt-2 sm:mt-0 flex justify-center">
+            <div className="relative w-full max-w-lg lg:max-w-none">
+              
+              {/* High-Res Machine + Fire + Hopper + Pellet Sack Visual */}
+              <div className="relative rounded-3xl overflow-hidden group shadow-2xl bg-white/40 border border-slate-200/70">
+                <img
+                  src="/images/hero-machine-blend.png"
+                  alt="One Flame Automated Commercial Biomass Bhatti with Blue-Gold Fire Flame and Pellets"
+                  className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-700 ease-out"
+                />
+
+                {/* Live Factory Firing Tag */}
+                <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-xs flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse" />
+                  <span>1100°C Constant Flame</span>
+                </div>
+
+                {/* Clean Fuel Tag */}
+                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[10px] sm:text-xs font-bold text-slate-900 shadow-md flex items-center gap-1.5">
+                  <Leaf className="w-3.5 h-3.5 text-[#027318]" />
+                  <span>50% Fuel Cost Saving</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* 2. FLOATING 4-ITEM TRUST STRIP (Directly Matching Mockup) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 sm:mt-4 relative z-20">
+        <div className="bg-white rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] py-3 sm:py-4 px-4 sm:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            
+            {/* 1. Direct Manufacturing Plant – Gorakhpur */}
+            <div className="flex items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center shrink-0 shadow-2xs">
+                <Factory className="w-4 sm:w-5 h-4 sm:h-5 text-[#027318]" />
+              </div>
+              <div className="text-left">
+                <p className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                  Direct Manufacturing
+                </p>
+                <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+                  Plant – Gorakhpur
+                </p>
+              </div>
+            </div>
+
+            {/* 2. Automated & Efficient */}
+            <div className="flex items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 pt-2 md:pt-1">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 shadow-2xs">
+                <Flame className="w-4 sm:w-5 h-4 sm:h-5 text-[#f03e00] fill-[#f03e00]/20" />
+              </div>
+              <div className="text-left">
+                <p className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                  Automated &amp; Efficient
+                </p>
+                <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+                  Microcontroller Auger
+                </p>
+              </div>
+            </div>
+
+            {/* 3. Installation & Technical Support */}
+            <div className="flex items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 pt-2 md:pt-1">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 shadow-2xs">
+                <Headphones className="w-4 sm:w-5 h-4 sm:h-5 text-[#027318]" />
+              </div>
+              <div className="text-left">
+                <p className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                  Installation &amp;
+                </p>
+                <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+                  Technical Support
+                </p>
+              </div>
+            </div>
+
+            {/* 4. Ideal for Commercial Kitchens */}
+            <div className="flex items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 pt-2 md:pt-1">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0 shadow-2xs">
+                <ChefHat className="w-4 sm:w-5 h-4 sm:h-5 text-[#0f766e]" />
+              </div>
+              <div className="text-left">
+                <p className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                  Ideal for Commercial
+                </p>
+                <p className="text-[11px] sm:text-xs text-slate-600 font-medium">
+                  Kitchens &amp; Halwai
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* 3. BOTTOM GREEN ECO RIBBON (Exact Match to Mockup) */}
+      <div className="relative w-full mt-6 sm:mt-8 bg-gradient-to-r from-[#035414] via-[#027318] to-[#01400d] text-white pt-4 pb-4 sm:pt-4.5 sm:pb-4.5 px-4 sm:px-8 shadow-inner">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+          
+          {/* 3 Value Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8 w-full md:w-auto">
+            
+            {/* 1. Eco-Friendly */}
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <Leaf className="w-4 h-4 text-emerald-300" />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-xs sm:text-sm text-white leading-tight">Eco-Friendly</p>
+                <p className="text-[11px] text-emerald-200/90 font-medium">Green Energy</p>
+              </div>
+            </div>
+
+            {/* 2. Reliable Performance */}
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-emerald-300" />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-xs sm:text-sm text-white leading-tight">Reliable Performance</p>
+                <p className="text-[11px] text-emerald-200/90 font-medium">Long-Term Savings</p>
+              </div>
+            </div>
+
+            {/* 3. Assured Fuel Supply */}
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <Truck className="w-4 h-4 text-emerald-300" />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-xs sm:text-sm text-white leading-tight">Assured Fuel Supply</p>
+                <p className="text-[11px] text-emerald-200/90 font-medium">On Time Delivery</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Script Accent Typography */}
+          <div className="text-center md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/15 w-full md:w-auto">
+            <span className="font-serif italic text-sm sm:text-base text-emerald-100 tracking-wide">
+              Clean Energy for a Sustainable Tomorrow
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      {/* 4. LIVE FIRING DEMO MODAL */}
+      {demoModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="clay-card p-5 sm:p-6 bg-white max-w-lg w-full relative shadow-2xl border-2 border-slate-200">
+            
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setDemoModalOpen(false)}
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Modal Header */}
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center">
+                <Flame className="w-5 h-5 text-[#f03e00]" />
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-lg text-slate-900 leading-tight">
+                  One Flame Live Firing Demonstration
+                </h3>
+                <p className="text-xs text-slate-600">
+                  Baikunthpur Plant, Gorakhpur (U.P.)
+                </p>
+              </div>
+            </div>
+
+            {/* Demo Image Preview */}
+            <div className="relative rounded-2xl overflow-hidden aspect-video bg-black/10 border border-slate-200 mb-4">
+              <img
+                src="/images/hero-machine-blend.png"
+                alt="One Flame Live Firing"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-3 text-white">
+                <div>
+                  <p className="font-bold text-sm">1100°C High-Heat Smoke-Free Firing</p>
+                  <p className="text-xs text-white/80">Save ₹100/hr compared to Commercial LPG</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Highlights List */}
+            <div className="space-y-2 mb-4 text-xs text-slate-700">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#027318] shrink-0" />
+                <span><strong>Instant Digital Ignition:</strong> 0 से 800°C सटीक तापमान नियंत्रण।</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#027318] shrink-0" />
+                <span><strong>Auto Pellet Feeding:</strong> स्वचालित ऑगर से लगातार एकसमान आंच।</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#027318] shrink-0" />
+                <span><strong>Zero Black Soot:</strong> बर्तनों पर कोई कालिख नहीं, 100% धुआं-मुक्त।</span>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex items-center gap-3">
+              <a
+                href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent("Hello ONE FLAME team, I want to watch a live video call demonstration of your Biomass Bhatti.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="clay-btn-green flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer text-white"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp Live Demo</span>
+              </a>
 
               <a
                 href={`tel:${COMPANY_DETAILS.phoneRaw}`}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/80 border border-slate-200 text-xs font-bold text-slate-800 hover:text-[#f03e00] hover:border-[#f03e00] transition"
+                className="clay-btn-orange flex-1 py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer text-white"
               >
-                <Phone className="w-3.5 h-3.5 text-[#f03e00]" />
-                <span className="font-mono">{COMPANY_DETAILS.phone}</span>
+                <Phone className="w-4 h-4" />
+                <span>Direct Call Expert</span>
               </a>
             </div>
 
-            {/* 3 Quick Confidence Badges in Single Structured Row */}
-            <div className="pt-2 sm:pt-3 border-t border-slate-200/80 grid grid-cols-3 gap-1.5 sm:gap-2.5 text-center">
-              <div className="clay-pill bg-white px-2 py-1 sm:py-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
-                <Leaf className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#027318] shrink-0" />
-                <span className="text-[10px] sm:text-xs font-bold text-slate-800">100% Eco</span>
-              </div>
-              <div className="clay-pill bg-white px-2 py-1 sm:py-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
-                <TrendingDown className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#f03e00] shrink-0" />
-                <span className="text-[10px] sm:text-xs font-bold text-[#f03e00]">Save 50%</span>
-              </div>
-              <div className="clay-pill bg-white px-2 py-1 sm:py-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
-                <ShieldCheck className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#027318] shrink-0" />
-                <span className="text-[10px] sm:text-xs font-bold text-slate-800">&lt;1% Ash</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT COLUMN: Interactive 3D Clay Showcase Card (The "Kick") */}
-          <div className="lg:col-span-5 relative mt-1 sm:mt-0">
-            
-            {/* Interactive Selector Tabs: Allows user to click & inspect systems */}
-            <div className="clay-inset p-1 sm:p-1.5 mb-2 sm:mb-3 flex items-center justify-between gap-1 text-[11px] sm:text-xs">
-              <button
-                type="button"
-                onClick={() => setActiveTab("bhatti")}
-                className={`flex-1 py-1 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold transition-all text-center cursor-pointer ${
-                  activeTab === "bhatti"
-                    ? "clay-btn-orange shadow-xs text-white"
-                    : "text-slate-700 hover:text-slate-950"
-                }`}
-              >
-                Auto Bhatti
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("pellets")}
-                className={`flex-1 py-1 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold transition-all text-center cursor-pointer ${
-                  activeTab === "pellets"
-                    ? "clay-btn-green shadow-xs text-white"
-                    : "text-slate-700 hover:text-slate-950"
-                }`}
-              >
-                Pellet Fuel
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("stove")}
-                className={`flex-1 py-1 sm:py-1.5 px-1.5 sm:px-2 rounded-xl font-bold transition-all text-center cursor-pointer ${
-                  activeTab === "stove"
-                    ? "clay-btn-orange shadow-xs text-white"
-                    : "text-slate-700 hover:text-slate-950"
-                }`}
-              >
-                Burner Unit
-              </button>
-            </div>
-
-            {/* Main Tactile Clay Showcase Window */}
-            <div className="clay-card p-2 sm:p-4 bg-white relative group overflow-hidden">
-              
-              {/* Product Visual Container with Smooth Transition */}
-              <div className="relative w-full aspect-[16/11] sm:aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 shadow-inner">
-                <img
-                  key={current.image}
-                  src={current.image}
-                  alt={current.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-
-                {/* Floating 3D Floater 1: Top-Left Heat Output */}
-                <div className="absolute top-2 sm:top-3 left-2 sm:left-3 z-20 clay-card px-2 sm:px-2.5 py-1 sm:py-1.5 bg-white/95 backdrop-blur-xs flex items-center gap-1.5 sm:gap-2 shadow-md">
-                  <div className="w-5 sm:w-7 h-5 sm:h-7 rounded-lg sm:rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">
-                    <Flame className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#f03e00]" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] sm:text-[11px] font-black text-slate-900 leading-none">1100°C Flame</div>
-                    <div className="text-[8px] sm:text-[9px] text-[#027318] font-bold font-mono mt-0.5 hidden sm:block">Continuous Heat</div>
-                  </div>
-                </div>
-
-                {/* Floating 3D Floater 2: Top-Right Savings Metric */}
-                <div className="absolute top-2 sm:top-3 right-2 sm:right-3 z-20 clay-card px-2 sm:px-2.5 py-1 sm:py-1.5 bg-white/95 backdrop-blur-xs flex items-center gap-1.5 sm:gap-2 shadow-md">
-                  <div className="w-5 sm:w-7 h-5 sm:h-7 rounded-lg sm:rounded-xl bg-green-50 border border-green-200 flex items-center justify-center shrink-0">
-                    <TrendingDown className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#027318]" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] sm:text-[11px] font-black text-[#027318] leading-none">50% Saving</div>
-                    <div className="text-[8px] sm:text-[9px] text-slate-500 font-mono mt-0.5 hidden sm:block">vs Commercial LPG</div>
-                  </div>
-                </div>
-
-                {/* Bottom Overlay Label */}
-                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3 z-20">
-                  <div className="clay-card p-2 sm:p-2.5 bg-white/95 backdrop-blur-md flex items-center justify-between shadow-md">
-                    <div>
-                      <div className="text-[11px] sm:text-xs font-black text-slate-950 leading-tight">
-                        {current.title}
-                      </div>
-                      <div className="text-[9px] sm:text-[10px] text-slate-500 font-bold">
-                        {current.titleHindi}
-                      </div>
-                    </div>
-                    <span className="clay-pill text-[9px] sm:text-[10px] font-mono font-bold text-[#027318] bg-green-50 px-2 sm:px-2.5 py-0.5 border border-green-200 shrink-0">
-                      {current.spec}
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Bottom Quick Spec Bar */}
-              <div className="mt-2 sm:mt-2.5 p-1.5 sm:p-2 rounded-xl clay-inset flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-[#f03e00] animate-pulse" />
-                  <span className="font-bold text-slate-900 text-[10px] sm:text-[11px]">Factory Tested</span>
-                </div>
-                <span className="text-[10px] sm:text-[11px] font-bold text-[#f03e00]">
-                  {current.savings}
-                </span>
-              </div>
-
-            </div>
-
-            {/* Bottom-Left Plant Trust Badge */}
-            <div className="absolute -bottom-3 -left-3 hidden sm:flex z-30">
-              <div className="clay-card p-2 bg-white flex items-center gap-2 shadow-md">
-                <div className="w-7 h-7 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">
-                  <Factory className="w-3.5 h-3.5 text-[#f03e00]" />
-                </div>
-                <div className="text-left pr-1">
-                  <div className="text-[10px] font-black text-slate-950 leading-tight">Gorakhpur Plant</div>
-                  <div className="text-[9px] text-slate-500">Live Firing Demos</div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* 4-METRIC HIGH-IMPACT CLAY TICKER STRIP (Instant Trust & Kick) */}
-        <div className="mt-6 sm:mt-10 clay-card p-3 sm:p-5 bg-white">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
-            
-            <div className="p-1 sm:p-2 space-y-0.5">
-              <div className="text-lg sm:text-2xl font-black text-[#f03e00] font-mono">
-                ₹150 / hr
-              </div>
-              <div className="text-[11px] sm:text-xs font-bold text-slate-900">Pellet Running Cost</div>
-              <div className="text-[10px] sm:text-[11px] text-slate-500">vs ₹250/hr LPG Cylinder</div>
-            </div>
-
-            <div className="p-1 sm:p-2 space-y-0.5 pt-2 sm:pt-0">
-              <div className="text-lg sm:text-2xl font-black text-[#027318] font-mono">
-                40% – 50%
-              </div>
-              <div className="text-[11px] sm:text-xs font-bold text-slate-900">Direct Monthly Saving</div>
-              <div className="text-[10px] sm:text-[11px] text-slate-500">₹30k to ₹70k / Month</div>
-            </div>
-
-            <div className="p-1 sm:p-2 space-y-0.5 pt-2 md:pt-0">
-              <div className="text-lg sm:text-2xl font-black text-slate-950 font-mono">
-                1100°C
-              </div>
-              <div className="text-[11px] sm:text-xs font-bold text-slate-900">Regulated Flame</div>
-              <div className="text-[10px] sm:text-[11px] text-slate-500">Even Bhatti Temp</div>
-            </div>
-
-            <div className="p-1 sm:p-2 space-y-0.5 pt-2 md:pt-0">
-              <div className="text-lg sm:text-2xl font-black text-[#027318] font-mono">
-                &lt; 1% Ash
-              </div>
-              <div className="text-[11px] sm:text-xs font-bold text-slate-900">Zero Black Smoke</div>
-              <div className="text-[10px] sm:text-[11px] text-slate-500">100% Clean Cooking</div>
-            </div>
-
           </div>
         </div>
-
-      </div>
+      )}
 
     </section>
   );
