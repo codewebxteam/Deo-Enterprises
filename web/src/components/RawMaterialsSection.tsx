@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
   Flame,
   ShieldCheck,
 } from "lucide-react";
@@ -23,7 +22,7 @@ export default function RawMaterialsSection() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [maxTranslate, setMaxTranslate] = useState(0);
 
-  // 8 Certified Organic Raw Materials in Distinct Multicolor Themes
+  // 8 Certified Organic Raw Materials in Solid Colorful Cards with Official Images
   const rawMaterials = [
     {
       id: 1,
@@ -34,16 +33,11 @@ export default function RawMaterialsSection() {
       calorific: "3,800 Kcal/kg",
       tag: "Zero Stubble Burning",
       description: "पराली जलाने के प्रदूषण से मुक्ति — किसानों को फसल अवशेष से अतिरिक्त नकद आय।",
-      icon: Wheat,
-      colorName: "Golden Amber",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-amber-50 via-white to-amber-50/50",
-        border: "border-2 border-amber-300",
-        iconCircle: "bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-amber-500/30",
-        pill: "bg-amber-100 text-amber-900 border-amber-300",
-        accentText: "text-amber-700",
-        badgeBg: "bg-amber-500",
-      },
+      image: "/images/meterials/straw.png",
+      solidColor: "bg-[#b45309]", // Solid Warm Amber Gold
+      shadowColor: "shadow-[8px_16px_32px_rgba(180,83,9,0.38)]",
+      borderColor: "border-amber-300/40",
+      calorieHighlight: "text-amber-200",
     },
     {
       id: 2,
@@ -54,16 +48,11 @@ export default function RawMaterialsSection() {
       calorific: "3,600 Kcal/kg",
       tag: "High Silica Heat",
       description: "राइस मिलों से प्राप्त सूखा अपशिष्ट — कम नमी व लंबे समय तक स्थिर रहने वाली आंच।",
-      icon: Sprout,
-      colorName: "Emerald Green",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-emerald-50 via-white to-emerald-50/50",
-        border: "border-2 border-emerald-300",
-        iconCircle: "bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-emerald-500/30",
-        pill: "bg-emerald-100 text-emerald-900 border-emerald-300",
-        accentText: "text-emerald-700",
-        badgeBg: "bg-emerald-600",
-      },
+      image: "/images/meterials/ricehusk.png",
+      solidColor: "bg-[#047857]", // Solid Emerald Green
+      shadowColor: "shadow-[8px_16px_32px_rgba(4,120,87,0.38)]",
+      borderColor: "border-emerald-300/40",
+      calorieHighlight: "text-emerald-200",
     },
     {
       id: 3,
@@ -74,16 +63,11 @@ export default function RawMaterialsSection() {
       calorific: "4,500 Kcal/kg",
       tag: "High Thermal Output",
       description: "प्राकृतिक ऑयल्स से भरपूर — तुरंत तेज फ्लेम इग्निशन और अधिकतम कैलोरी हीट।",
-      icon: Nut,
-      colorName: "Flame Orange",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-orange-50 via-white to-orange-50/50",
-        border: "border-2 border-orange-300",
-        iconCircle: "bg-gradient-to-br from-[#f03e00] to-[#fd7b02] text-white shadow-orange-500/30",
-        pill: "bg-orange-100 text-[#f03e00] border-orange-300",
-        accentText: "text-[#f03e00]",
-        badgeBg: "bg-[#f03e00]",
-      },
+      image: "/images/meterials/Peanut-Shells.png",
+      solidColor: "bg-[#c2410c]", // Solid Flame Terracotta Orange
+      shadowColor: "shadow-[8px_16px_32px_rgba(194,65,12,0.38)]",
+      borderColor: "border-orange-300/40",
+      calorieHighlight: "text-orange-200",
     },
     {
       id: 4,
@@ -94,16 +78,11 @@ export default function RawMaterialsSection() {
       calorific: "4,800 Kcal/kg",
       tag: "< 1% Near Zero Ash",
       description: "आरा मशीनों का सूखा हार्डवुड बुरादा — उच्च दबाव संपीड़न और 1% से भी कम राख।",
-      icon: Trees,
-      colorName: "Lime Fresh",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-lime-50 via-white to-lime-50/50",
-        border: "border-2 border-lime-300",
-        iconCircle: "bg-gradient-to-br from-lime-500 to-lime-700 text-white shadow-lime-500/30",
-        pill: "bg-lime-100 text-lime-900 border-lime-300",
-        accentText: "text-lime-700",
-        badgeBg: "bg-lime-600",
-      },
+      image: "/images/meterials/Sawdust-Shavings.png",
+      solidColor: "bg-[#4d7c0f]", // Solid Olive Wood / Lime Green
+      shadowColor: "shadow-[8px_16px_32px_rgba(77,124,15,0.38)]",
+      borderColor: "border-lime-300/40",
+      calorieHighlight: "text-lime-200",
     },
     {
       id: 5,
@@ -114,16 +93,11 @@ export default function RawMaterialsSection() {
       calorific: "4,200 Kcal/kg",
       tag: "Clean Organic Fiber",
       description: "चीनी मिलों का जैविक सूखा रेशा — धुआं-मुक्त औद्योगिक भट्टी व बॉयलर स्टीम उत्पादन।",
-      icon: Sparkles,
-      colorName: "Ocean Teal",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-teal-50 via-white to-teal-50/50",
-        border: "border-2 border-teal-300",
-        iconCircle: "bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-teal-500/30",
-        pill: "bg-teal-100 text-teal-900 border-teal-300",
-        accentText: "text-teal-700",
-        badgeBg: "bg-teal-600",
-      },
+      image: "/images/meterials/sugarcane.png",
+      solidColor: "bg-[#0f766e]", // Solid Deep Ocean Teal
+      shadowColor: "shadow-[8px_16px_32px_rgba(15,118,110,0.38)]",
+      borderColor: "border-teal-300/40",
+      calorieHighlight: "text-teal-200",
     },
     {
       id: 6,
@@ -134,16 +108,11 @@ export default function RawMaterialsSection() {
       calorific: "4,600 Kcal/kg",
       tag: "Heavy Calorie Density",
       description: "पेड़ों की सूखी टहनियाँ व वेस्ट वुड — सघन थर्मल घनत्व और निरंतर उच्च आंच।",
-      icon: Axe,
-      colorName: "Coral Rose",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-rose-50 via-white to-rose-50/50",
-        border: "border-2 border-rose-300",
-        iconCircle: "bg-gradient-to-br from-rose-500 to-rose-700 text-white shadow-rose-500/30",
-        pill: "bg-rose-100 text-rose-900 border-rose-300",
-        accentText: "text-rose-700",
-        badgeBg: "bg-rose-600",
-      },
+      image: "/images/meterials/waste-wood.png",
+      solidColor: "bg-[#9f1239]", // Solid Crimson Rose / Cedar Wood
+      shadowColor: "shadow-[8px_16px_32px_rgba(159,18,57,0.38)]",
+      borderColor: "border-rose-300/40",
+      calorieHighlight: "text-rose-200",
     },
     {
       id: 7,
@@ -154,36 +123,26 @@ export default function RawMaterialsSection() {
       calorific: "3,900 Kcal/kg",
       tag: "Dense Farm Stalks",
       description: "सरसों व दलहन कटाई का सूखा डंठल — बिना केमिकल या बाइंडर के सघन पेलेट्स।",
-      icon: Wheat,
-      colorName: "Sun Yellow",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-yellow-50 via-white to-yellow-50/50",
-        border: "border-2 border-yellow-300",
-        iconCircle: "bg-gradient-to-br from-yellow-500 to-yellow-700 text-white shadow-yellow-500/30",
-        pill: "bg-yellow-100 text-yellow-900 border-yellow-300",
-        accentText: "text-yellow-800",
-        badgeBg: "bg-yellow-600",
-      },
+      image: "/images/meterials/musteredwaste.png",
+      solidColor: "bg-[#a16207]", // Solid Mustard Ochre
+      shadowColor: "shadow-[8px_16px_32px_rgba(161,98,7,0.38)]",
+      borderColor: "border-yellow-300/40",
+      calorieHighlight: "text-yellow-200",
     },
     {
       id: 8,
       num: "08",
       name: "Forestry Residue",
       nameHindi: "वानिकी जैविक अवशेष",
-      category: "100% Eco Fiber",
+      category: "100% Eco Biomass",
       calorific: "4,300 Kcal/kg",
       tag: "100% Chemical-Free",
       description: "प्राकृतिक वानिकी बायोमास — पर्यावरण के अनुकूल 100% कार्बन न्यूट्रल ईंधन।",
-      icon: Leaf,
-      colorName: "Azure Sky",
-      cardStyles: {
-        bg: "bg-gradient-to-b from-sky-50 via-white to-sky-50/50",
-        border: "border-2 border-sky-300",
-        iconCircle: "bg-gradient-to-br from-sky-500 to-sky-700 text-white shadow-sky-500/30",
-        pill: "bg-sky-100 text-sky-900 border-sky-300",
-        accentText: "text-sky-700",
-        badgeBg: "bg-sky-600",
-      },
+      image: "/images/meterials/Forestry-Residue.png",
+      solidColor: "bg-[#0369a1]", // Solid Azure Blue / Pine Forest
+      shadowColor: "shadow-[8px_16px_32px_rgba(3,105,161,0.38)]",
+      borderColor: "border-sky-300/40",
+      calorieHighlight: "text-sky-200",
     },
   ];
 
@@ -193,7 +152,6 @@ export default function RawMaterialsSection() {
       if (!trackRef.current) return;
       const trackWidth = trackRef.current.scrollWidth;
       const windowWidth = window.innerWidth;
-      // maxTranslate allows track to slide completely from first card to last card
       const maxT = Math.max(0, trackWidth - windowWidth + 60);
       setMaxTranslate(maxT);
     };
@@ -213,7 +171,6 @@ export default function RawMaterialsSection() {
 
       if (scrollableDistance <= 0) return;
 
-      // Scrolled distance from top of section
       const scrolled = -rect.top;
       const progress = Math.min(Math.max(scrolled / scrollableDistance, 0), 1);
       setScrollProgress(progress);
@@ -224,7 +181,7 @@ export default function RawMaterialsSection() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Manual Prev / Next Buttons (scrolls the page smoothly to drive the carousel)
+  // Manual Prev / Next Buttons
   const handleNext = () => {
     if (!sectionRef.current) return;
     const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight;
@@ -246,16 +203,16 @@ export default function RawMaterialsSection() {
   );
 
   return (
-    // Tall outer container that creates the vertical scroll room to drive horizontal movement
+    // Tall outer container providing vertical scroll distance to drive horizontal carousel
     <section
       id="raw-materials"
       ref={sectionRef}
-      className="relative bg-slate-50 border-b-2 border-slate-200 h-[260vh] sm:h-[300vh]"
+      className="relative bg-slate-50 border-b-2 border-slate-200 h-[280vh] sm:h-[320vh]"
     >
       {/* Sticky Viewport Container: Stays pinned while scrolling through cards */}
       <div className="sticky top-12 sm:top-16 h-[calc(100vh-3rem)] sm:h-[calc(100vh-4rem)] flex flex-col justify-between py-3 sm:py-5 overflow-hidden">
         
-        {/* 1. Header (Compact, Breathing space) */}
+        {/* 1. Header (Compact & Clear) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center space-y-1 sm:space-y-1.5 shrink-0">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white clay-pill shadow-xs">
             <Leaf className="w-3.5 h-3.5 text-[#027318]" />
@@ -269,7 +226,7 @@ export default function RawMaterialsSection() {
           </h2>
 
           <p className="text-slate-600 text-xs max-w-xl mx-auto hidden sm:block">
-            नीचे स्क्रॉल करें — सभी 8 सामग्रियां क्षैतिज रूप से (Right to Left) स्लाइड होंगी।
+            नीचे स्क्रॉल करें — सभी 8 सामग्रियां सॉलिड कलरफुल कार्ड्स में (Right to Left) स्लाइड होंगी।
           </p>
         </div>
 
@@ -280,68 +237,63 @@ export default function RawMaterialsSection() {
             className="flex items-center gap-4 sm:gap-6 px-4 sm:px-12 will-change-transform transition-transform duration-75 ease-out"
             style={{ transform: `translateX(-${currentTranslateX}px)` }}
           >
-            {rawMaterials.map((mat) => {
-              const Icon = mat.icon;
-              const s = mat.cardStyles;
-              return (
-                <div
-                  key={mat.id}
-                  className={`clay-card p-4 sm:p-5 w-[260px] sm:w-[300px] md:w-[320px] h-[350px] sm:h-[390px] shrink-0 flex flex-col justify-between ${s.bg} ${s.border} shadow-lg relative group`}
-                >
-                  {/* Top Bar: Card Number & Category */}
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-black text-slate-400 group-hover:text-slate-700 transition">
-                      {mat.num} / 08
-                    </span>
-                    <span
-                      className={`clay-pill text-[10px] font-black px-2.5 py-0.5 border shadow-2xs ${s.pill}`}
-                    >
-                      {mat.category}
-                    </span>
+            {rawMaterials.map((mat) => (
+              <div
+                key={mat.id}
+                className={`clay-card p-3.5 sm:p-4 w-[280px] sm:w-[320px] md:w-[330px] h-[430px] sm:h-[455px] shrink-0 flex flex-col justify-between ${mat.solidColor} ${mat.shadowColor} border-2 ${mat.borderColor} text-white relative group overflow-hidden`}
+              >
+                {/* 1. Raw Material Photo Container */}
+                <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-black/20 shadow-inner">
+                  <img
+                    src={mat.image}
+                    alt={mat.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+
+                  {/* Top-Left Card Number Pill */}
+                  <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono font-black text-white shadow-xs">
+                    {mat.num} / 08
                   </div>
 
-                  {/* Center: 3D Multicolor Icon Sphere */}
-                  <div className="flex flex-col items-center text-center space-y-2 py-2">
-                    <div
-                      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-3xl flex items-center justify-center shadow-md ${s.iconCircle} transition-transform group-hover:scale-105 duration-300`}
-                    >
-                      <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-                    </div>
-
-                    <div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-950 leading-tight">
-                        {mat.name}
-                      </h3>
-                      <p className={`text-xs font-bold mt-0.5 ${s.accentText}`}>
-                        {mat.nameHindi}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Calorie Output Pod */}
-                  <div className="clay-inset p-2 rounded-xl flex items-center justify-between text-xs bg-white/70">
-                    <span className="text-[11px] font-bold text-slate-600">Calorific Output:</span>
-                    <span className="font-mono font-black text-slate-900">
-                      {mat.calorific}
-                    </span>
-                  </div>
-
-                  {/* 1-Line Description */}
-                  <p className="text-[11px] sm:text-xs text-slate-600 leading-normal line-clamp-2 text-center">
-                    {mat.description}
-                  </p>
-
-                  {/* Bottom Tag */}
-                  <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[10px]">
-                    <span className={`flex items-center gap-1 font-bold ${s.accentText}`}>
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{mat.tag}</span>
-                    </span>
-                    <span className="text-slate-500 font-medium font-mono">100% Eco</span>
+                  {/* Top-Right Category Badge */}
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-black text-slate-900 shadow-xs">
+                    {mat.category}
                   </div>
                 </div>
-              );
-            })}
+
+                {/* 2. Titles Area */}
+                <div className="space-y-0.5 text-left pt-1">
+                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
+                    {mat.name}
+                  </h3>
+                  <p className="text-xs font-bold text-white/90">
+                    {mat.nameHindi}
+                  </p>
+                </div>
+
+                {/* 3. Calorie Output Recessed Pod */}
+                <div className="bg-black/25 backdrop-blur-xs border border-white/20 p-2.5 rounded-xl flex items-center justify-between text-xs">
+                  <span className="text-white/80 font-medium text-[11px]">Calorific Output:</span>
+                  <span className={`font-mono font-black text-xs sm:text-sm ${mat.calorieHighlight}`}>
+                    {mat.calorific}
+                  </span>
+                </div>
+
+                {/* 4. 1-Line Description */}
+                <p className="text-[11px] sm:text-xs text-white/85 leading-relaxed text-left line-clamp-2">
+                  {mat.description}
+                </p>
+
+                {/* 5. Bottom Status Tag */}
+                <div className="pt-2 border-t border-white/20 flex items-center justify-between text-[11px]">
+                  <span className="flex items-center gap-1.5 font-bold text-white bg-black/30 px-2.5 py-1 rounded-lg">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                    <span>{mat.tag}</span>
+                  </span>
+                  <span className="text-white/70 font-mono text-[10px]">100% Eco</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -352,7 +304,7 @@ export default function RawMaterialsSection() {
             {/* Active Card Indicator */}
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse" />
-              <span className="font-mono font-bold text-slate-900 text-xs">
+              <span className="font-mono font-bold text-slate-900 text-xs truncate max-w-[180px] sm:max-w-none">
                 Material {currentCardIndex + 1} of 8:{" "}
                 <strong className="text-[#027318]">
                   {rawMaterials[currentCardIndex].name}
@@ -400,4 +352,5 @@ export default function RawMaterialsSection() {
     </section>
   );
 }
+
 
