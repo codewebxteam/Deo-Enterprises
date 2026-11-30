@@ -231,88 +231,88 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
         </div>
       </div>
 
-      {/* 3. BOTTOM CURVED ORGANIC RIBBON — WITH DUAL GREEN & ORANGE COLOR */}
+      {/* 3. BOTTOM CURVED WAVING FLAG RIBBON — 4 SOLID PALETTES (NO GRADIENTS) */}
       <div className="relative w-full mt-6 sm:mt-8 overflow-hidden leading-none">
         
-        {/* Layer 1: Fiery Orange Wave Crest peeking above */}
-        <div className="w-full overflow-hidden leading-none -mb-3 sm:-mb-5 opacity-90">
+        {/* Layered Waving Flag Curves: 4 Solid Color Palettes Fluttering */}
+        <div className="w-full overflow-hidden leading-none">
           <svg
-            className="w-full h-8 sm:h-12 text-[#f03e00] block"
-            viewBox="0 0 1440 60"
+            className="w-full h-14 sm:h-20 lg:h-24 -mb-[1px] block"
+            viewBox="0 0 1440 120"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
+            {/* 1. Bright Flame Orange Palette (#fd7b02) */}
             <path
-              d="M0,45 C340,10 680,60 1040,15 C1260,-5 1380,30 1440,18 L1440,60 L0,60 Z"
-              fill="currentColor"
+              d="M 0,16 C 300,-6 500,48 720,12 C 940,-22 1200,40 1440,8 L 1440,120 L 0,120 Z"
+              fill="#fd7b02"
+            />
+            {/* 2. Deep Fiery Flame Orange Palette (#f03e00) */}
+            <path
+              d="M 0,30 C 300,8 500,62 720,26 C 940,-8 1200,54 1440,22 L 1440,120 L 0,120 Z"
+              fill="#f03e00"
+            />
+            {/* 3. Fresh Bright Leaf Green Palette (#55b425) */}
+            <path
+              d="M 0,44 C 300,22 500,76 720,40 C 940,6 1200,68 1440,36 L 1440,120 L 0,120 Z"
+              fill="#55b425"
+            />
+            {/* 4. Deep Eco Forest Green Base Palette (#027318) */}
+            <path
+              d="M 0,58 C 300,36 500,90 720,54 C 940,20 1200,82 1440,50 L 1440,120 L 0,120 Z"
+              fill="#027318"
             />
           </svg>
         </div>
 
-        {/* Layer 2: Deep Eco Green Wave Curve */}
-        <div className="w-full overflow-hidden leading-none relative z-10">
-          <svg
-            className="w-full h-7 sm:h-10 text-[#025a12] -mb-[1px] block"
-            viewBox="0 0 1440 60"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,30 C300,55 560,5 860,25 C1140,40 1300,52 1440,22 L1440,60 L0,60 Z"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
-
-        {/* Ribbon Body: Smooth Gradient from Deep Green to Fiery Flame Orange */}
-        <div className="relative z-10 bg-gradient-to-r from-[#025a12] via-[#027318] via-50% to-[#d43700] text-white pt-3 pb-4 sm:pt-4 sm:pb-5 px-4 sm:px-8 shadow-inner">
+        {/* Ribbon Body: Solid Deep Forest Green (#027318) — ZERO GRADIENTS */}
+        <div className="bg-[#027318] text-white pt-2 pb-4 sm:pt-3 sm:pb-5 px-4 sm:px-8 shadow-inner">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
             
             {/* 3 Value Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8 w-full md:w-auto">
               
-              {/* 1. Eco-Friendly */}
+              {/* 1. Eco-Friendly (Fresh Green Highlight) */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                  <Leaf className="w-4 h-4 text-emerald-300" />
+                <div className="w-8 h-8 rounded-full bg-[#55b425]/30 border border-[#55b425]/50 flex items-center justify-center shrink-0">
+                  <Leaf className="w-4 h-4 text-emerald-200" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Eco-Friendly</p>
-                  <p className="text-[11px] text-emerald-100 font-medium">Green Energy</p>
+                  <p className="text-[11px] text-emerald-200/90 font-medium">Green Energy</p>
                 </div>
               </div>
 
-              {/* 2. Reliable Performance with Orange Flare */}
+              {/* 2. Reliable Performance (Flame Orange Highlight) */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-orange-500/35 border border-orange-300/40 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#fd7b02]/30 border border-[#fd7b02]/50 flex items-center justify-center shrink-0">
                   <Flame className="w-4 h-4 text-orange-200 fill-orange-200/30" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Reliable Performance</p>
-                  <p className="text-[11px] text-orange-100 font-medium">Long-Term Savings</p>
+                  <p className="text-[11px] text-orange-200/90 font-medium">Long-Term Savings</p>
                 </div>
               </div>
 
-              {/* 3. Assured Fuel Supply */}
+              {/* 3. Assured Fuel Supply (Deep Orange Highlight) */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                  <Truck className="w-4 h-4 text-amber-200" />
+                <div className="w-8 h-8 rounded-full bg-[#f03e00]/30 border border-[#f03e00]/50 flex items-center justify-center shrink-0">
+                  <Truck className="w-4 h-4 text-orange-200" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Assured Fuel Supply</p>
-                  <p className="text-[11px] text-amber-100 font-medium">On Time Delivery</p>
+                  <p className="text-[11px] text-orange-200/90 font-medium">On Time Delivery</p>
                 </div>
               </div>
 
             </div>
 
-            {/* Right Script Accent Typography in Warm Ivory with Sparkle */}
+            {/* Right Script Accent Typography in Crisp Solid White/Amber */}
             <div className="text-center md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/20 w-full md:w-auto">
-              <span className="font-serif italic text-sm sm:text-base text-orange-100 tracking-wide flex items-center justify-center md:justify-end gap-2">
-                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-                <span>Clean Energy for a Sustainable Tomorrow</span>
+              <span className="font-serif italic text-sm sm:text-base text-amber-200 tracking-wide flex items-center justify-center md:justify-end gap-2">
+                <Sparkles className="w-4 h-4 text-[#fd7b02] shrink-0" />
+                <span className="text-white">Clean Energy for a Sustainable Tomorrow</span>
               </span>
             </div>
 
