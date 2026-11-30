@@ -36,12 +36,12 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
       <div className="absolute top-1/2 -left-24 w-96 h-96 rounded-full bg-emerald-100/40 blur-3xl pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(#027318_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.03] pointer-events-none" />
 
-      {/* 1. MAIN HERO GRID (Headline on Left, Prominent Real Machine on Right) */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-6 sm:pb-8 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      {/* 1. MAIN HERO GRID (Headline on Left, Massive Machine Image on Right) */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 lg:pt-10 pb-5 sm:pb-6 z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
           {/* LEFT COLUMN: Clean Typography & Direct Action */}
-          <div className="lg:col-span-6 xl:col-span-6 space-y-4 sm:space-y-6 text-left">
+          <div className="lg:col-span-5 xl:col-span-5 space-y-4 sm:space-y-5 text-left">
             
             {/* Top Category Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e8f5e9] border border-[#c8e6c9] shadow-xs">
@@ -52,7 +52,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
             </div>
 
             {/* Main Display Headline (100% Matching Uploaded Design) */}
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-display font-black tracking-tight leading-[1.14] sm:leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-5xl font-display font-black tracking-tight leading-[1.14] sm:leading-[1.12]">
               <span className="block text-slate-950">
                 Power Your Business.
               </span>
@@ -86,17 +86,17 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-sm sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed max-w-xl">
               Clean, efficient heat for commercial kitchens — powered by agricultural waste.
             </p>
 
             {/* High-Impact CTA Row */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
               {/* Primary: Get Free Installation */}
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="clay-btn-orange px-6 sm:px-8 py-3 sm:py-3.5 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl hover:scale-105 transition-all text-white"
+                className="clay-btn-orange px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl hover:scale-105 transition-all text-white"
               >
                 <Zap className="w-4 h-4 fill-white" />
                 <span>Get Free Installation</span>
@@ -120,37 +120,37 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
 
           </div>
 
-          {/* RIGHT COLUMN: Official Real Machine Photo (Large, High-Impact & Prominent) */}
-          <div className="lg:col-span-6 xl:col-span-6 relative mt-4 sm:mt-0 flex justify-center items-center">
-            <div className="relative w-full max-w-xl lg:max-w-2xl group">
+          {/* RIGHT COLUMN: Official Real Machine Photo — BADA AUR PROMINENT */}
+          <div className="lg:col-span-7 xl:col-span-7 relative mt-3 sm:mt-0 flex justify-center items-center w-full">
+            <div className="relative w-full group">
               
-              {/* Soft Ambient 3D Depth Glow behind machine */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-orange-400/20 via-amber-300/20 to-emerald-400/20 rounded-3xl blur-2xl group-hover:blur-3xl transition duration-500 opacity-70 pointer-events-none" />
+              {/* Vibrant Dual Ambient 3D Glow (Orange & Green) behind machine */}
+              <div className="absolute -inset-3 sm:-inset-6 bg-gradient-to-r from-orange-400/25 via-amber-300/20 to-emerald-400/25 rounded-3xl blur-2xl group-hover:blur-3xl transition duration-500 opacity-80 pointer-events-none" />
 
-              {/* The Real Machine Showcase Container */}
-              <div className="relative rounded-3xl overflow-hidden bg-white/85 p-2 sm:p-3 shadow-2xl border-2 border-slate-200/90">
-                <div className="relative rounded-2xl overflow-hidden aspect-[16/10] sm:aspect-[16/10] bg-slate-100 shadow-inner">
+              {/* Large Hero Machine Card Container */}
+              <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden bg-white/90 p-1.5 sm:p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.18)] border-2 border-slate-200/90">
+                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden w-full h-[320px] sm:h-[400px] lg:h-[460px] xl:h-[500px] bg-slate-100 shadow-inner">
                   <img
                     src="/images/hero.png"
                     alt="One Flame Official Automated Commercial Pellet Bhatti Machine"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700 ease-out"
                   />
 
                   {/* Top-Right Badge: 1100°C Constant Blue Flame */}
-                  <div className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-md flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse" />
+                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 sm:px-4 py-1.5 rounded-full bg-black/85 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-lg flex items-center gap-2">
+                    <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#f03e00] animate-pulse" />
                     <span>1100°C Constant Flame</span>
                   </div>
 
                   {/* Bottom-Left Badge: Direct Factory Tested */}
-                  <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] sm:text-xs font-bold text-slate-900 shadow-md flex items-center gap-1.5 border border-slate-200/60">
-                    <Leaf className="w-3.5 h-3.5 text-[#027318]" />
+                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] sm:text-xs font-bold text-slate-900 shadow-lg flex items-center gap-1.5 border border-slate-200">
+                    <Leaf className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#027318]" />
                     <span>50% Fuel Cost Saving</span>
                   </div>
 
                   {/* Bottom-Right Tag: Plant in Gorakhpur */}
-                  <div className="absolute bottom-3 right-3 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-white shadow-md">
-                    <Factory className="w-3.5 h-3.5 text-amber-300" />
+                  <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 hidden sm:flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-lg">
+                    <Factory className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-amber-300" />
                     <span>Gorakhpur Plant Firing</span>
                   </div>
                 </div>
@@ -163,8 +163,8 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
       </div>
 
       {/* 2. FLOATING 4-ITEM TRUST STRIP */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 sm:mt-4 relative z-20">
-        <div className="bg-white rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] py-3 sm:py-4 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 sm:mt-3 relative z-20">
+        <div className="bg-white rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] py-3 sm:py-3.5 px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200">
             
             {/* 1. Direct Manufacturing Plant – Gorakhpur */}
@@ -231,27 +231,43 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
         </div>
       </div>
 
-      {/* 3. BOTTOM CURVED ORGANIC GREEN ECO RIBBON */}
-      <div className="relative w-full mt-6 sm:mt-10 overflow-hidden leading-none">
+      {/* 3. BOTTOM CURVED ORGANIC RIBBON — WITH DUAL GREEN & ORANGE COLOR */}
+      <div className="relative w-full mt-6 sm:mt-8 overflow-hidden leading-none">
         
-        {/* Smooth Organic Wave Shape connecting seamlessly to ribbon */}
-        <div className="w-full overflow-hidden leading-none">
+        {/* Layer 1: Fiery Orange Wave Crest peeking above */}
+        <div className="w-full overflow-hidden leading-none -mb-3 sm:-mb-5 opacity-90">
           <svg
-            className="w-full h-6 sm:h-10 text-[#035414] -mb-[1px] block"
+            className="w-full h-8 sm:h-12 text-[#f03e00] block"
             viewBox="0 0 1440 60"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
             <path
-              d="M0,35 C320,65 520,5 820,20 C1100,35 1280,55 1440,25 L1440,60 L0,60 Z"
+              d="M0,45 C340,10 680,60 1040,15 C1260,-5 1380,30 1440,18 L1440,60 L0,60 Z"
               fill="currentColor"
             />
           </svg>
         </div>
 
-        {/* Green Ribbon Body */}
-        <div className="bg-gradient-to-r from-[#035414] via-[#027318] to-[#01400d] text-white pt-3 pb-4 sm:pt-4 sm:pb-5 px-4 sm:px-8 shadow-inner">
+        {/* Layer 2: Deep Eco Green Wave Curve */}
+        <div className="w-full overflow-hidden leading-none relative z-10">
+          <svg
+            className="w-full h-7 sm:h-10 text-[#025a12] -mb-[1px] block"
+            viewBox="0 0 1440 60"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,30 C300,55 560,5 860,25 C1140,40 1300,52 1440,22 L1440,60 L0,60 Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+
+        {/* Ribbon Body: Smooth Gradient from Deep Green to Fiery Flame Orange */}
+        <div className="relative z-10 bg-gradient-to-r from-[#025a12] via-[#027318] via-50% to-[#d43700] text-white pt-3 pb-4 sm:pt-4 sm:pb-5 px-4 sm:px-8 shadow-inner">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
             
             {/* 3 Value Pillars */}
@@ -259,43 +275,44 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
               
               {/* 1. Eco-Friendly */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
                   <Leaf className="w-4 h-4 text-emerald-300" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Eco-Friendly</p>
-                  <p className="text-[11px] text-emerald-200/90 font-medium">Green Energy</p>
+                  <p className="text-[11px] text-emerald-100 font-medium">Green Energy</p>
                 </div>
               </div>
 
-              {/* 2. Reliable Performance */}
+              {/* 2. Reliable Performance with Orange Flare */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-emerald-300" />
+                <div className="w-8 h-8 rounded-full bg-orange-500/35 border border-orange-300/40 flex items-center justify-center shrink-0">
+                  <Flame className="w-4 h-4 text-orange-200 fill-orange-200/30" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Reliable Performance</p>
-                  <p className="text-[11px] text-emerald-200/90 font-medium">Long-Term Savings</p>
+                  <p className="text-[11px] text-orange-100 font-medium">Long-Term Savings</p>
                 </div>
               </div>
 
               {/* 3. Assured Fuel Supply */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                  <Truck className="w-4 h-4 text-emerald-300" />
+                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                  <Truck className="w-4 h-4 text-amber-200" />
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-xs sm:text-sm text-white leading-tight">Assured Fuel Supply</p>
-                  <p className="text-[11px] text-emerald-200/90 font-medium">On Time Delivery</p>
+                  <p className="text-[11px] text-amber-100 font-medium">On Time Delivery</p>
                 </div>
               </div>
 
             </div>
 
-            {/* Right Script Accent Typography */}
-            <div className="text-center md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/15 w-full md:w-auto">
-              <span className="font-serif italic text-sm sm:text-base text-emerald-100 tracking-wide">
-                Clean Energy for a Sustainable Tomorrow
+            {/* Right Script Accent Typography in Warm Ivory with Sparkle */}
+            <div className="text-center md:text-right shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/20 w-full md:w-auto">
+              <span className="font-serif italic text-sm sm:text-base text-orange-100 tracking-wide flex items-center justify-center md:justify-end gap-2">
+                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                <span>Clean Energy for a Sustainable Tomorrow</span>
               </span>
             </div>
 
