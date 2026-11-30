@@ -104,23 +104,25 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-slate-200 transition-all shadow-xs">
       
-      {/* 1. TOP MICRO ANNOUNCEMENT BAR (Clean & Compact) */}
-      <div className="bg-slate-50 border-b border-slate-200 py-1 px-3 sm:px-8 text-[10px] sm:text-xs">
+      {/* 1. TOP MICRO ANNOUNCEMENT BAR (One Flame Brand Hub Location) */}
+      <div className="bg-slate-50 border-b border-slate-200 py-1.5 px-3 sm:px-8 text-[11px] sm:text-xs">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           
-          <div className="flex items-center gap-2 text-slate-700 truncate">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
-            <span className="truncate font-medium">
-              <span className="hidden sm:inline">Brand Office: Mohaddipur, Gorakhpur • </span>Plant: Kushmahi, Rudrapur (Deo Enterprises)
+          <div className="flex items-center gap-2 text-slate-800 truncate">
+            <span className="w-2 h-2 rounded-full bg-[#027318] shrink-0" />
+            <span className="truncate font-medium flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#f03e00] shrink-0" />
+              <strong className="text-slate-950 font-bold">One Flame:</strong>
+              <span className="text-slate-700 truncate">Ground Floor, V.K. Tower, Mohaddipur, Gorakhpur</span>
             </span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0 text-slate-700">
             <a
               href={`tel:${COMPANY_DETAILS.phoneRaw}`}
-              className="hover:text-[#f03e00] font-semibold flex items-center gap-1.5 transition text-slate-800"
+              className="hover:text-[#f03e00] font-bold flex items-center gap-1.5 transition text-slate-900"
             >
-              <Phone className="w-3 h-3 text-[#f03e00]" />
+              <Phone className="w-3.5 h-3.5 text-[#f03e00]" />
               <span className="font-mono">{COMPANY_DETAILS.phone}</span>
             </a>
           </div>
