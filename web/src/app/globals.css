@@ -89,8 +89,21 @@ body {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Allow dark backgrounds to override clay-card white surface */
-.clay-card:is(.bg-slate-900, .bg-slate-950, .bg-slate-800, [class*="bg-slate-9"], [class*="bg-gradient-"]) {
+/* 1b. Light Green Clay Surface (Tactile Cleantech Polymer Surface) */
+.clay-card-light-green {
+  background: #edf8ef;
+  border-radius: 1.75rem; /* 28px */
+  box-shadow: 
+    10px 16px 32px rgba(2, 115, 24, 0.09),
+    -8px -8px 24px #ffffff,
+    inset 2px 2px 5px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 6px rgba(2, 115, 24, 0.08);
+  border: 1.5px solid rgba(2, 115, 24, 0.22);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Allow dark or custom colored backgrounds to override clay-card white surface */
+.clay-card:is(.bg-slate-900, .bg-slate-950, .bg-slate-800, [class*="bg-slate-9"], [class*="bg-gradient-"], [class*="bg-[#"], [class*="bg-emerald-"], [class*="bg-green-"]) {
   background-color: inherit !important;
 }
 

@@ -179,44 +179,44 @@ export default function AboutPage() {
         {/* CENTERPIECE: FOUNDER & MANAGING DIRECTOR BRIJBHUSHAN SINGH*/}
         {/* ======================================================== */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-7 sm:p-10 lg:p-14 bg-[#090d16] text-white rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] relative overflow-hidden border-2 border-slate-800">
+          <div className="clay-card-light-green p-6 sm:p-10 lg:p-12 text-slate-900 relative overflow-hidden">
             
-            {/* Ambient Background Lights */}
-            <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-orange-600/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-600/20 blur-3xl pointer-events-none" />
+            {/* Subtle Cleantech Organic Ambient Accents */}
+            <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-emerald-200/40 blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-white/60 blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center relative z-10">
               
-              {/* Director Photo in Executive 3D Shadow Frame */}
+              {/* Director Photo in Executive White Clay Frame */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative group w-full max-w-[320px] sm:max-w-[360px]">
                   
-                  {/* Subtle 3D Dual-Color Glow */}
-                  <div className="absolute -inset-2 bg-gradient-to-r from-[#027318] to-[#f03e00] rounded-3xl blur-xl opacity-50 group-hover:opacity-80 transition duration-500" />
-                  
-                  <div className="relative rounded-2xl overflow-hidden border-2 border-white/20 bg-slate-900 shadow-2xl">
-                    <div className="relative w-full h-[380px] sm:h-[450px] overflow-hidden bg-slate-950">
+                  {/* Outer Clay Card Container for MD Portrait */}
+                  <div className="clay-card p-3 sm:p-3.5 bg-white border-2 border-[#027318]/25 rounded-3xl shadow-sm transition-transform duration-300 group-hover:scale-[1.01]">
+                    
+                    {/* Image Box */}
+                    <div className="relative w-full h-[360px] sm:h-[410px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
                       <img
                         src="/images/director-image.png"
                         alt="Brijbhushan Singh - Managing Director, Deo Enterprises & One Flame"
-                        className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-700 ease-out"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent" />
-                      
-                      {/* Name Plate at Bottom of Photo */}
-                      <div className="absolute bottom-4 left-4 right-4 text-left p-3.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/20 shadow-xl">
-                        <div className="flex items-center gap-1.5 text-emerald-400 text-[11px] font-mono font-bold uppercase tracking-wider">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          <span>Managing Director</span>
-                        </div>
-                        <h4 className="font-extrabold text-lg sm:text-xl text-white leading-tight mt-0.5">
-                          Brijbhushan Singh
-                        </h4>
-                        <p className="text-xs text-amber-300 font-semibold mt-0.5">
-                          Deo Enterprises &amp; One Flame Bio Energy
-                        </p>
-                      </div>
                     </div>
+
+                    {/* High-Contrast Director Name Plate Below Image */}
+                    <div className="mt-3 p-3 rounded-xl bg-[#edf8ef] border border-[#027318]/25 text-left">
+                      <div className="flex items-center gap-1.5 text-[#027318] text-[11px] font-mono font-black uppercase tracking-wider">
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Founder &amp; Managing Director</span>
+                      </div>
+                      <h4 className="font-extrabold text-lg sm:text-xl text-slate-950 leading-tight mt-0.5">
+                        Brijbhushan Singh
+                      </h4>
+                      <p className="text-xs text-slate-700 font-bold mt-0.5">
+                        Deo Enterprises &amp; One Flame Bio Energy
+                      </p>
+                    </div>
+
                   </div>
 
                 </div>
@@ -225,47 +225,51 @@ export default function AboutPage() {
               {/* Leadership Philosophy & Authentic Ground Message */}
               <div className="lg:col-span-7 space-y-5 text-left">
                 
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-mono font-bold shadow-xs">
-                  <Quote className="w-3.5 h-3.5 text-amber-400" />
-                  <span>FOUNDER'S VISION &amp; LEADERSHIP STATEMENT</span>
+                {/* Header Badge */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#027318]/30 text-slate-900 text-xs font-mono font-bold shadow-2xs">
+                  <Quote className="w-3.5 h-3.5 text-[#027318]" />
+                  <span className="text-slate-800 tracking-wide">FOUNDER'S VISION &amp; LEADERSHIP STATEMENT</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight leading-snug">
+                {/* Main Headline / Quote */}
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-slate-950 tracking-tight leading-snug">
                   "हमारा संकल्प केवल मशीनें बेचना नहीं, बल्कि पूर्वांचल के हर किचन को स्वावलंबी और प्रदूषण-मुक्त बनाना है।"
                 </h2>
 
-                <div className="space-y-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed font-normal">
+                {/* High Contrast Body Text on Light Green Surface */}
+                <div className="space-y-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed font-normal">
                   <p>
                     "जब हमने उत्तर प्रदेश के ग्रामीण और अर्ध-शहरी इलाकों में देखा कि किसान पराली जलाने को मजबूर हैं और दूसरी ओर हमारे छोटे-बड़े व्यवसायी भाई हर महीने एलपीजी और कोयले के बढ़े बिलों से जूझ रहे हैं, तो हमने तय किया कि इसका समाधान स्थानीय स्तर पर ही तैयार करना होगा।"
                   </p>
                   <p>
-                    "<strong>देव एंटरप्राइजेज (रुद्रपुर)</strong> के माध्यम से हमने स्थानीय किसानों से सीधे कृषि कचरा खरीदने का सशक्त नेटवर्क बनाया, जिससे अन्नदाताओं की जेब में अतिरिक्त आमदनी पहुंची। और <strong>One Flame (मोहाद्दीपुर)</strong> ब्रांड के तहत ऐसी आधुनिक ऑटोमैटिक बर्नर भट्टियां तैयार कीं, जो हलवाईयों और फैक्ट्री मालिकों के मासिक खर्च को <strong>50% तक घटा देती हैं</strong>।"
+                    "<strong>देव एंटरप्राइजेज (रुद्रपुर)</strong> के माध्यम से हमने स्थानीय किसानों से सीधे कृषि कचरा खरीदने का सशक्त नेटवर्क बनाया, जिससे अन्नदाताओं की जेब में अतिरिक्त आमदनी पहुंची। और <strong>One Flame (मोहाद्दीपुर)</strong> ब्रांड के तहत ऐसी आधुनिक ऑटोमैटिक बर्नर भट्टियां तैयार कीं, जो हलवाईयों और फैक्ट्री मालिकों के मासिक खर्च को <strong className="text-[#027318]">50% तक घटा देती हैं</strong>।"
                   </p>
-                  <p className="text-amber-200 font-semibold">
+                  <p className="text-[#027318] font-bold text-xs sm:text-sm">
                     "आज हम गर्व के साथ कह सकते हैं कि हमारे रुद्रपुर प्लांट का प्रत्येक पेलेट और मोहाद्दीपुर का प्रत्येक बर्नर 'मेक इन पूर्वांचल, मेक फॉर इंडिया' के संकल्प को जमीन पर साकार कर रहा है।"
                   </p>
                 </div>
 
-                {/* Director's 3 Core Commitments */}
+                {/* Director's 3 Core Commitments on White Clay Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
-                    <p className="font-mono font-black text-sm text-[#55b425]">100% In-House</p>
-                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Rudrapur Plant Tested</p>
+                  <div className="clay-card p-3.5 bg-white border border-[#027318]/25 text-left shadow-xs">
+                    <p className="font-mono font-black text-sm text-[#027318]">100% In-House</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5 font-medium">Rudrapur Plant Tested</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
-                    <p className="font-mono font-black text-sm text-orange-400">Zero Black Smoke</p>
-                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Healthy &amp; Clean Kitchens</p>
+                  <div className="clay-card p-3.5 bg-white border border-[#027318]/25 text-left shadow-xs">
+                    <p className="font-mono font-black text-sm text-[#f03e00]">Zero Black Smoke</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5 font-medium">Healthy &amp; Clean Kitchens</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-left shadow-sm">
-                    <p className="font-mono font-black text-sm text-amber-300">50% Fuel Saving</p>
-                    <p className="text-[11px] text-slate-300 mt-0.5 font-medium">Direct Monthly Profit</p>
+                  <div className="clay-card p-3.5 bg-white border border-[#027318]/25 text-left shadow-xs">
+                    <p className="font-mono font-black text-sm text-[#027318]">50% Fuel Saving</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5 font-medium">Direct Monthly Profit</p>
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center gap-2 text-xs text-slate-300 font-mono">
-                  <span className="text-amber-400 font-bold">— Brijbhushan Singh</span>
-                  <span className="text-slate-500">•</span>
-                  <span>Managing Director, Deo Enterprises &amp; One Flame</span>
+                {/* Attribution Line */}
+                <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="text-[#027318] font-black text-sm">— Brijbhushan Singh</span>
+                  <span className="text-slate-400">•</span>
+                  <span className="font-semibold text-slate-700">Managing Director, Deo Enterprises &amp; One Flame</span>
                 </div>
 
               </div>

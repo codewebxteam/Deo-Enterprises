@@ -153,9 +153,9 @@ export default function ParentBrandSpotlight() {
         </div>
 
         {/* Director Teaser Strip with Direct Link to /about */}
-        <div className="p-4 sm:p-5 bg-slate-950 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800 shadow-md">
+        <div className="clay-card-light-green p-4 sm:p-5 text-slate-900 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-[#027318]/25 shadow-xs">
           <div className="flex items-center gap-3.5 text-left">
-            <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/20 shrink-0 bg-slate-800">
+            <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-[#027318]/30 shrink-0 bg-white shadow-2xs">
               <img
                 src="/images/director-image.png"
                 alt="Managing Director"
@@ -163,10 +163,10 @@ export default function ParentBrandSpotlight() {
               />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold text-white leading-snug">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                 "हमारा लक्ष्य किसानों की आमदनी बढ़ाना और फूड इंडस्ट्री को महंगे ईंधन से आजादी दिलाना है।"
               </p>
-              <p className="text-[11px] text-amber-300 font-bold">
+              <p className="text-[11px] text-[#027318] font-extrabold mt-0.5">
                 — Brijbhushan Singh, Managing Director (Deo Enterprises &amp; One Flame)
               </p>
             </div>
