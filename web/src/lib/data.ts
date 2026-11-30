@@ -57,6 +57,8 @@ export const COMPANY_DETAILS = {
   parentCompany: "Deo Enterprises",
   parentCompanyLegal: "Deo Enterprises (Parent Company)",
   parentLogo: "/images/deo-enterprise-logo.png",
+  directorName: "Brijbhushan Singh",
+  directorTitle: "Founder & Managing Director",
   directorImage: "/images/director-image.png",
   tagline: "Clean Biomass Fuel & High-Efficiency Pellet Burners",
   taglineHindi: "स्वच्छ बायोमास ईंधन एवं आधुनिक ऑटोमैटिक बर्नर क्रांति",

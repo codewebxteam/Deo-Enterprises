@@ -166,8 +166,8 @@ export default function ParentBrandSpotlight() {
               <p className="text-xs sm:text-sm font-bold text-white leading-snug">
                 "हमारा लक्ष्य किसानों की आमदनी बढ़ाना और फूड इंडस्ट्री को महंगे ईंधन से आजादी दिलाना है।"
               </p>
-              <p className="text-[11px] text-amber-300 font-medium">
-                — Managing Director, Deo Enterprises &amp; One Flame
+              <p className="text-[11px] text-amber-300 font-bold">
+                — Brijbhushan Singh, Managing Director (Deo Enterprises &amp; One Flame)
               </p>
             </div>
           </div>
