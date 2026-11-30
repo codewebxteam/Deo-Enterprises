@@ -8,7 +8,7 @@ import {
   MapPin,
   MessageSquare,
   ArrowRight,
-  ShieldCheck,
+  Clock,
   Flame,
   Factory,
   Building2,
@@ -440,15 +440,13 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
                 </p>
               </div>
 
-              {/* Admin Portal Button */}
-              <div className="pt-1">
-                <Link
-                  href="/admin"
-                  className="clay-btn-white w-full py-2 px-3 text-xs text-slate-900 font-bold flex items-center justify-center gap-2 transition hover:text-[#fd7b02] shadow-xs"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#027318]" />
-                  <span>Authorized Dealer &amp; Admin Panel</span>
-                </Link>
+              {/* Official Office Working Hours Badge */}
+              <div className="pt-1 flex items-center justify-between p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-[11px] text-slate-300">
+                <div className="flex items-center gap-1.5 text-slate-400">
+                  <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>Working Hours:</span>
+                </div>
+                <span className="font-bold text-amber-300 font-mono">Mon – Sat: 9 AM – 7 PM</span>
               </div>
 
             </div>
@@ -483,8 +481,8 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
               Savings Calculator
             </Link>
             <span className="text-slate-600">•</span>
-            <Link href="/admin" className="hover:text-white transition">
-              Admin Login
+            <Link href="/#contact" className="hover:text-white transition">
+              Contact Factory
             </Link>
           </div>
 
