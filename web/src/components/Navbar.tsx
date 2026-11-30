@@ -77,7 +77,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
           
           {/* One Flame Logo Brand in Exact Logo Colors */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-            <div className="relative p-1 rounded-xl bg-slate-50 border-2 border-slate-200 group-hover:border-[#fd7b02] transition-all shadow-2xs">
+            <div className="relative p-1.5 rounded-2xl bg-white clay-pill group-hover:scale-105 transition-all">
               <img
                 src="/images/oneflame-icon.png"
                 alt="ONE FLAME"
@@ -99,47 +99,47 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
             </div>
           </Link>
 
-          {/* Desktop Center Links (Light Pill Style) */}
-          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-slate-100 border-2 border-slate-200 text-sm font-semibold text-slate-700">
+          {/* Desktop Center Links (Tactile Clay Inset Style) */}
+          <nav className="hidden lg:flex items-center gap-1 p-1.5 clay-inset text-sm font-semibold text-slate-700">
             <Link
               href="/"
-              className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#f03e00] to-[#fd7b02] text-white font-bold shadow-sm shadow-orange-500/25 transition"
+              className="clay-btn-orange px-4 py-1.5 text-xs font-black shadow-sm"
             >
               Home
             </Link>
-            <Link href="/#about" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#about" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               About
             </Link>
-            <Link href="/#products" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#products" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               Products
             </Link>
-            <Link href="/#technology" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#technology" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               Technology
             </Link>
-            <Link href="/#comparison" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#comparison" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               Savings
             </Link>
-            <Link href="/#applications" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#applications" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               Applications
             </Link>
-            <Link href="/#contact" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700">
+            <Link href="/#contact" className="px-3.5 py-1.5 rounded-full hover:text-[#f03e00] hover:bg-white transition text-slate-700 font-bold text-xs">
               Contact
             </Link>
           </nav>
 
-          {/* Desktop Right Action CTAs */}
+          {/* Desktop Right Action CTAs in Clay Style */}
           <div className="hidden sm:flex items-center gap-3">
             <a
               href={`tel:${COMPANY_DETAILS.phoneRaw}`}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 text-xs text-slate-800 transition font-mono font-bold"
+              className="clay-btn-white flex items-center gap-2 px-4 py-2 text-xs text-slate-800 font-mono font-bold"
             >
-              <span className="w-2 h-2 rounded-full bg-[#fd7b02] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse"></span>
               <span>{COMPANY_DETAILS.phone}</span>
             </a>
 
             <button
               onClick={onOpenEnquiry}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#f03e00] to-[#fd7b02] hover:from-[#d63700] hover:to-[#e66c00] text-white font-black text-xs sm:text-sm shadow-md shadow-orange-500/25 transition active:scale-95 cursor-pointer"
+              className="clay-btn-orange inline-flex items-center gap-2 px-5 py-2.5 font-black text-xs sm:text-sm cursor-pointer"
             >
               <span>Get Quotation</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
           <div className="flex lg:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-xl bg-slate-100 border-2 border-slate-200 text-slate-900 hover:text-[#f03e00] hover:bg-slate-200 active:scale-95 transition cursor-pointer"
+              className="clay-btn-white p-2 text-slate-900 hover:text-[#f03e00] active:scale-95 transition cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-[#f03e00]" /> : <Menu className="w-5 h-5" />}

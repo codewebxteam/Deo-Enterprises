@@ -41,18 +41,18 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-10 sm:py-16 bg-white border-b-2 border-slate-200">
+    <section id="about" className="py-16 sm:py-24 bg-white border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Heading, Hindi Subheading, Trust Points & CTA */}
-          <div className="lg:col-span-6 space-y-4 text-left">
+          <div className="lg:col-span-6 space-y-6 text-left">
             
             {/* Top Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#f03e00] border-2 border-orange-200 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white clay-pill shadow-xs">
               <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
-              <span>About ONE FLAME • Gorakhpur</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#f03e00]">About ONE FLAME • Gorakhpur</span>
             </div>
 
             {/* Display Heading */}
@@ -62,7 +62,7 @@ export default function AboutSection() {
             </h2>
 
             {/* Eloquent Hindi Sub-heading */}
-            <div className="space-y-2.5 pt-1">
+            <div className="space-y-3 pt-1">
               <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
                 हम <strong className="text-slate-950 font-bold">बैकुंठपुर (गोरखपुर, उ.प्र.)</strong> स्थित अपने अत्याधुनिक मैन्युफैक्चरिंग प्लांट में पराली, धान की भूसी व लकड़ी के बुरादे जैसे कृषि अवशेषों से <strong className="text-[#027318] font-bold">One Flame हाई-कैलोरी बायोमास पेलेट्स</strong> और <strong className="text-[#f03e00] font-bold">ऑटोमैटिक पेलेट बर्नर भट्टियों</strong> का निर्माण करते हैं।
               </p>
@@ -71,23 +71,23 @@ export default function AboutSection() {
               </p>
             </div>
 
-            {/* 2 Quick Key Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-xs font-bold text-slate-800 shadow-2xs">
+            {/* 2 Quick Key Highlights in Clay Style */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="clay-card p-3.5 flex items-center gap-2.5 text-xs font-bold text-slate-800">
                 <CheckCircle2 className="w-4 h-4 text-[#027318] shrink-0" />
                 <span>100% पराली व कृषि कचरे का सदुपयोग</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-xs font-bold text-slate-800 shadow-2xs">
+              <div className="clay-card p-3.5 flex items-center gap-2.5 text-xs font-bold text-slate-800">
                 <CheckCircle2 className="w-4 h-4 text-[#f03e00] shrink-0" />
                 <span>मासिक ₹25,000+ ईंधन खर्च में सीधी बचत</span>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-3 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/#products"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f03e00] to-[#fd7b02] hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md shadow-orange-500/25 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                className="clay-btn-orange px-8 py-4 font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-md"
               >
                 <span>Know More Products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -95,7 +95,7 @@ export default function AboutSection() {
 
               <a
                 href="#comparison"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer shadow-2xs"
+                className="clay-btn-white px-7 py-4 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer"
               >
                 <span>Compare Savings</span>
               </a>
@@ -103,22 +103,22 @@ export default function AboutSection() {
 
           </div>
 
-          {/* Right Column: 4 Clean Feature Metric Cards with Permanent Borders */}
-          <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+          {/* Right Column: 4 Clean Clay Metric Cards */}
+          <div className="lg:col-span-6 space-y-4">
+            <div className="grid grid-cols-2 gap-4 sm:gap-5">
               {cards.map((c, i) => {
                 const Icon = c.icon;
                 const isOrange = c.color === "orange";
                 return (
                   <div
                     key={i}
-                    className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#fd7b02] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between space-y-3 group"
+                    className="clay-card clay-card-hover p-5 sm:p-6 flex flex-col justify-between space-y-3 group"
                   >
                     <div className="flex items-center justify-between">
-                      <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${isOrange ? 'bg-orange-50 text-[#f03e00] border border-orange-200' : 'bg-green-50 text-[#027318] border border-green-200'} flex items-center justify-center font-bold group-hover:scale-110 transition-transform shadow-2xs`}>
+                      <div className={`w-11 h-11 rounded-2xl ${isOrange ? 'bg-orange-50 text-[#f03e00] border border-orange-200' : 'bg-green-50 text-[#027318] border border-green-200'} flex items-center justify-center font-bold shadow-2xs`}>
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono">
+                      <span className="clay-pill text-[10px] font-bold px-2.5 py-0.5 bg-slate-100 text-slate-700 font-mono">
                         {c.highlight}
                       </span>
                     </div>
@@ -139,13 +139,13 @@ export default function AboutSection() {
               })}
             </div>
 
-            {/* Bottom Plant Trust Strip */}
-            <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border-2 border-slate-200 flex items-center justify-between text-xs text-slate-700 font-medium">
-              <span className="font-bold text-slate-800 flex items-center gap-1.5">
+            {/* Bottom Plant Trust Strip in Clay Inset */}
+            <div className="clay-inset p-4 flex items-center justify-between text-xs text-slate-700 font-medium">
+              <span className="font-bold text-slate-800 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#027318]" />
                 <span>Gorakhpur Plant Certified</span>
               </span>
-              <span className="text-[#f03e00] font-bold">100% Eco Fuel</span>
+              <span className="clay-pill px-3 py-0.5 bg-white font-black text-[#f03e00]">100% Eco Fuel</span>
             </div>
           </div>
 

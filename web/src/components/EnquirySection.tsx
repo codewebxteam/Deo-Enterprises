@@ -44,44 +44,44 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-16 bg-slate-50/70 border-b-2 border-slate-200">
+    <section id="contact" className="py-16 sm:py-24 bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header with Bilingual Punch */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#f03e00] border-2 border-orange-200 shadow-2xs">
+        {/* Section Header with generous breathing room */}
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white clay-pill shadow-xs">
             <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
-            <span>ONE FLAME Factory Connect • फैक्टरी संपर्क एवं कोटेशन</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#f03e00]">ONE FLAME Factory Connect • फैक्टरी संपर्क एवं कोटेशन</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
             Get Factory Quotation & Technical Consultation
           </h2>
-          <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             गोरखपुर मैन्युफैक्चरिंग प्लांट से सीधे बर्नर, पेलेट्स एवं डीलरशिप हेतु संपर्क करें।
           </p>
         </div>
 
-        {/* 2 Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        {/* 2 Column Responsive Layout in Claymorphism */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
-          {/* Left Column: Direct Factory Contacts in Clean Light Surface */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="p-5 sm:p-7 rounded-3xl bg-white border-2 border-slate-200 text-slate-900 shadow-sm space-y-5 relative overflow-hidden">
+          {/* Left Column: Direct Factory Contacts in Clay Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="clay-card p-6 sm:p-8 space-y-6">
               
-              <div className="flex items-center justify-between pb-3 border-b-2 border-slate-100">
-                <h3 className="text-base font-bold text-slate-950 flex items-center gap-2">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h3 className="text-base sm:text-lg font-bold text-slate-950 flex items-center gap-2">
                   <Building className="w-5 h-5 text-[#f03e00] shrink-0" />
                   <span>Manufacturing Plant & Office</span>
                 </h3>
-                <span className="text-[10px] font-mono font-bold text-[#f03e00] bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+                <span className="clay-pill text-[10px] font-mono font-bold text-[#f03e00] bg-orange-50 px-3 py-1">
                   Gorakhpur, UP
                 </span>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm text-slate-700">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00]">
-                    <MapPin className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00] shadow-2xs">
+                    <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-slate-950 block font-bold">Plant Location:</strong>
@@ -90,8 +90,8 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00]">
-                    <Phone className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00] shadow-2xs">
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-slate-950 block font-bold">Direct Call Line:</strong>
@@ -102,8 +102,8 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center shrink-0 text-[#027318]">
-                    <MessageSquare className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center shrink-0 text-[#027318] shadow-2xs">
+                    <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-slate-950 block font-bold">WhatsApp Business:</strong>
@@ -119,8 +119,8 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00]">
-                    <Mail className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0 text-[#f03e00] shadow-2xs">
+                    <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-slate-950 block font-bold">Official Email:</strong>
@@ -131,8 +131,8 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-600">
-                    <Clock className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-600 shadow-2xs">
+                    <Clock className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-slate-950 block font-bold">Plant Operating Hours:</strong>
@@ -142,16 +142,16 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
               </div>
 
               {/* Quick WhatsApp Action Box */}
-              <div className="p-4 rounded-2xl bg-orange-50/50 border-2 border-orange-200 space-y-2 shadow-2xs">
+              <div className="clay-inset p-4 sm:p-5 space-y-2.5">
                 <p className="text-xs text-slate-900 font-bold">Need Immediate Technical Advice?</p>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-[11px] text-slate-600 leading-relaxed">
                   Chat directly with our burner engineering team on WhatsApp for bhatti sizing and pellet pricing.
                 </p>
                 <a
                   href={`https://wa.me/${COMPANY_DETAILS.phoneRaw}?text=${encodeURIComponent("Hello ONE FLAME, I need quotation for Pellet Burners and Fuel.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb355] text-white font-black text-xs sm:text-sm transition shadow-md shadow-[#25D366]/20 active:scale-95"
+                  className="clay-btn-green inline-flex items-center justify-center gap-2 w-full py-3.5 font-black text-xs sm:text-sm shadow-md"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Start Direct WhatsApp Chat</span>
@@ -160,36 +160,36 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
             </div>
 
             {/* Factory Visit Trust card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-slate-200 text-xs text-slate-600 space-y-2 shadow-sm">
-              <div className="flex items-center gap-2 text-slate-900 font-bold">
-                <ShieldCheck className="w-4 h-4 text-[#027318] shrink-0" />
+            <div className="clay-card p-5 text-xs text-slate-600 space-y-2">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <ShieldCheck className="w-5 h-5 text-[#027318] shrink-0" />
                 <span>Live Plant Demonstration & Firing Test</span>
               </div>
-              <p className="leading-relaxed text-[11px] sm:text-xs text-slate-600">
+              <p className="leading-relaxed text-xs text-slate-600">
                 You are welcome to visit our Baikunthpur (Gorakhpur) plant for live burner firing trials, inspecting flame stability, and testing raw pellet sample quality.
               </p>
             </div>
           </div>
 
-          {/* Right Column: Interactive Enquiry Form */}
+          {/* Right Column: Interactive Enquiry Form in Clay Card */}
           <div className="lg:col-span-7">
-            <div className="p-5 sm:p-8 rounded-3xl bg-white border-2 border-slate-200 shadow-sm">
+            <div className="clay-card p-6 sm:p-10">
               
               {submitted ? (
-                <div className="text-center py-8 space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-green-50 text-[#027318] border-2 border-green-200 flex items-center justify-center mx-auto shadow-xs">
-                    <CheckCircle2 className="w-7 h-7" />
+                <div className="text-center py-10 space-y-4">
+                  <div className="w-16 h-16 rounded-3xl bg-green-50 text-[#027318] border border-green-200 flex items-center justify-center mx-auto clay-pill">
+                    <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900">Enquiry Received Successfully!</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+                  <h3 className="text-2xl font-black text-slate-900">Enquiry Received Successfully!</h3>
+                  <p className="text-sm text-slate-600 max-w-md mx-auto">
                     Thank you, <strong className="text-slate-900">{formData.name}</strong>. Our technical engineering sales team will call you back at <strong className="text-[#f03e00]">{formData.phone}</strong> shortly with exact quotation details.
                   </p>
                   
-                  <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                     <button
                       type="button"
                       onClick={handleWhatsAppForward}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#f03e00] to-[#fd7b02] text-white font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md shadow-orange-500/25 cursor-pointer active:scale-95"
+                      className="clay-btn-orange w-full sm:w-auto px-7 py-3.5 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Forward Directly to WhatsApp</span>
@@ -197,22 +197,22 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm hover:bg-slate-200 transition font-semibold cursor-pointer active:scale-95"
+                      className="clay-btn-white w-full sm:w-auto px-6 py-3.5 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer"
                     >
                       Send Another Request
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="border-b-2 border-slate-100 pb-3">
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900">Send Commercial Quotation Request</h3>
-                    <p className="text-xs text-slate-500">Provide details below to receive factory rates and customized ROI calculations.</p>
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                  <div className="border-b border-slate-100 pb-4">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900">Send Commercial Quotation Request</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">Provide details below to receive factory rates and customized ROI calculations.</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Full Name / Business Name *
                       </label>
                       <input
@@ -221,12 +221,12 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Ramesh Kumar / Shyam Namkeen"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Mobile Number (WhatsApp) *
                       </label>
                       <input
@@ -235,14 +235,14 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="e.g. 9839012345"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         City / District & State *
                       </label>
                       <input
@@ -251,18 +251,18 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         placeholder="e.g. Gorakhpur, UP"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Business / Industry Type
                       </label>
                       <select
                         value={formData.businessType}
                         onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       >
                         <option value="Namkeen Manufacturing">Namkeen & Snack Manufacturing</option>
                         <option value="Halwai / Sweet Shop">Halwai & Sweet Shop</option>
@@ -278,13 +278,13 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Interested Product
                       </label>
                       <select
                         value={formData.interestedProduct}
                         onChange={(e) => setFormData({ ...formData, interestedProduct: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       >
                         <option value="BRV30-1 Burner & Bhatti">BRV30-1 Burner (20,000–30,000 Kcal)</option>
                         <option value="BRV50-1 Burner & Bhatti">BRV50-1 Burner (30,000–50,000 Kcal)</option>
@@ -295,7 +295,7 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
                         Current Fuel Usage / Hours
                       </label>
                       <input
@@ -303,13 +303,13 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                         value={formData.estimatedConsumption}
                         onChange={(e) => setFormData({ ...formData, estimatedConsumption: e.target.value })}
                         placeholder="e.g. 2 LPG cylinders / day or 8 hours"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                        className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
                       Additional Requirements / Message (Optional)
                     </label>
                     <textarea
@@ -317,14 +317,14 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Mention your kadhai size, boiler capacity, or specific setup query..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-900 text-base sm:text-sm focus:border-[#fd7b02] focus:bg-white outline-none transition"
+                      className="clay-inset w-full px-4 py-3 text-slate-900 text-sm focus:bg-white outline-none transition"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#f03e00] to-[#fd7b02] hover:opacity-95 text-white font-black text-sm transition shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="clay-btn-orange w-full py-4 px-6 font-black text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-50"
                   >
                     <Send className="w-4 h-4" />
                     <span>{loading ? "Sending..." : "Submit Quotation Request"}</span>
