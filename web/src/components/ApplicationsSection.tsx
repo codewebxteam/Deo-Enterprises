@@ -71,21 +71,21 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
     : TARGET_APPLICATIONS.filter((a) => a.id === activeFilter);
 
   return (
-    <section id="applications" className="py-16 sm:py-24 bg-white border-b-2 border-slate-200">
+    <section id="applications" className="py-8 sm:py-12 bg-white border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header with breathing space */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12 pb-6 border-b border-slate-100">
-          <div className="space-y-2 text-left">
-            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white clay-pill shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-slate-100">
+          <div className="space-y-1.5 text-left">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white clay-pill shadow-xs">
               <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
               <span className="text-xs font-black uppercase tracking-wider text-[#f03e00]">ONE FLAME Heat Solutions</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
-              Serving Multiple <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#027318] via-[#fd7b02] to-[#f03e00]">Industries</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
+              Serving Multiple <span className="text-[#f03e00]">Industries</span>
             </h2>
-            <p className="text-slate-600 text-sm max-w-xl font-medium">
-              कोयले और कमर्शियल LPG का सुरक्षित विकल्प — 40% से 50% प्रत्यक्ष ईंधन बचत।
+            <p className="text-slate-600 text-xs sm:text-sm max-w-xl font-medium">
+              कोयले और LPG का सुरक्षित विकल्प — 40% से 50% प्रत्यक्ष ईंधन बचत।
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
                 <button
                   key={tab.id}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-black transition-all shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-black transition-all shrink-0 cursor-pointer ${
                     active
                       ? "clay-btn-orange shadow-sm"
                       : "text-slate-700 hover:text-slate-950 hover:bg-white/60"
@@ -111,7 +111,7 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
         </div>
 
         {/* Cinematic Clay Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           {displayedApps.map((app) => {
             const meta = appMeta[app.id] || {
               image: "/images/serve-for/namkeenfactory.png",
@@ -135,31 +135,31 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
                   />
                   
                   {/* Top Floating Badge (Savings Highlight) */}
-                  <div className="absolute top-3 left-3 px-3 py-1 bg-white/95 text-slate-900 text-[10px] sm:text-xs font-black flex items-center gap-1.5 clay-pill shadow-xs">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#f03e00] shrink-0" />
+                  <div className="absolute top-2.5 left-2.5 px-2.5 py-1 bg-white/95 text-slate-900 text-[10px] sm:text-xs font-black flex items-center gap-1.5 clay-pill shadow-xs">
+                    <TrendingUp className="w-3 h-3 text-[#f03e00] shrink-0" />
                     <span className="text-[#f03e00] font-mono">{meta.savings}</span>
                   </div>
 
                   {/* Top-Right Burner Model Pill */}
-                  <div className="absolute top-3 right-3 px-3 py-1 bg-gradient-to-r from-[#f03e00] to-[#fd7b02] text-white font-bold text-[10px] sm:text-xs shadow-sm font-mono truncate max-w-[120px] sm:max-w-none clay-pill">
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-[#f03e00] text-white font-bold text-[10px] sm:text-xs shadow-sm font-mono truncate max-w-[120px] sm:max-w-none clay-pill">
                     {app.suitableBurner.split("&")[0].trim()}
                   </div>
 
                   {/* Hindi tag */}
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block px-3 py-1 rounded-xl bg-white/95 backdrop-blur-md text-xs font-bold text-slate-900 shadow-xs truncate max-w-full">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5">
+                    <span className="inline-block px-2.5 py-1 rounded-xl bg-white/95 backdrop-blur-md text-xs font-bold text-slate-900 shadow-xs truncate max-w-full">
                       {app.titleHindi}
                     </span>
                   </div>
                 </div>
 
                 {/* 2. Bottom Card Area */}
-                <div className="p-4 sm:p-5 bg-white text-slate-900 flex flex-col justify-between space-y-3 flex-1 border-t border-slate-100">
+                <div className="p-3.5 sm:p-4 bg-white text-slate-900 flex flex-col justify-between space-y-2.5 flex-1 border-t border-slate-100">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-950 group-hover:text-[#f03e00] transition line-clamp-1 leading-snug">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-950 group-hover:text-[#f03e00] transition line-clamp-1 leading-snug">
                       {app.title}
                     </h3>
-                    <p className="text-xs text-slate-600 line-clamp-2 mt-1 leading-normal hidden sm:block">
+                    <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5 hidden sm:block">
                       {app.description}
                     </p>
                   </div>
@@ -167,9 +167,9 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
                   {/* Action CTA Button */}
                   <button
                     onClick={() => onOpenEnquiry && onOpenEnquiry(`Industry Application: ${app.title}`)}
-                    className="clay-btn-orange w-full py-2.5 px-3 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="clay-btn-orange w-full py-2 px-3 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
-                    <span>Get Free Quote</span>
+                    <span>Get Quote</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
@@ -179,16 +179,16 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
         </div>
 
         {/* Interactive Bottom Strip in Clay Surface */}
-        <div className="mt-12 clay-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f03e00] to-[#fd7b02] text-white flex items-center justify-center font-black shrink-0 shadow-md">
-              <Zap className="w-6 h-6" />
+        <div className="mt-8 clay-card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-2xl bg-[#f03e00] text-white flex items-center justify-center font-black shrink-0 shadow-sm">
+              <Zap className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-slate-950 leading-tight">
+              <h4 className="text-xs sm:text-sm font-bold text-slate-950 leading-tight">
                 Save ₹25,000 to ₹60,000 Monthly per Bhatti with ONE FLAME
               </h4>
-              <p className="text-xs text-slate-600 mt-0.5 font-medium">
+              <p className="text-[11px] text-slate-600 mt-0.5 font-medium">
                 100% replacement for commercial LPG cylinders and steam coal with ~1% ash.
               </p>
             </div>
@@ -196,7 +196,7 @@ export default function ApplicationsSection({ onOpenEnquiry }: ApplicationsSecti
 
           <button
             onClick={() => onOpenEnquiry && onOpenEnquiry("General Industrial Consultation")}
-            className="clay-btn-orange px-6 py-3 font-black text-xs sm:text-sm shrink-0 cursor-pointer shadow-md"
+            className="clay-btn-orange px-5 py-2.5 font-black text-xs sm:text-sm shrink-0 cursor-pointer shadow-sm"
           >
             Request Factory Consultation
           </button>

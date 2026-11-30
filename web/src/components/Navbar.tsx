@@ -217,7 +217,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps) {
                   setMobileMenuOpen(false);
                   onOpenEnquiry?.();
                 }}
-                className="flex items-center justify-center gap-1.5 w-full py-3 rounded-xl bg-gradient-to-r from-[#f03e00] to-[#fd7b02] text-white font-black text-xs sm:text-sm shadow-md shadow-orange-500/25 transition active:scale-95 cursor-pointer"
+                className="clay-btn-orange flex items-center justify-center gap-1.5 w-full py-3 font-black text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer"
               >
                 <span>Request Custom Quotation</span>
                 <ArrowRight className="w-3.5 h-3.5" />

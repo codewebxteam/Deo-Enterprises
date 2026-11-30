@@ -44,20 +44,20 @@ export default function EnquirySection({ initialProduct = "" }: EnquirySectionPr
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-gradient-to-b from-[#f8fafc] via-white to-[#f8fafc] border-b-2 border-slate-200">
+    <section id="contact" className="py-8 sm:py-12 bg-[#f8faf8] border-b-2 border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with generous breathing room */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white clay-pill shadow-xs">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white clay-pill shadow-xs">
             <Flame className="w-3.5 h-3.5 text-[#f03e00]" />
-            <span className="text-xs font-black uppercase tracking-wider text-[#f03e00]">ONE FLAME Factory Connect • फैक्टरी संपर्क एवं कोटेशन</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#f03e00]">ONE FLAME Factory Connect</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
-            Get Factory Quotation & Technical Consultation
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-slate-950 tracking-tight leading-tight">
+            Get Factory <span className="text-[#f03e00]">Quotation</span> & Consultation
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            गोरखपुर मैन्युफैक्चरिंग प्लांट से सीधे बर्नर, पेलेट्स एवं डीलरशिप हेतु संपर्क करें।
+          <p className="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+            गोरखपुर प्लांट से सीधे बर्नर, पेलेट्स एवं डीलरशिप हेतु संपर्क करें।
           </p>
         </div>
 
