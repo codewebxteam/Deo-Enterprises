@@ -162,7 +162,7 @@ export default function ProductsSection({ onOpenEnquiry }: ProductsSectionProps)
                   Direct Factory Benefits
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-snug">
-                  बैकुंठपुर, गोरखपुर प्लांट से सीधा निर्माण व 100% सर्टिफाइड परफॉरमेंस।
+                  रुद्रपुर प्लांट (Deo Enterprises) से सीधा निर्माण व मोहाद्दीपुर ऑफिस से लाइव सपोर्ट।
                 </p>
               </div>
 

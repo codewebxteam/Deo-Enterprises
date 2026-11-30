@@ -379,6 +379,26 @@ export default function AboutPage() {
                   <span className="font-bold text-[#027318]">Production Hub</span>
                 </div>
 
+                {/* Active Action Buttons for Rudrapur Plant */}
+                <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEnquiry("Plant Visit: Kushmahi Rudrapur")}
+                    className="clay-btn-green flex-1 py-2.5 px-3.5 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-white"
+                  >
+                    <Factory className="w-3.5 h-3.5" />
+                    <span>Schedule Plant Visit</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEnquiry("Bulk Biomass Pellet Supply: Deo Enterprises")}
+                    className="clay-btn-white flex-1 py-2.5 px-3.5 text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  >
+                    <span>Bulk Pellet Quote</span>
+                    <ArrowRight className="w-3 h-3 text-[#027318]" />
+                  </button>
+                </div>
+
               </div>
             </div>
 
@@ -461,6 +481,25 @@ export default function AboutPage() {
                     <span>V.K. Tower, Mohaddipur, Gorakhpur</span>
                   </span>
                   <span className="font-bold text-[#f03e00]">Customer Hub</span>
+                </div>
+
+                {/* Active Action Buttons for One Flame Mohaddipur Hub */}
+                <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEnquiry("Live Bhatti Demo Booking: Mohaddipur Office")}
+                    className="clay-btn-orange flex-1 py-2.5 px-3.5 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-white"
+                  >
+                    <Flame className="w-3.5 h-3.5" />
+                    <span>Book Live Demo</span>
+                  </button>
+                  <a
+                    href={`tel:${COMPANY_DETAILS.phoneRaw}`}
+                    className="clay-btn-white flex-1 py-2.5 px-3.5 text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#f03e00]" />
+                    <span>Call Office</span>
+                  </a>
                 </div>
 
               </div>
