@@ -61,6 +61,17 @@ body {
   background: #f03e00;
 }
 
+/* Hide scrollbars completely for carousels and smooth scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
 /* ==========================================================================
    CLAYMORPHISM DESIGN SYSTEM (3D Soft Tactile Polymer / Matte Clay)
    ========================================================================== */

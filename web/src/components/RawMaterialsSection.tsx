@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import {
   Leaf,
   CheckCircle2,
@@ -167,7 +167,7 @@ export default function RawMaterialsSection() {
           </p>
         </div>
 
-        {/* 2. THE HARDWARE-ACCELERATED NATIVE SNAP CAROUSEL (Butter-smooth 60/120fps) */}
+        {/* 2. THE HARDWARE-ACCELERATED NATIVE SNAP CAROUSEL (ZERO SCROLLBAR) */}
         <div className="relative">
           <div
             ref={scrollRef}
@@ -240,60 +240,73 @@ export default function RawMaterialsSection() {
           </div>
         </div>
 
-        {/* 3. BOTTOM CAROUSEL CONTROLS & SNAP INDICATORS */}
-        <div className="clay-card p-2 sm:p-2.5 bg-white flex flex-col gap-1.5 sm:gap-2">
-          <div className="flex items-center justify-between gap-3 text-xs">
-            {/* Active Card Indicator */}
-            <div className="flex items-center gap-2 truncate">
-              <span className="w-2 h-2 rounded-full bg-[#f03e00] animate-pulse shrink-0" />
-              <span className="font-mono font-bold text-slate-900 text-xs truncate">
-                Material {activeIndex + 1} of 8:{" "}
-                <strong className="text-[#027318]">
-                  {rawMaterials[activeIndex].name}
-                </strong>
-              </span>
-            </div>
-
-            {/* Manual Navigation Arrows */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => scroll("left")}
-                disabled={activeIndex === 0}
-                className="clay-btn-white p-1.5 sm:p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-30 cursor-pointer shadow-xs transition"
-                aria-label="Previous Material"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scroll("right")}
-                disabled={activeIndex === rawMaterials.length - 1}
-                className="clay-btn-orange p-1.5 sm:p-2 text-white disabled:opacity-30 cursor-pointer shadow-xs transition"
-                aria-label="Next Material"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+        {/* 3. MODERN TACTILE CAPSULE & STEPPER INDICATOR (REPLACES SCROLLBAR) */}
+        <div className="clay-card p-2.5 sm:p-3 bg-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+          
+          {/* Left: Active Item Counter & Name */}
+          <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-between sm:justify-start">
+            <span className="px-2.5 py-1 rounded-full bg-[#027318] text-white font-mono font-black text-xs shadow-xs">
+              {String(activeIndex + 1).padStart(2, '0')} / 08
+            </span>
+            <span className="font-bold text-slate-900 text-xs sm:text-sm truncate max-w-[200px] sm:max-w-xs">
+              {rawMaterials[activeIndex].name}
+            </span>
           </div>
 
-          {/* Clickable 8 Pagination Dots */}
-          <div className="flex items-center justify-center gap-1.5 pt-0.5">
-            {rawMaterials.map((mat, idx) => (
-              <button
-                key={mat.id}
-                type="button"
-                onClick={() => scrollToCard(idx)}
-                className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeIndex
-                    ? "w-6 bg-[#f03e00]"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
-                }`}
-                aria-label={`Jump to ${mat.name}`}
+          {/* Center: Sleek Sliding Capsule Track + Stepper Numbers */}
+          <div className="flex-1 w-full max-w-xs sm:max-w-md mx-auto px-2 space-y-1.5">
+            <div className="clay-inset h-2 sm:h-2.5 w-full rounded-full overflow-hidden p-0.5 bg-slate-200/80">
+              <div
+                className="h-full rounded-full bg-[#027318] transition-all duration-300 ease-out"
+                style={{
+                  width: `${100 / rawMaterials.length}%`,
+                  transform: `translateX(${activeIndex * 100}%)`,
+                }}
               />
-            ))}
+            </div>
+            
+            {/* Numbered Step Buttons */}
+            <div className="flex justify-between items-center px-0.5">
+              {rawMaterials.map((mat, idx) => (
+                <button
+                  key={mat.id}
+                  type="button"
+                  onClick={() => scrollToCard(idx)}
+                  className={`text-[10px] font-mono font-black transition-all cursor-pointer ${
+                    idx === activeIndex
+                      ? "text-[#027318] scale-125 underline decoration-2 underline-offset-2"
+                      : "text-slate-400 hover:text-slate-700"
+                  }`}
+                  aria-label={`Go to ${mat.name}`}
+                >
+                  {mat.num}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {/* Right: Tactile Arrow Buttons */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => scroll("left")}
+              disabled={activeIndex === 0}
+              className="clay-btn-white p-2 text-slate-700 hover:text-[#f03e00] disabled:opacity-25 cursor-pointer shadow-xs transition"
+              aria-label="Previous Material"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scroll("right")}
+              disabled={activeIndex === rawMaterials.length - 1}
+              className="clay-btn-orange p-2 text-white disabled:opacity-25 cursor-pointer shadow-xs transition"
+              aria-label="Next Material"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
         </div>
 
       </div>

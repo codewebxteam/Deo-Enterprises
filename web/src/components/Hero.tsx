@@ -37,8 +37,8 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
       <div className="absolute inset-0 bg-[radial-gradient(#027318_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.03] pointer-events-none" />
 
       {/* 1. MAIN HERO GRID (Headline on Left, Massive Machine Image on Right) */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 lg:pt-10 pb-5 sm:pb-6 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-6 lg:pt-8 pb-4 sm:pb-6 z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
           
           {/* LEFT COLUMN: Clean Typography & Direct Action */}
           <div className="lg:col-span-5 xl:col-span-5 space-y-4 sm:space-y-5 text-left">
@@ -121,36 +121,36 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           </div>
 
           {/* RIGHT COLUMN: Official Real Machine Photo — BADA AUR PROMINENT */}
-          <div className="lg:col-span-7 xl:col-span-7 relative mt-3 sm:mt-0 flex justify-center items-center w-full">
+          <div className="lg:col-span-7 xl:col-span-7 relative mt-4 lg:mt-0 flex justify-center items-center w-full">
             <div className="relative w-full group">
               
               {/* Vibrant Dual Ambient 3D Glow (Orange & Green) behind machine */}
-              <div className="absolute -inset-3 sm:-inset-6 bg-gradient-to-r from-orange-400/25 via-amber-300/20 to-emerald-400/25 rounded-3xl blur-2xl group-hover:blur-3xl transition duration-500 opacity-80 pointer-events-none" />
+              <div className="absolute -inset-4 sm:-inset-8 bg-gradient-to-r from-orange-400/25 via-amber-300/20 to-emerald-400/25 rounded-3xl sm:rounded-4xl blur-2xl group-hover:blur-3xl transition duration-500 opacity-80 pointer-events-none" />
 
-              {/* Large Hero Machine Card Container */}
-              <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden bg-white/90 p-1.5 sm:p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.18)] border-2 border-slate-200/90">
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden w-full h-[320px] sm:h-[400px] lg:h-[460px] xl:h-[500px] bg-slate-100 shadow-inner">
+              {/* Massive Hero Machine Card Container — BADA AUR HIGH IMPACT */}
+              <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden shadow-[0_24px_60px_rgba(15,23,42,0.16)] border border-slate-200/90 bg-white">
+                <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[530px] xl:h-[580px] 2xl:h-[620px] bg-slate-100 overflow-hidden">
                   <img
                     src="/images/hero.png"
                     alt="One Flame Official Automated Commercial Pellet Bhatti Machine"
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700 ease-out"
                   />
 
                   {/* Top-Right Badge: 1100°C Constant Blue Flame */}
-                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 sm:px-4 py-1.5 rounded-full bg-black/85 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-lg flex items-center gap-2">
-                    <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#f03e00] animate-pulse" />
+                  <div className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-black/85 backdrop-blur-md text-[11px] sm:text-xs font-mono font-bold text-white shadow-xl flex items-center gap-2 border border-white/10">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#f03e00] animate-pulse" />
                     <span>1100°C Constant Flame</span>
                   </div>
 
                   {/* Bottom-Left Badge: Direct Factory Tested */}
-                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] sm:text-xs font-bold text-slate-900 shadow-lg flex items-center gap-1.5 border border-slate-200">
-                    <Leaf className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#027318]" />
+                  <div className="absolute bottom-3.5 left-3.5 sm:bottom-5 sm:left-5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/95 backdrop-blur-md text-[11px] sm:text-xs font-bold text-slate-900 shadow-xl flex items-center gap-2 border border-slate-200">
+                    <Leaf className="w-4 h-4 text-[#027318]" />
                     <span>50% Fuel Cost Saving</span>
                   </div>
 
                   {/* Bottom-Right Tag: Plant in Gorakhpur */}
-                  <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 hidden sm:flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-bold text-white shadow-lg">
-                    <Factory className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-amber-300" />
+                  <div className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 hidden sm:flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-black/80 backdrop-blur-md text-[11px] sm:text-xs font-mono font-bold text-white shadow-xl border border-white/10">
+                    <Factory className="w-4 h-4 text-amber-300" />
                     <span>Gorakhpur Plant Firing</span>
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
       </div>
 
       {/* 2. FLOATING 4-ITEM TRUST STRIP */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 sm:mt-3 relative z-20">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 mt-2 sm:mt-4 relative z-20">
         <div className="bg-white rounded-2xl sm:rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] py-3 sm:py-3.5 px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200">
             
@@ -267,8 +267,8 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
         </div>
 
         {/* Ribbon Body: Solid Deep Forest Green (#027318) — ZERO GRADIENTS */}
-        <div className="bg-[#027318] text-white pt-2 pb-4 sm:pt-3 sm:pb-5 px-4 sm:px-8 shadow-inner">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+        <div className="bg-[#027318] text-white pt-2 pb-4 sm:pt-3 sm:pb-5 px-4 sm:px-8 xl:px-10 shadow-inner">
+          <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
             
             {/* 3 Value Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8 w-full md:w-auto">
